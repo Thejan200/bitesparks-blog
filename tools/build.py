@@ -83,6 +83,21 @@ html[data-theme="dark"] .theme-toggle:hover{background:#303631}
 .book{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:20px;overflow:hidden;box-shadow:0 8px 28px rgba(23,32,25,.07);text-align:center;padding:28px}
 .book img{width:220px;aspect-ratio:5/8;object-fit:cover;border-radius:10px;box-shadow:var(--shadow);display:block;margin:0 auto 20px}
 .book h3{font-size:26px;margin:0 0 10px}.book p{color:var(--muted)}
+
+.dropdown{position:relative}.dropdown>button{background:none;border:0;font:inherit;font-size:15px;font-weight:600;color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}.dropdown>button:hover{background:var(--cream);color:var(--orange)}
+.dropdown-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;min-width:230px;z-index:30}
+.dropdown.open .dropdown-menu,.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block}
+.dropdown-menu a{display:block;border-radius:10px}
+.save-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}.save-btn.saved{background:var(--orange);color:#fff;border-color:var(--orange)}
+.card-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.search-bar{display:flex;gap:8px;max-width:560px;margin:0 0 28px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 10px 28px rgba(23,32,25,.08)}
+.search-bar input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 14px;outline:none;min-width:0}
+.search-bar button{border:0;background:var(--orange);color:#fff;font-weight:800;padding:12px 20px;border-radius:12px;cursor:pointer;font:inherit}
+.pagination{display:flex;gap:8px;justify-content:center;align-items:center;margin:40px 0 8px;flex-wrap:wrap}
+.pagination button{min-width:42px;height:42px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;cursor:pointer;padding:0 14px}
+.pagination button.current{background:var(--orange);color:#fff;border-color:var(--orange)}
+.pagination button:disabled{opacity:.45;cursor:default}
+.saved-link{font-weight:700}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:44px}.foot{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}.band{padding:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 """
@@ -99,24 +114,30 @@ def shell(title, desc, canonical, body, root="", extra=""):
 <script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script></head><body>
 <header><div class="bar">
 <a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg" alt="BiteSparks logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
-<nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><a href="{root}about.html">About</a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
+<nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><a href="{root}about.html">About</a><span class="dropdown"><button type="button" aria-haspopup="true" aria-expanded="false">Legal &amp; Privacy ▾</button><span class="dropdown-menu"><a href="{root}about.html">About</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></span></span><a class="saved-link" href="{root}saved.html">♡ Saved <span class="saved-count"></span></a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
 </div></header>
 {body}
 <footer><div class="foot">
 <div><a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg" alt="" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
 <p class="tag">The BiteSparks Blog, recipe stories, history and kitchen technique, explained properly. For the full step-by-step recipes, visit our main site.</p></div>
 <div><h4>BiteSparks Blog</h4><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><a href="{root}about.html">About</a></div>
-<div><h4>Legal</h4><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a></div>
+<div><h4>Legal &amp; Privacy</h4><a href="{root}about.html">About</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></div>
 <div><h4>Main Site</h4><a href="https://bitesparks.com">BiteSparks.com, All Recipes</a></div>
 </div><div class="copy"><span>© 2026 BiteSparks Blog by Thejan Mahakumbura.</span><span>Read the story here · Cook it on BiteSparks.com</span></div></footer>
 <script>(function(){{var b=document.getElementById('theme-toggle');function paint(){{var d=document.documentElement.getAttribute('data-theme')==='dark';b.innerHTML='<span class="theme-icon" aria-hidden="true">'+(d?'☀':'☾')+'</span><span class="sr-only">'+(d?'Switch to light mode':'Switch to dark mode')+'</span>';b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}paint();b.addEventListener('click',function(e){{var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',d);try{{localStorage.setItem('bitesparks-blog-theme',d);}}catch(e){{}}paint();}});}})();</script>
+<script>(function(){{var KEY='bitesparks-blog-saved';function get(){{try{{return JSON.parse(localStorage.getItem(KEY))||[]}}catch(e){{return[]}}}}function set(v){{try{{localStorage.setItem(KEY,JSON.stringify(v))}}catch(e){{}}}}
+function paint(){{var s=get();document.querySelectorAll('.saved-count').forEach(function(e){{e.textContent=s.length?'('+s.length+')':''}});
+document.querySelectorAll('[data-save]').forEach(function(b){{var on=s.indexOf(b.getAttribute('data-save'))>-1;b.classList.toggle('saved',on);b.textContent=on?'♥ Saved':'♡ Save';b.setAttribute('aria-pressed',on)}});}}
+document.addEventListener('click',function(e){{var b=e.target.closest('[data-save]');if(b){{var id=b.getAttribute('data-save'),s=get(),i=s.indexOf(id);i>-1?s.splice(i,1):s.push(id);set(s);paint();document.dispatchEvent(new CustomEvent('saved-changed'));}}
+var d=e.target.closest('.dropdown>button');document.querySelectorAll('.dropdown').forEach(function(x){{if(x!== (d&&d.parentElement))x.classList.remove('open')}});if(d){{d.parentElement.classList.toggle('open');d.setAttribute('aria-expanded',d.parentElement.classList.contains('open'))}}}});
+paint();}})();</script>
 </body></html>"""
 
 def card(a, root=""):
-    return f"""<div class="card"><a href="{root}articles/{a['id']}/index.html"><img src="{root}{a['image']}" alt="{esc(a['imageAlt'])}" loading="lazy"></a>
+    return f"""<div class="card" data-search="{esc((a['title']+' '+a['description']+' '+a['category']+' '+ ' '.join(a.get('tags',[]))).lower())}"><a href="{root}articles/{a['id']}/index.html"><img src="{root}{a['image']}" alt="{esc(a['imageAlt'])}" loading="lazy"></a>
 <div class="pad"><p class="eyebrow">{esc(a['eyebrow'])}</p><h3><a href="{root}articles/{a['id']}/index.html">{esc(a['title'])}</a></h3>
 <p>{esc(a['description'])}</p><p class="meta">{esc(a['datePublished'])} · {esc(a['author'])}</p>
-<a class="read" href="{root}articles/{a['id']}/index.html">Read article →</a></div></div>"""
+<div class="card-actions"><a class="read" href="{root}articles/{a['id']}/index.html">Read article →</a><button type="button" class="save-btn" data-save="{a['id']}" aria-pressed="false">♡ Save</button></div></div></div>"""
 
 def main():
     data = json.loads((ROOT/"data/articles.json").read_text()); arts = data["articles"]
@@ -153,10 +174,29 @@ def main():
 </main>""")
     (ROOT/"index.html").write_text(home)
     (ROOT/"articles").mkdir(exist_ok=True)
+    articles_js = '''<script>(function(){var PER=9,page=1,input=document.getElementById('article-search'),cards=[].slice.call(document.querySelectorAll('.card')),note=document.getElementById('q-note'),pager=document.getElementById('pagination');
+function filtered(){var q=input.value.trim().toLowerCase();return cards.filter(function(c){return !q||c.getAttribute('data-search').indexOf(q)>-1})}
+function render(){var list=filtered(),pages=Math.max(1,Math.ceil(list.length/PER));if(page>pages)page=pages;
+cards.forEach(function(c){c.style.display='none'});list.slice((page-1)*PER,page*PER).forEach(function(c){c.style.display=''});
+note.textContent=input.value.trim()?list.length+' article(s) for: '+input.value.trim():'';
+pager.innerHTML='';if(pages<2)return;
+function btn(label,p,cur,dis){var b=document.createElement('button');b.type='button';b.textContent=label;if(cur)b.className='current';b.disabled=!!dis;b.onclick=function(){page=p;render();window.scrollTo({top:0,behavior:'smooth'})};pager.appendChild(b)}
+btn('← Previous',page-1,false,page===1);for(var i=1;i<=pages;i++)btn(i,i,i===page,false);btn('Next →',page+1,false,page===pages);}
+var q=new URLSearchParams(location.search).get('q');if(q)input.value=q;
+input.addEventListener('input',function(){page=1;render()});
+document.getElementById('search-form').addEventListener('submit',function(e){e.preventDefault();page=1;render()});
+render();})();</script>'''
     (ROOT/"articles/index.html").write_text(shell("All Articles | BiteSparks Blog",
         "All BiteSparks Blog recipe articles: history, technique and kitchen science for every dish.",
-        BASE+"/articles/", f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">All articles</h1><p style="color:var(--muted);margin-bottom:34px">Deep-dive guides for the recipes you cook.</p><p id="q-note" style="color:var(--muted)"></p><div class="grid">{"".join(card(a,"../") for a in arts)}</div><script>var q=new URLSearchParams(location.search).get("q");q&&(document.getElementById("q-note").textContent="Showing articles for: "+q)</script></main>', root="../"))
-    urls = [BASE+"/", BASE+"/articles/", BASE+"/books.html", BASE+"/about.html", BASE+"/privacy.html", BASE+"/terms.html"]
+        BASE+"/articles/", f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">All articles</h1><p style="color:var(--muted);margin-bottom:24px">Deep-dive guides for the recipes you cook.</p><form class="search-bar" id="search-form" role="search"><input type="search" id="article-search" placeholder="Search chicken, pasta, dessert…" aria-label="Search articles"><button type="submit">Search</button></form><p id="q-note" style="color:var(--muted)"></p><div class="grid">{"".join(card(a,"../") for a in arts)}</div><nav class="pagination" id="pagination" aria-label="Articles pages"></nav>{articles_js}</main>', root="../"))
+    # Saved page
+    saved_js = '''<script>(function(){function show(){var s=[];try{s=JSON.parse(localStorage.getItem('bitesparks-blog-saved'))||[]}catch(e){}
+var n=0;document.querySelectorAll('.card').forEach(function(c){var b=c.querySelector('[data-save]');var on=b&&s.indexOf(b.getAttribute('data-save'))>-1;c.style.display=on?'':'none';if(on)n++});
+document.getElementById('saved-empty').style.display=n?'none':'';}
+document.addEventListener('saved-changed',show);show();})();</script>'''
+    (ROOT/"saved.html").write_text(shell("Saved Articles | BiteSparks Blog","Articles you saved on BiteSparks Blog, stored only in your browser.",BASE+"/saved.html",
+        f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">Saved articles</h1><p style="color:var(--muted)">Saved only in this browser, like Saved recipes on BiteSparks.com.</p><p id="saved-empty" style="display:none">No saved articles yet. Tap ♡ Save on any article.</p><div class="grid">{"".join(card(a) for a in arts)}</div>{saved_js}</main>'))
+    urls = [BASE+"/", BASE+"/articles/", BASE+"/books.html", BASE+"/about.html", BASE+"/contact.html", BASE+"/privacy.html", BASE+"/terms.html", BASE+"/disclaimer.html", BASE+"/cookie-policy.html", BASE+"/editorial-standards.html"]
     for a in arts:
         url = f"{BASE}/articles/{a['id']}/"; urls.append(url)
         toc = "".join(f'<a href="#{slug(s["heading"])}">{esc(s["heading"])}</a>' for s in a["sections"])
@@ -176,7 +216,7 @@ def main():
         body = f"""<article>
 <p class="crumb"><a href="../../index.html">Home</a> · <a href="../index.html">Articles</a> · {esc(a['category'])}</p>
 <p class="eyebrow">{esc(a['eyebrow'])}</p><h1>{esc(a['title'])}</h1>
-<p class="meta">By {esc(a['author'])} · {esc(a['datePublished'])}</p>
+<p class="meta">By {esc(a['author'])} · {esc(a['datePublished'])} &nbsp;<button type="button" class="save-btn" data-save="{a['id']}" aria-pressed="false">♡ Save</button></p>
 <img class="heroimg" src="../../{a['image']}" alt="{esc(a['imageAlt'])}">
 {''.join(f"<p>{esc(p)}</p>" for p in a['intro'])}
 <div class="toc"><strong>In this article</strong>{toc}</div>
@@ -212,12 +252,19 @@ def main():
         f'<div class="books-grid">{book_cards}</div>'
         f'<div style="height:48px"></div><div class="band"><div><h2>Want the recipes too?</h2><p>Browse hundreds of easy, family-friendly recipes on our main site, BiteSparks.com.</p></div>'
         f'<a class="btn" href="https://bitesparks.com/recipes.html">Browse Recipes</a></div></main>'))
-    for name, title, text in [
-        ("about","About","BiteSparks Blog publishes an in-depth article for every BiteSparks recipe: history, ingredients, technique, common mistakes, storage and FAQs, written by Thejan Mahakumbura, author of The Ultimate Chicken Cookbook and The Cozy Christmas Baking Book."),
-        ("privacy","Privacy Policy","This static site does not collect personal data directly. Hosting and any future advertising partners may use cookies; this policy will be updated before ads are enabled."),
-        ("terms","Terms & Conditions","Content is for home-cooking education. Always follow food-safety guidance and use your own judgement with allergens and cooking temperatures.")]:
+    pages = [
+        ("about","About","BiteSparks Blog publishes an in-depth article for every BiteSparks recipe: history, ingredients, technique, common mistakes, storage and FAQs.",["Written by Thejan Mahakumbura, author of The Ultimate Chicken Cookbook and The Cozy Christmas Baking Book.","The full step-by-step recipes live on our main site, BiteSparks.com. This blog explains the story and science behind them."]),
+        ("contact","Contact","Questions, corrections or a recipe you want explained? We would love to hear from you.",["Email: mahakumburathejan0823@gmail.com","For the recipes themselves, visit BiteSparks.com."]),
+        ("privacy","Privacy Policy","This static site does not collect personal data directly and has no accounts or comments.",["Saved articles and your dark or light theme choice are stored only in your own browser (localStorage) and are never sent to us.","Hosting providers may keep standard server logs. If advertising is added in future, this policy and cookie choices will be updated before ads are enabled.","External links (BiteSparks.com, Amazon, sources) have their own privacy policies."]),
+        ("terms","Terms & Conditions","Content is for home-cooking education.",["Always follow food-safety guidance and use your own judgement with allergens and cooking temperatures.","Articles may link to BiteSparks.com recipes and Amazon book pages. Prices and availability there can change.","Please do not copy articles wholesale; short quotes with a link back are welcome."]),
+        ("disclaimer","Disclaimer","Cooking involves heat, sharp tools and allergens. Cook carefully.",["Nutrition and timing notes are estimates. Check ingredient labels for allergens.","Historical notes separate documented fact from legend where sources allow, but food history is not always certain."]),
+        ("cookie-policy","Cookie Policy","This site currently uses no advertising or analytics cookies.",["Your browser stores only your theme choice and saved articles locally on your device. Clearing site data removes them.","If cookies are introduced later, this page will list them first."]),
+        ("editorial-standards","Editorial Standards","How BiteSparks Blog articles are made.",["Independently written, never copied from other recipe sites or books. Book images are never used as article images; images are uniquely generated or attribution-free for commercial use.","Sources are linked in each article. Food-safety temperatures follow USDA guidance.","No fake ratings or reviews. Mistakes are corrected openly."]),
+    ]
+    for name, title, text, paras in pages:
+        body_paras = "".join(f"<p style=\"font-size:18px\">{esc(x)}</p>" for x in paras)
         (ROOT/f"{name}.html").write_text(shell(f"{title} | BiteSparks Blog", text, f"{BASE}/{name}.html",
-            f'<main class="wrap" style="max-width:820px"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:46px">{title}</h1><p style="font-size:18px">{esc(text)}</p></main>'))
+            f'<main class="wrap" style="max-width:820px"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:46px">{title}</h1><p style="font-size:18px">{esc(text)}</p>{body_paras}</main>'))
     (ROOT/"404.html").write_text(shell("Page not found | BiteSparks Blog","Page not found.",BASE+"/404.html",
         '<main class="wrap" style="text-align:center"><h1 class="serif" style="font-size:52px">Page not found</h1><p>That page has left the kitchen.</p><a class="btn" href="index.html">Go Home</a></main>'))
     (ROOT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
