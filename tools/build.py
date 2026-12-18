@@ -99,13 +99,13 @@ def shell(title, desc, canonical, body, root="", extra=""):
 <script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script></head><body>
 <header><div class="bar">
 <a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg" alt="BiteSparks logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
-<nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}books.html">Books</a><a href="{root}about.html">About</a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
+<nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><a href="{root}about.html">About</a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
 </div></header>
 {body}
 <footer><div class="foot">
 <div><a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg" alt="" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
 <p class="tag">The BiteSparks Blog, recipe stories, history and kitchen technique, explained properly. For the full step-by-step recipes, visit our main site.</p></div>
-<div><h4>BiteSparks Blog</h4><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}books.html">Books</a><a href="{root}about.html">About</a></div>
+<div><h4>BiteSparks Blog</h4><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><a href="{root}about.html">About</a></div>
 <div><h4>Legal</h4><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a></div>
 <div><h4>Main Site</h4><a href="https://bitesparks.com">BiteSparks.com, All Recipes</a></div>
 </div><div class="copy"><span>© 2026 BiteSparks Blog by Thejan Mahakumbura.</span><span>Read the story here · Cook it on BiteSparks.com</span></div></footer>
@@ -132,7 +132,7 @@ def main():
 <h1>Every recipe has a story. <em>We tell it properly.</em></h1>
 <p class="lede">The history, science and kitchen technique behind the dishes you love, so every BiteSparks recipe makes sense before you even switch the stove on.</p>
 <form class="hero-search" action="articles/index.html" method="get" role="search"><input type="search" name="q" placeholder="Search chicken, pasta, dessert…" aria-label="Search articles"><button type="submit">Search</button></form>
-<a class="btn" href="articles/index.html">Explore Articles</a><a class="btn ghost" href="https://bitesparks.com">Browse Recipes</a>
+<a class="btn" href="articles/index.html">Explore Articles</a><a class="btn ghost" href="https://bitesparks.com/recipes.html">Browse Recipes</a>
 <div class="hero-chips"><a href="articles/index.html?q=chicken">Chicken</a><a href="articles/index.html?q=pasta">Pasta</a><a href="articles/index.html?q=cake">Cakes</a><a href="articles/index.html?q=christmas">Christmas</a></div>
 </div><figure><img src="assets/images/hero.svg" alt="A bright kitchen table with spaghetti carbonara, roast chicken, tomatoes, basil and crusty bread"><span class="hero-badge"><strong>Reader favourite</strong>Fresh &amp; flavourful, explained</span><figcaption>Every BiteSparks recipe, explained properly.</figcaption></figure>
 </div></section>
@@ -149,7 +149,7 @@ def main():
 </div>
 <div style="height:56px"></div>
 <div class="band"><div><h2>Hungry already?</h2><p>Browse hundreds of easy, family-friendly recipes with full-colour photos on BiteSparks.com.</p></div>
-<a class="btn" href="https://bitesparks.com">Browse Recipes</a></div>
+<a class="btn" href="https://bitesparks.com/recipes.html">Browse Recipes</a></div>
 </main>""")
     (ROOT/"index.html").write_text(home)
     (ROOT/"articles").mkdir(exist_ok=True)
@@ -211,7 +211,7 @@ def main():
         f'<p style="color:var(--muted);margin-bottom:34px">Cookbooks by Thejan Mahakumbura, from the BiteSparks kitchen. Tap a cover to view it on Amazon.</p>'
         f'<div class="books-grid">{book_cards}</div>'
         f'<div style="height:48px"></div><div class="band"><div><h2>Want the recipes too?</h2><p>Browse hundreds of easy, family-friendly recipes on our main site, BiteSparks.com.</p></div>'
-        f'<a class="btn" href="https://bitesparks.com">Browse Recipes</a></div></main>'))
+        f'<a class="btn" href="https://bitesparks.com/recipes.html">Browse Recipes</a></div></main>'))
     for name, title, text in [
         ("about","About","BiteSparks Blog publishes an in-depth article for every BiteSparks recipe: history, ingredients, technique, common mistakes, storage and FAQs, written by Thejan Mahakumbura, author of The Ultimate Chicken Cookbook and The Cozy Christmas Baking Book."),
         ("privacy","Privacy Policy","This static site does not collect personal data directly. Hosting and any future advertising partners may use cookies; this policy will be updated before ads are enabled."),
