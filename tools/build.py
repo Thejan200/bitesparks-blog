@@ -18,7 +18,7 @@ a{color:var(--orange)}img{max-width:100%}
 header{position:sticky;top:0;z-index:20;background:var(--header-bg);backdrop-filter:blur(8px);border-bottom:3px solid var(--orange);box-shadow:0 4px 20px rgba(0,0,0,.06)}
 .bar{max-width:1180px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);font-weight:800;font-size:25px;letter-spacing:-.02em}
-.logo img{width:44px;height:44px;border-radius:12px;display:block}
+.logo img{width:44px;height:44px;border-radius:50%;display:block;background:transparent}
 .logo .sparks{color:var(--orange)}.logo .blog{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--orange);border-radius:999px;padding:4px 10px;margin-left:2px}
 nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap;align-items:center}nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;padding:8px 12px;border-radius:999px}
 nav a:hover,nav a:focus{background:var(--cream);color:var(--orange);outline:none}
@@ -110,15 +110,15 @@ def shell(title, desc, canonical, body, root="", extra=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{root}assets/images/favicon.svg"><link rel="stylesheet" href="{root}assets/css/style.css">{extra}
+<link rel="icon" href="{root}assets/images/favicon.svg?v=2"><link rel="stylesheet" href="{root}assets/css/style.css">{extra}
 <script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script></head><body>
 <header><div class="bar">
-<a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg" alt="BiteSparks logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
+<a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg?v=2" alt="BiteSparks Blog logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
 <nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><span class="dropdown"><button type="button" aria-haspopup="true" aria-expanded="false">Legal &amp; Privacy ▾</button><span class="dropdown-menu"><a href="{root}about.html">About</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></span></span><a class="saved-link" href="{root}saved.html">♡ Saved <span class="saved-count"></span></a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
 </div></header>
 {body}
 <footer><div class="foot">
-<div><a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg" alt="" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
+<div><a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg?v=2" alt="" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
 <p class="tag">The BiteSparks Blog, recipe stories, history and kitchen technique, explained properly. For the full step-by-step recipes, visit our main site.</p></div>
 <div><h4>BiteSparks Blog</h4><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a></div>
 <div><h4>Legal &amp; Privacy</h4><a href="{root}about.html">About</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></div>
