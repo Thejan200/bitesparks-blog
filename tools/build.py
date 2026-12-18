@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""BiteSparks Blog — Option C (white + orange minimal) with BiteSparks.com branding.
+"""BiteSparks Blog, Option C (white + orange minimal) with BiteSparks.com branding.
 LOCAL PREVIEW build. Relative paths so it previews from file:// and GitHub Pages subpath.
 Canonical/OG URLs stay absolute. Do not push without Thejan's final approval."""
 import json, html, pathlib, re
@@ -32,6 +32,16 @@ nav a.cta{background:var(--orange);color:#fff}nav a.cta:hover{background:var(--o
 .btn:hover{background:#d14e1a}.btn.ghost{background:var(--surface);color:var(--ink)!important;border:2px solid var(--orange);box-shadow:none;margin-left:10px}
 .hero figure{margin:0}.hero figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;box-shadow:var(--shadow);display:block}
 .hero figcaption{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
+.hero h1 em{color:var(--orange);font-style:italic}
+.hero-search{display:flex;gap:8px;max-width:520px;margin:0 0 22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 10px 28px rgba(23,32,25,.08)}
+.hero-search input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:10px 14px;outline:none;min-width:0}
+.hero-search button{border:0;background:var(--orange);color:#fff;font-weight:800;padding:12px 20px;border-radius:12px;cursor:pointer;font:inherit}
+.hero-search button:hover{background:#d14e1a}
+.hero-chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.hero-chips a{text-decoration:none;font-weight:700;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.hero-chips a:hover{color:var(--orange);border-color:var(--orange)}
+.hero figure{position:relative}.hero-badge{position:absolute;left:18px;bottom:44px;background:rgba(18,17,16,.88);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.45;box-shadow:var(--shadow)}
+.hero-badge strong{display:block;color:var(--orange2);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
 .wrap{max-width:1180px;margin:auto;padding:56px 24px}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
 .sec-head h2{font-size:clamp(30px,4vw,42px);margin:0}.sec-head p{color:var(--muted);margin:6px 0 0}
@@ -58,10 +68,10 @@ article p{font-size:18px;color:var(--ink)}
 .toc strong{display:block;margin-bottom:8px}.toc a{display:block;text-decoration:none;padding:3px 0;font-weight:600}
 .cta-box{background:var(--green);color:#e9f2ec;border-radius:22px;padding:34px;margin:44px 0}
 .cta-box h2{color:#fff;margin-top:0}.cta-box p{color:#c4d6ca}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0}.tags span{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0}.tags a{text-decoration:none;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700;color:var(--ink)}
 footer{background:var(--footer-bg);color:var(--footer-ink);margin-top:20px;border-top:3px solid var(--orange)}footer .logo{color:#fff}
 .foot{max-width:1180px;margin:auto;padding:52px 24px 30px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
-.foot h4{color:#fff;margin:0 0 14px;font-size:16px}.foot a{display:block;color:var(--footer-ink);text-decoration:none;padding:4px 0}.foot a:hover{color:var(--orange2)}
+.foot h4{color:#fff;margin:0 0 14px;font-size:16px}.foot a{display:block;width:fit-content;max-width:100%;color:var(--footer-ink);text-decoration:none;padding:4px 0}.foot a:hover{color:var(--orange2)}
 .foot .tag{max-width:320px}.copy{max-width:1180px;margin:auto;padding:18px 24px 30px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:42px;height:40px;padding:0;border:1px solid #d0c5b7;border-radius:11px;background:#ebe4da;color:#172019;font:600 16px 'DM Sans',Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;flex:0 0 auto}.theme-toggle .theme-icon{font-size:17px;line-height:1}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .theme-toggle:hover{transform:translateY(-1px);background:#f3e7d8}
@@ -94,10 +104,10 @@ def shell(title, desc, canonical, body, root="", extra=""):
 {body}
 <footer><div class="foot">
 <div><a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg" alt="" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
-<p class="tag">The BiteSparks Blog — recipe stories, history and kitchen technique, explained properly. For the full step-by-step recipes, visit our main site.</p></div>
+<p class="tag">The BiteSparks Blog, recipe stories, history and kitchen technique, explained properly. For the full step-by-step recipes, visit our main site.</p></div>
 <div><h4>BiteSparks Blog</h4><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}books.html">Books</a><a href="{root}about.html">About</a></div>
 <div><h4>Legal</h4><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a></div>
-<div><h4>Main Site</h4><a href="https://bitesparks.com">BiteSparks.com — All Recipes</a></div>
+<div><h4>Main Site</h4><a href="https://bitesparks.com">BiteSparks.com, All Recipes</a></div>
 </div><div class="copy"><span>© 2026 BiteSparks Blog by Thejan Mahakumbura.</span><span>Read the story here · Cook it on BiteSparks.com</span></div></footer>
 <script>(function(){{var b=document.getElementById('theme-toggle');function paint(){{var d=document.documentElement.getAttribute('data-theme')==='dark';b.innerHTML='<span class="theme-icon" aria-hidden="true">'+(d?'☀':'☾')+'</span><span class="sr-only">'+(d?'Switch to light mode':'Switch to dark mode')+'</span>';b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}paint();b.addEventListener('click',function(e){{var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',d);try{{localStorage.setItem('bitesparks-blog-theme',d);}}catch(e){{}}paint();}});}})();</script>
 </body></html>"""
@@ -118,20 +128,22 @@ def main():
         "In-depth recipe articles from BiteSparks: the history, technique, ingredients and mistakes behind every dish, with a link to the full recipe.",
         BASE+"/", f"""
 <section class="hero"><div class="hero-in"><div>
-<p class="eyebrow">BiteSparks Blog · Recipe Guides</p>
-<h1>How to Make<span class="o">Spaghetti Carbonara</span></h1>
-<p class="lede">The real Roman classic, explained step by step — its history, the egg-emulsion technique, and the mistakes that turn glossy sauce into scrambled egg.</p>
-<a class="btn" href="articles/{a0['id']}/index.html">Read Article</a><a class="btn ghost" href="{esc(a0['recipeUrl'])}">View the Recipe</a>
-</div><figure><img src="assets/images/hero.svg" alt="A bright kitchen table with spaghetti carbonara, roast chicken, tomatoes, basil and crusty bread"><figcaption>Every BiteSparks recipe, explained properly.</figcaption></figure>
+<p class="eyebrow">✦ Cook Something Great · Recipe Stories</p>
+<h1>Every recipe has a story. <em>We tell it properly.</em></h1>
+<p class="lede">The history, science and kitchen technique behind the dishes you love, so every BiteSparks recipe makes sense before you even switch the stove on.</p>
+<form class="hero-search" action="articles/index.html" method="get" role="search"><input type="search" name="q" placeholder="Search chicken, pasta, dessert…" aria-label="Search articles"><button type="submit">Search</button></form>
+<a class="btn" href="articles/index.html">Explore Articles</a><a class="btn ghost" href="https://bitesparks.com">Browse Recipes</a>
+<div class="hero-chips"><a href="articles/index.html?q=chicken">Chicken</a><a href="articles/index.html?q=pasta">Pasta</a><a href="articles/index.html?q=cake">Cakes</a><a href="articles/index.html?q=christmas">Christmas</a></div>
+</div><figure><img src="assets/images/hero.svg" alt="A bright kitchen table with spaghetti carbonara, roast chicken, tomatoes, basil and crusty bread"><span class="hero-badge"><strong>Reader favourite</strong>Fresh &amp; flavourful, explained</span><figcaption>Every BiteSparks recipe, explained properly.</figcaption></figure>
 </div></section>
 <main class="wrap">
-<div class="sec-head"><div><p class="eyebrow">Latest Articles</p><h2>From the BiteSparks kitchen</h2><p>One in-depth article for every recipe — history, science and technique.</p></div>
+<div class="sec-head"><div><p class="eyebrow">Latest Articles</p><h2>From the BiteSparks kitchen</h2><p>One in-depth article for every recipe, history, science and technique.</p></div>
 <a class="read" href="articles/index.html">All articles →</a></div>
 <div class="grid">{cards}</div>
 <div style="height:56px"></div>
 <div class="sec-head"><div><p class="eyebrow">How It Works</p><h2>Read it. Understand it. Cook it.</h2></div></div>
 <div class="steps">
-<div class="step"><div class="n">1</div><h3>The story</h3><p>Where the dish came from — documented history separated from legend.</p></div>
+<div class="step"><div class="n">1</div><h3>The story</h3><p>Where the dish came from, documented history separated from legend.</p></div>
 <div class="step"><div class="n">2</div><h3>The technique</h3><p>What each ingredient does, and the method details that make it work.</p></div>
 <div class="step"><div class="n">3</div><h3>Cook it now</h3><p>Every article links straight to the full step-by-step recipe on BiteSparks.com.</p></div>
 </div>
@@ -143,7 +155,7 @@ def main():
     (ROOT/"articles").mkdir(exist_ok=True)
     (ROOT/"articles/index.html").write_text(shell("All Articles | BiteSparks Blog",
         "All BiteSparks Blog recipe articles: history, technique and kitchen science for every dish.",
-        BASE+"/articles/", f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">All articles</h1><p style="color:var(--muted);margin-bottom:34px">Deep-dive guides for the recipes you cook.</p><div class="grid">{"".join(card(a,"../") for a in arts)}</div></main>', root="../"))
+        BASE+"/articles/", f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">All articles</h1><p style="color:var(--muted);margin-bottom:34px">Deep-dive guides for the recipes you cook.</p><p id="q-note" style="color:var(--muted)"></p><div class="grid">{"".join(card(a,"../") for a in arts)}</div><script>var q=new URLSearchParams(location.search).get("q");q&&(document.getElementById("q-note").textContent="Showing articles for: "+q)</script></main>', root="../"))
     urls = [BASE+"/", BASE+"/articles/", BASE+"/books.html", BASE+"/about.html", BASE+"/privacy.html", BASE+"/terms.html"]
     for a in arts:
         url = f"{BASE}/articles/{a['id']}/"; urls.append(url)
@@ -152,9 +164,10 @@ def main():
         faq = "".join(f"<h3>{esc(f['question'])}</h3><p>{esc(f['answer'])}</p>" for f in a.get("faq",[]))
         sources = ""
         if a.get("sources"):
-            items = "".join(f'<li>{esc(s) if isinstance(s,str) else esc(s.get("title",s))}</li>' for s in a["sources"])
+            items = "".join((f'<li><a href="{esc(s.get("url",""))}" target="_blank" rel="noopener noreferrer">{esc(s.get("label", s.get("title","Source")))}</a></li>' if isinstance(s,dict) else f'<li>{esc(s)}</li>') for s in a["sources"])
             sources = f"<h2>Sources</h2><ul>{items}</ul>"
-        tags = "".join(f"<span>{esc(t)}</span>" for t in a.get("tags",[]))
+        from urllib.parse import quote_plus
+        tags = "".join(f'<a href="../../articles/index.html?q={quote_plus(t)}">{esc(t)}</a>' for t in a.get("tags",[]))
         ld = {"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["description"],
               "image":[f"{BASE}/{a['image']}"],"author":{"@type":"Person","name":a["author"]},
               "datePublished":a["datePublished"],"dateModified":a["dateModified"],"mainEntityOfPage":url}
@@ -179,11 +192,11 @@ def main():
     books = [
         ("The Ultimate Chicken Cookbook", "assets/images/book-ultimate-chicken-cookbook.svg",
          "Cover of The Ultimate Chicken Cookbook by Thejan Mahakumbura",
-         "Easy, family-friendly chicken recipes for every day of the week — from cozy roasts to quick weeknight dinners. Available in paperback and Kindle.",
+         "Easy, family-friendly chicken recipes for every day of the week, from cozy roasts to quick weeknight dinners. Available in paperback and Kindle.",
          "https://www.amazon.com/dp/B0HWJT3RTR"),
         ("The Cozy Christmas Baking Book", "assets/images/book-cozy-christmas-baking.svg",
          "Cover of The Cozy Christmas Baking Book by Thejan Mahakumbura",
-         "Warm, festive bakes for the holiday season — cookies, cakes and Christmas treats to share with family and friends. Available in paperback and Kindle.",
+         "Warm, festive bakes for the holiday season, cookies, cakes and Christmas treats to share with family and friends. Available in paperback and Kindle.",
          "https://www.amazon.com/dp/B0HWLG2R5D"),
     ]
     book_cards = "".join(
@@ -200,7 +213,7 @@ def main():
         f'<div style="height:48px"></div><div class="band"><div><h2>Want the recipes too?</h2><p>Browse hundreds of easy, family-friendly recipes on our main site, BiteSparks.com.</p></div>'
         f'<a class="btn" href="https://bitesparks.com">Browse Recipes</a></div></main>'))
     for name, title, text in [
-        ("about","About","BiteSparks Blog publishes an in-depth article for every BiteSparks recipe: history, ingredients, technique, common mistakes, storage and FAQs — written by Thejan Mahakumbura, author of The Ultimate Chicken Cookbook and The Cozy Christmas Baking Book."),
+        ("about","About","BiteSparks Blog publishes an in-depth article for every BiteSparks recipe: history, ingredients, technique, common mistakes, storage and FAQs, written by Thejan Mahakumbura, author of The Ultimate Chicken Cookbook and The Cozy Christmas Baking Book."),
         ("privacy","Privacy Policy","This static site does not collect personal data directly. Hosting and any future advertising partners may use cookies; this policy will be updated before ads are enabled."),
         ("terms","Terms & Conditions","Content is for home-cooking education. Always follow food-safety guidance and use your own judgement with allergens and cooking temperatures.")]:
         (ROOT/f"{name}.html").write_text(shell(f"{title} | BiteSparks Blog", text, f"{BASE}/{name}.html",
