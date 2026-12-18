@@ -75,7 +75,7 @@ html[data-theme="dark"] .theme-toggle:hover{background:#303631}
 
 .dropdown{position:relative}.dropdown>button{background:none;border:0;font:inherit;font-size:15px;font-weight:600;color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}.dropdown>button:hover{background:var(--cream);color:var(--orange)}
 .dropdown-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;min-width:230px;z-index:30}
-.dropdown.open .dropdown-menu,.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block}
+.dropdown.open .dropdown-menu{display:block}
 .dropdown-menu a{display:block;border-radius:10px}
 .save-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}.save-btn.saved{background:var(--orange);color:#fff;border-color:var(--orange)}
 .card-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
