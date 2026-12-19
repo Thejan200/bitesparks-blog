@@ -1,6 +1,6 @@
 # BiteSparks Blog
 
-Article guides for BiteSparks recipes. Live at https://thejan200.github.io/bitesparks-blog/
+Article guides for BiteSparks recipes. Live at https://bitesparksblog.com/
 
 Add an article: append to `data/articles.json`, add a unique generated image (never a book image), run `python3 tools/build.py`.
 

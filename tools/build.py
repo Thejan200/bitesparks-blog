@@ -4,7 +4,7 @@ LOCAL PREVIEW build. Relative paths so it previews from file:// and GitHub Pages
 Canonical/OG URLs stay absolute. Do not push without Thejan's final approval."""
 import json, html, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BASE = "https://thejan200.github.io/bitesparks-blog"
+BASE = "https://bitesparksblog.com"
 SITE = "BiteSparks Blog"
 def esc(s): return html.escape(str(s), quote=True)
 def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
@@ -270,7 +270,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
     (ROOT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    (ROOT/"README.md").write_text("# BiteSparks Blog\n\nArticle guides for BiteSparks recipes. Live at https://thejan200.github.io/bitesparks-blog/\n\nAdd an article: append to `data/articles.json`, add a unique generated image (never a book image), run `python3 tools/build.py`.\n\nFeatures: generated hero (`assets/images/hero.svg`), own BiteSparks Blog footer, dark/light toggle (localStorage `bitesparks-blog-theme`, respects prefers-color-scheme), `books.html` with real book covers.\n")
+    (ROOT/"README.md").write_text("# BiteSparks Blog\n\nArticle guides for BiteSparks recipes. Live at https://bitesparksblog.com/\n\nAdd an article: append to `data/articles.json`, add a unique generated image (never a book image), run `python3 tools/build.py`.\n\nFeatures: generated hero (`assets/images/hero.svg`), own BiteSparks Blog footer, dark/light toggle (localStorage `bitesparks-blog-theme`, respects prefers-color-scheme), `books.html` with real book covers.\n")
     print("built preview:", len(arts), "articles,", len(urls), "urls")
 
 if __name__ == "__main__": main()
