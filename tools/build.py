@@ -144,7 +144,7 @@ def main():
     (ROOT/"assets/css").mkdir(parents=True, exist_ok=True)
     (ROOT/"assets/css/style.css").write_text(CSS)
     a0 = arts[0]
-    cards = "".join(card(a) for a in arts)
+    cards = "".join(card(a) for a in arts[:9])
     home = shell("BiteSparks Blog | Recipe Guides, History and Kitchen Technique",
         "In-depth recipe articles from BiteSparks: the history, technique, ingredients and mistakes behind every dish, with a link to the full recipe.",
         BASE+"/", f"""
