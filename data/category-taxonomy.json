@@ -1,0 +1,231 @@
+{
+  "version": 2,
+  "title": "BiteSparks Blog Category Taxonomy",
+  "description": "Same category and overlay system as BiteSparks.com, adapted for articles. Each article has one primary category plus overlay categories matched from the BiteSparks.com recipe (tags, country and course), so one article can appear in several categories.",
+  "groups": [
+    {
+      "id": "meal",
+      "label": "Browse by Meal",
+      "description": "Find recipes for the part of the day or meal you are planning.",
+      "categories": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ]
+    },
+    {
+      "id": "ingredient",
+      "label": "Browse by Main Ingredient",
+      "description": "Start with the main protein or ingredient you want to cook.",
+      "categories": [
+        "Chicken",
+        "Beef",
+        "Pork",
+        "Seafood"
+      ]
+    },
+    {
+      "id": "dish",
+      "label": "Browse by Dish Type",
+      "description": "Explore familiar recipe formats and comfort-food favorites.",
+      "categories": [
+        "Soup",
+        "Dessert",
+        "Pasta",
+        "Salad",
+        "Appetizer"
+      ]
+    },
+    {
+      "id": "cuisine",
+      "label": "Browse by Cuisine",
+      "description": "Explore recipes by culinary tradition, country, and regional cooking style.",
+      "categories": [
+        "USA",
+        "UK",
+        "Canada",
+        "Australia",
+        "Germany",
+        "Italy"
+      ]
+    },
+    {
+      "id": "lifestyle",
+      "label": "Browse by Lifestyle",
+      "description": "Discover recipes that fit common everyday eating preferences.",
+      "categories": [
+        "Healthy",
+        "Vegetarian"
+      ]
+    },
+    {
+      "id": "convenience",
+      "label": "Browse by Convenience",
+      "description": "Choose recipes based on speed and practical cooking needs.",
+      "categories": [
+        "Quick & Easy"
+      ]
+    },
+    {
+      "id": "occasion",
+      "label": "Browse by Occasion",
+      "description": "Find recipes curated for festive gatherings and seasonal celebrations.",
+      "categories": [
+        "Christmas",
+        "New Year",
+        "Scary Halloween Recipes"
+      ]
+    }
+  ],
+  "categories": {
+    "Breakfast": {
+      "label": "Breakfast",
+      "description": "Easy morning favorites, from pancakes and toast to comforting baked starts.",
+      "icon": "☀️",
+      "showOnLanding": true
+    },
+    "Lunch": {
+      "label": "Lunch",
+      "description": "Easy lunch articles for workdays, relaxed weekends, and satisfying midday meals.",
+      "icon": "🥪",
+      "showOnLanding": true
+    },
+    "Dinner": {
+      "label": "Dinner",
+      "description": "Reliable dinner ideas for weeknights, family meals, and relaxed weekends.",
+      "icon": "🍽️",
+      "showOnLanding": true
+    },
+    "Chicken": {
+      "label": "Chicken",
+      "description": "Popular chicken articles for quick dinners, comfort food, and meal prep.",
+      "icon": "🍗",
+      "showOnLanding": true
+    },
+    "Beef": {
+      "label": "Beef",
+      "description": "Hearty beef dishes including skillet meals, tacos, roasts, and slow-cooked favorites.",
+      "icon": "🥩",
+      "showOnLanding": true
+    },
+    "Pork": {
+      "label": "Pork",
+      "description": "Juicy pork articles for easy weeknight meals and satisfying comfort food.",
+      "icon": "🍖",
+      "showOnLanding": true
+    },
+    "Seafood": {
+      "label": "Seafood",
+      "description": "Fresh and flavorful seafood articles featuring salmon and other favorites.",
+      "icon": "🐟",
+      "showOnLanding": true
+    },
+    "Soup": {
+      "label": "Soup",
+      "description": "Comforting soups made for cozy lunches, easy dinners, and make-ahead meals.",
+      "icon": "🍲",
+      "showOnLanding": true
+    },
+    "Dessert": {
+      "label": "Desserts",
+      "description": "Sweet treats, cookies, cakes, and simple desserts for every occasion.",
+      "icon": "🍰",
+      "showOnLanding": true
+    },
+    "Pasta": {
+      "label": "Pasta",
+      "description": "Pasta articles for simple weeknight meals, family dinners, and comforting classics.",
+      "icon": "🍝",
+      "showOnLanding": true
+    },
+    "Salad": {
+      "label": "Salads",
+      "description": "Fresh salads with practical ingredients for lunches, sides, and lighter meals.",
+      "icon": "🥗",
+      "showOnLanding": true
+    },
+    "Appetizer": {
+      "label": "Appetizers",
+      "description": "Shareable starters, dips, and small bites for gatherings and casual meals.",
+      "icon": "🥣",
+      "showOnLanding": true
+    },
+    "USA": {
+      "label": "🇺🇸 USA: American Classics",
+      "description": "American classics and comfort-food favorites, from casseroles and barbecue to Southern and Italian-American staples.",
+      "icon": "🇺🇸",
+      "showOnLanding": true
+    },
+    "Canada": {
+      "label": "🇨🇦 Canada: Maple Classics",
+      "description": "Canadian comfort food and maple-inspired favorites, from glazed roasts to cozy family meals.",
+      "icon": "🇨🇦",
+      "showOnLanding": true
+    },
+    "Australia": {
+      "label": "🇦🇺 Australia: Aussie Classics",
+      "description": "Australian pub favorites, savoury pies, roasts, and easy coastal seafood articles for everyday home cooking.",
+      "icon": "🇦🇺",
+      "showOnLanding": true
+    },
+    "Germany": {
+      "label": "🇩🇪 Germany: German Classics",
+      "description": "German comfort-food classics, from crisp schnitzel and sausages to slow braises, potato sides, and hearty soups.",
+      "icon": "🇩🇪",
+      "showOnLanding": true
+    },
+    "Italy": {
+      "label": "🇮🇹 Italy: Italian Classics",
+      "description": "Italian classics built on good pasta, cured pork, hard cheese, tomatoes, and olive oil, from Roman carbonara to slow Sunday sauces.",
+      "icon": "🇮🇹",
+      "showOnLanding": true
+    },
+    "UK": {
+      "label": "🇬🇧 UK: British Classics",
+      "description": "Traditional British favorites, comforting bakes, iconic puddings, savory pies, and Britain’s celebrated multicultural dishes.",
+      "icon": "🇬🇧",
+      "showOnLanding": true
+    },
+    "Healthy": {
+      "label": "Healthy",
+      "description": "Balanced articles built around practical ingredients and everyday cooking.",
+      "icon": "🥬",
+      "showOnLanding": true
+    },
+    "Vegetarian": {
+      "label": "Vegetarian",
+      "description": "Flavorful meat-free articles packed with vegetables, grains, and simple ingredients.",
+      "icon": "🥕",
+      "showOnLanding": true
+    },
+    "Quick & Easy": {
+      "label": "Quick & Easy",
+      "description": "Straightforward articles designed for busy days and efficient home cooking.",
+      "icon": "⏱️",
+      "showOnLanding": true
+    },
+    "Christmas": {
+      "label": "🎄 Christmas Recipes",
+      "description": "Festive mains, comforting sides, holiday bakes, puddings, pies, and treats for Christmas gatherings.",
+      "icon": "🎄",
+      "showOnLanding": true
+    },
+    "New Year": {
+      "label": "🎉 New Year Recipes",
+      "description": "Celebration dinners, party bites, desserts, and relaxed brunch favorites for welcoming the New Year.",
+      "icon": "🎉",
+      "showOnLanding": true
+    },
+    "Scary Halloween Recipes": {
+      "label": "🎃 Scary Halloween Recipes",
+      "description": "Playful Halloween party food with spooky shapes, bold colours, and practical step-by-step methods for sharing.",
+      "icon": "🎃",
+      "showOnLanding": true
+    }
+  },
+  "recipeMetadata": {
+    "primaryCategory": "primaryCategory",
+    "overlayCategories": "overlayCategories",
+    "sourceRecipe": "recipeUrl"
+  }
+}

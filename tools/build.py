@@ -7,7 +7,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 BASE = "https://bitesparksblog.com"
 SITE = "BiteSparks Blog"
 def esc(s): return html.escape(str(s), quote=True)
-def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
+def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower().strip().replace('&',' and ')).strip('-')
+TOTAL = 0
+TAX = {"groups": [], "categories": {}}
+COUNTS = {}
+def cat_label(c): return TAX["categories"].get(c, {}).get("label", c)
+def cat_url(c, root=""): return f"{root}categories/{slug(c)}/index.html"
+def article_cats(a):
+    cats = a.get("categories") or [a.get("primaryCategory") or a.get("category")] + list(a.get("overlayCategories", []))
+    return [c for c in cats if c]
 
 CSS = """
 :root{--green:#0e241b;--orange:#e85d25;--orange2:#ff7440;--ink:#172019;--muted:#5b665f;--cream:#fffaf2;--line:#f0e2d4;--bg:#ffffff;--surface:#ffffff;--header-bg:rgba(255,255,255,.96);--footer-bg:#14201a;--footer-ink:#c9d8ce;--shadow:0 18px 45px rgba(23,32,25,.12);color-scheme:light}
@@ -84,6 +92,16 @@ html[data-theme="dark"] .theme-toggle:hover{background:#303631}
 .book img{width:220px;aspect-ratio:5/8;object-fit:cover;border-radius:10px;box-shadow:var(--shadow);display:block;margin:0 auto 20px}
 .book h3{font-size:26px;margin:0 0 10px}.book p{color:var(--muted)}
 
+.count-pill{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;vertical-align:middle}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}.hero-stats span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}.hero-stats strong{color:var(--orange)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.cat-card{display:block;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:20px;padding:24px;text-decoration:none;color:var(--ink);box-shadow:0 8px 28px rgba(23,32,25,.07);transition:transform .18s,box-shadow .18s}
+a.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);color:var(--ink)}
+.cat-card .icon{font-size:30px}.cat-card h3{font-size:23px;margin:10px 0 6px}.cat-card p{color:var(--muted);margin:0 0 12px;font-size:14.5px}
+.cat-card.empty{opacity:.62;border-top-color:var(--line)}
+.cat-group{margin:0 0 52px}.cat-group h2{font-size:32px;margin:0 0 6px}.cat-group>p{color:var(--muted);margin:0 0 22px}
+.cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.cat-chips a{text-decoration:none;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700;color:var(--ink)}.cat-chips a:hover{color:var(--orange);border-color:var(--orange)}.cat-chips a.primary{background:var(--orange);color:#fff;border-color:var(--orange)}
+.card .cat-chips{margin:12px 0 0}.card .cat-chips a{font-size:12.5px;padding:3px 10px}
 .dropdown{position:relative}.dropdown>button{background:none;border:0;font:inherit;font-size:15px;font-weight:600;color:var(--ink);padding:8px 12px;border-radius:999px;cursor:pointer}.dropdown>button:hover{background:var(--cream);color:var(--orange)}
 .dropdown-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:10px;min-width:230px;z-index:30}
 .dropdown.open .dropdown-menu{display:block}
@@ -114,13 +132,13 @@ def shell(title, desc, canonical, body, root="", extra=""):
 <script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script></head><body>
 <header><div class="bar">
 <a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg?v=3" alt="BiteSparks Blog logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
-<nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><span class="dropdown"><button type="button" aria-haspopup="true" aria-expanded="false">Legal &amp; Privacy ▾</button><span class="dropdown-menu"><a href="{root}about.html">About</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></span></span><a class="saved-link" href="{root}saved.html">♡ Saved <span class="saved-count"></span></a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
+<nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}categories.html">Categories</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><span class="dropdown"><button type="button" aria-haspopup="true" aria-expanded="false">Legal &amp; Privacy ▾</button><span class="dropdown-menu"><a href="{root}about.html">About</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></span></span><a class="saved-link" href="{root}saved.html">♡ Saved <span class="saved-count"></span></a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
 </div></header>
 {body}
 <footer><div class="foot">
 <div><a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg?v=3" alt="" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
 <p class="tag">The BiteSparks Blog, recipe stories, history and kitchen technique, explained properly. For the full step-by-step recipes, visit our main site.</p></div>
-<div><h4>BiteSparks Blog</h4><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a></div>
+<div><h4>BiteSparks Blog</h4><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}categories.html">Categories</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a></div>
 <div><h4>Legal &amp; Privacy</h4><a href="{root}about.html">About</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></div>
 <div><h4>Main Site</h4><a href="https://bitesparks.com">BiteSparks.com, All Recipes</a></div>
 </div><div class="copy"><span>© 2026 BiteSparks Blog by Thejan Mahakumbura.</span><span>Read the story here · Cook it on BiteSparks.com</span></div></footer>
@@ -134,17 +152,31 @@ paint();}})();</script>
 </body></html>"""
 
 def card(a, root=""):
-    return f"""<div class="card" data-search="{esc((a['title']+' '+a['description']+' '+a['category']+' '+ ' '.join(a.get('tags',[]))).lower())}"><a href="{root}articles/{a['id']}/index.html"><img src="{root}{a['image']}" alt="{esc(a['imageAlt'])}" loading="lazy"></a>
+    chips = "".join(f'<a class="{"primary" if c == a.get("primaryCategory") else ""}" href="{cat_url(c, root)}">{esc(cat_label(c))}</a>' for c in article_cats(a)[:4])
+    return f"""<div class="card" data-search="{esc((a['title']+' '+a['description']+' '+a['category']+' '+' '.join(article_cats(a))+' '+ ' '.join(a.get('tags',[]))).lower())}"><a href="{root}articles/{a['id']}/index.html"><img src="{root}{a['image']}" alt="{esc(a['imageAlt'])}" loading="lazy"></a>
 <div class="pad"><p class="eyebrow">{esc(a['eyebrow'])}</p><h3><a href="{root}articles/{a['id']}/index.html">{esc(a['title'])}</a></h3>
-<p>{esc(a['description'])}</p><p class="meta">{esc(a['datePublished'])} · {esc(a['author'])}</p>
+<p>{esc(a['description'])}</p><div class="cat-chips">{chips}</div><p class="meta" style="margin-top:12px">{esc(a['datePublished'])} · {esc(a['author'])}</p>
 <div class="card-actions"><a class="read" href="{root}articles/{a['id']}/index.html">Read article →</a><button type="button" class="save-btn" data-save="{a['id']}" aria-pressed="false">♡ Save</button></div></div></div>"""
 
 def main():
+    global TOTAL, TAX, COUNTS
     data = json.loads((ROOT/"data/articles.json").read_text()); arts = data["articles"]
+    TAX = json.loads((ROOT/"data/category-taxonomy.json").read_text())
+    TOTAL = len(arts)
+    for a in arts:
+        assert a.get("primaryCategory") in TAX["categories"], f"{a['id']}: primaryCategory missing/not in taxonomy"
+        assert all(c in TAX["categories"] for c in a.get("overlayCategories", [])), f"{a['id']}: overlay not in taxonomy"
+        assert set(article_cats(a)) == {a["primaryCategory"], *a.get("overlayCategories", [])}, f"{a['id']}: categories mismatch"
+    COUNTS = {c: sum(1 for a in arts if c in article_cats(a)) for c in TAX["categories"]}
     (ROOT/"assets/css").mkdir(parents=True, exist_ok=True)
     (ROOT/"assets/css/style.css").write_text(CSS)
     a0 = arts[0]
     cards = "".join(card(a) for a in arts[:9])
+    top_cats = sorted([c for c in TAX["categories"] if COUNTS[c] > 0], key=lambda c: -COUNTS[c])[:8]
+    cat_cards_home = "".join(
+        f'<a class="cat-card" href="{cat_url(c)}"><span class="icon">{esc(TAX["categories"][c].get("icon","🍴"))}</span>'
+        f'<h3>{esc(cat_label(c))}</h3><p>{esc(TAX["categories"][c].get("description",""))}</p>'
+        '</a>' for c in top_cats)
     home = shell("BiteSparks Blog | Recipe Guides, History and Kitchen Technique",
         "In-depth recipe articles from BiteSparks: the history, technique, ingredients and mistakes behind every dish, with a link to the full recipe.",
         BASE+"/", f"""
@@ -154,6 +186,7 @@ def main():
 <p class="lede">The history, science and kitchen technique behind the dishes you love, so every BiteSparks recipe makes sense before you even switch the stove on.</p>
 <form class="hero-search" action="articles/index.html" method="get" role="search"><input type="search" name="q" placeholder="Search chicken, pasta, dessert…" aria-label="Search articles"><button type="submit">Search</button></form>
 <a class="btn" href="articles/index.html">Explore Articles</a><a class="btn ghost" href="https://bitesparks.com/recipes.html">Browse Recipes</a>
+<div class="hero-stats"><span><strong>{TOTAL}</strong> articles</span><span>New guides added regularly</span></div>
 <div class="hero-chips"><a href="articles/index.html?q=chicken">Chicken</a><a href="articles/index.html?q=pasta">Pasta</a><a href="articles/index.html?q=cake">Cakes</a><a href="articles/index.html?q=christmas">Christmas</a></div>
 </div><figure><img src="assets/images/hero.svg" alt="A bright kitchen table with spaghetti carbonara, roast chicken, tomatoes, basil and crusty bread"><span class="hero-badge"><strong>Reader favourite</strong>Fresh &amp; flavourful, explained</span><figcaption>Every BiteSparks recipe, explained properly.</figcaption></figure>
 </div></section>
@@ -161,6 +194,10 @@ def main():
 <div class="sec-head"><div><p class="eyebrow">Latest Articles</p><h2>From the BiteSparks kitchen</h2><p>One in-depth article for every recipe, history, science and technique.</p></div>
 <a class="read" href="articles/index.html">All articles →</a></div>
 <div class="grid">{cards}</div>
+<div style="height:56px"></div>
+<div class="sec-head"><div><p class="eyebrow">Browse by Category</p><h2>Find your next article</h2><p>{TOTAL} articles, the same category system as BiteSparks.com.</p></div>
+<a class="read" href="categories.html">All categories →</a></div>
+<div class="cat-grid">{cat_cards_home}</div>
 <div style="height:56px"></div>
 <div class="sec-head"><div><p class="eyebrow">How It Works</p><h2>Read it. Understand it. Cook it.</h2></div></div>
 <div class="steps">
@@ -188,7 +225,50 @@ document.getElementById('search-form').addEventListener('submit',function(e){e.p
 render();})();</script>'''
     (ROOT/"articles/index.html").write_text(shell("All Articles | BiteSparks Blog",
         "All BiteSparks Blog recipe articles: history, technique and kitchen science for every dish.",
-        BASE+"/articles/", f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">All articles</h1><p style="color:var(--muted);margin-bottom:24px">Deep-dive guides for the recipes you cook.</p><form class="search-bar" id="search-form" role="search"><input type="search" id="article-search" placeholder="Search chicken, pasta, dessert…" aria-label="Search articles"><button type="submit">Search</button></form><p id="q-note" style="color:var(--muted)"></p><div class="grid">{"".join(card(a,"../") for a in arts)}</div><nav class="pagination" id="pagination" aria-label="Articles pages"></nav>{articles_js}</main>', root="../"))
+        BASE+"/articles/", f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">All articles <span class="count-pill">{TOTAL} articles</span></h1><p style="color:var(--muted);margin-bottom:24px">Deep-dive guides for the recipes you cook. Browse by <a href="../categories.html">category</a> or search below.</p><form class="search-bar" id="search-form" role="search"><input type="search" id="article-search" placeholder="Search chicken, pasta, dessert…" aria-label="Search articles"><button type="submit">Search</button></form><p id="q-note" style="color:var(--muted)"></p><div class="grid">{"".join(card(a,"../") for a in arts)}</div><nav class="pagination" id="pagination" aria-label="Articles pages"></nav>{articles_js}</main>', root="../"))
+    # Categories index + category pages (same taxonomy/overlay system as BiteSparks.com)
+    def cat_card(c, root=""):
+        d = TAX["categories"][c]; n = COUNTS[c]
+        inner = (f'<span class="icon">{esc(d.get("icon","🍴"))}</span><h3>{esc(cat_label(c))}</h3>'
+                 f'<p>{esc(d.get("description",""))}</p>'
+                 '')
+        if n == 0:
+            return f'<div class="cat-card empty" data-cat-search="{esc((c+" "+cat_label(c)).lower())}">{inner}<p style="margin-top:10px">Coming soon</p></div>'
+        return f'<a class="cat-card" data-cat-search="{esc((c+" "+cat_label(c)).lower())}" href="{cat_url(c, root)}">{inner}</a>'
+    groups_html = ""
+    for g in TAX["groups"]:
+        groups_html += (f'<section class="cat-group"><p class="eyebrow">{esc(g["label"])}</p><h2>{esc(g["label"])}</h2>'
+                        f'<p>{esc(g.get("description",""))}</p><div class="cat-grid">'
+                        + "".join(cat_card(c) for c in g["categories"]) + "</div></section>")
+    cat_search_js = """<script>(function(){var i=document.getElementById('cat-search');if(!i)return;i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();document.querySelectorAll('[data-cat-search]').forEach(function(c){c.style.display=!q||c.getAttribute('data-cat-search').indexOf(q)>-1?'':'none'});document.querySelectorAll('.cat-group').forEach(function(g){var any=[].some.call(g.querySelectorAll('[data-cat-search]'),function(c){return c.style.display!=='none'});g.style.display=any?'':'none'})});})();</script>"""
+    cat_ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"Article Categories | BiteSparks Blog","url":BASE+"/categories.html",
+              "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":cat_label(c),"url":f"{BASE}/categories/{slug(c)}/"} for i,c in enumerate(TAX["categories"]) if COUNTS[c] > 0]}}
+    (ROOT/"categories.html").write_text(shell("Article Categories | BiteSparks Blog",
+        f"Browse {TOTAL} BiteSparks Blog articles by category: meal, main ingredient, dish type, cuisine, lifestyle, convenience and occasion.",
+        BASE+"/categories.html",
+        f'<main class="wrap"><p class="eyebrow">Explore the collection</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">Article Categories <span class="count-pill">{TOTAL} articles</span></h1>'
+        f'<p style="color:var(--muted);margin-bottom:24px">The same categories as BiteSparks.com. Every article has one primary category and can also appear in overlay categories, so an article can appear in more than one category.</p>'
+        f'<form class="search-bar" role="search" onsubmit="return false"><input type="search" id="cat-search" placeholder="Search categories…" aria-label="Search categories"></form>'
+        + groups_html + cat_search_js + "</main>",
+        extra=f'<script type="application/ld+json">{json.dumps(cat_ld)}</script>'))
+    for c in TAX["categories"]:
+        n = COUNTS[c]
+        if n == 0:
+            continue
+        members = [a for a in arts if c in article_cats(a)]
+        d = TAX["categories"][c]
+        page_ld = {"@context":"https://schema.org","@type":"CollectionPage","name":f"{cat_label(c)} Articles | BiteSparks Blog",
+                   "url":f"{BASE}/categories/{slug(c)}/","description":d.get("description",""),
+                   "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":a["title"],"url":f"{BASE}/articles/{a['id']}/"} for i,a in enumerate(members)]}}
+        cdir = ROOT/"categories"/slug(c); cdir.mkdir(parents=True, exist_ok=True)
+        (cdir/"index.html").write_text(shell(f"{cat_label(c)} Articles | BiteSparks Blog",
+            f"BiteSparks Blog articles in {cat_label(c)}: {d.get('description','')}",
+            f"{BASE}/categories/{slug(c)}/",
+            f'<main class="wrap"><p class="crumb"><a href="../../index.html">Home</a> · <a href="../../categories.html">Categories</a> · {esc(cat_label(c))}</p>'
+            f'<p class="eyebrow">{esc(d.get("icon",""))} Category</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">{esc(cat_label(c))}</h1>'
+            f'<p style="color:var(--muted);margin-bottom:30px">{esc(d.get("description",""))}</p>'
+            f'<div class="grid">{"".join(card(a, "../../") for a in members)}</div></main>',
+            root="../../", extra=f'<script type="application/ld+json">{json.dumps(page_ld)}</script>'))
     # Saved page
     saved_js = '''<script>(function(){function show(){var s=[];try{s=JSON.parse(localStorage.getItem('bitesparks-blog-saved'))||[]}catch(e){}
 var n=0;document.querySelectorAll('.card').forEach(function(c){var b=c.querySelector('[data-save]');var on=b&&s.indexOf(b.getAttribute('data-save'))>-1;c.style.display=on?'':'none';if(on)n++});
@@ -196,7 +276,7 @@ document.getElementById('saved-empty').style.display=n?'none':'';}
 document.addEventListener('saved-changed',show);show();})();</script>'''
     (ROOT/"saved.html").write_text(shell("Saved Articles | BiteSparks Blog","Articles you saved on BiteSparks Blog, stored only in your browser.",BASE+"/saved.html",
         f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">Saved articles</h1><p style="color:var(--muted)">Saved only in this browser, like Saved recipes on BiteSparks.com.</p><p id="saved-empty" style="display:none">No saved articles yet. Tap ♡ Save on any article.</p><div class="grid">{"".join(card(a) for a in arts)}</div>{saved_js}</main>'))
-    urls = [BASE+"/", BASE+"/articles/", BASE+"/books.html", BASE+"/about.html", BASE+"/contact.html", BASE+"/privacy.html", BASE+"/terms.html", BASE+"/disclaimer.html", BASE+"/cookie-policy.html", BASE+"/editorial-standards.html"]
+    urls = [BASE+"/", BASE+"/articles/", BASE+"/categories.html"] + [f"{BASE}/categories/{slug(c)}/" for c in TAX["categories"] if COUNTS[c] > 0] + [BASE+"/books.html", BASE+"/about.html", BASE+"/contact.html", BASE+"/privacy.html", BASE+"/terms.html", BASE+"/disclaimer.html", BASE+"/cookie-policy.html", BASE+"/editorial-standards.html"]
     for a in arts:
         url = f"{BASE}/articles/{a['id']}/"; urls.append(url)
         toc = "".join(f'<a href="#{slug(s["heading"])}">{esc(s["heading"])}</a>' for s in a["sections"])
@@ -210,11 +290,12 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
         tags = "".join(f'<a href="../../articles/index.html?q={quote_plus(t)}">{esc(t)}</a>' for t in a.get("tags",[]))
         ld = {"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["description"],
               "image":[f"{BASE}/{a['image']}"],"author":{"@type":"Person","name":a["author"]},
-              "datePublished":a["datePublished"],"dateModified":a["dateModified"],"mainEntityOfPage":url}
+              "datePublished":a["datePublished"],"dateModified":a["dateModified"],"mainEntityOfPage":url,"articleSection":article_cats(a)}
         faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":f["question"],"acceptedAnswer":{"@type":"Answer","text":f["answer"]}} for f in a.get("faq",[])]}
         extra = f'<script type="application/ld+json">{json.dumps([ld,faq_ld])}</script><meta property="og:image" content="{BASE}/{a["image"]}">'
         body = f"""<article>
-<p class="crumb"><a href="../../index.html">Home</a> · <a href="../index.html">Articles</a> · {esc(a['category'])}</p>
+<p class="crumb"><a href="../../index.html">Home</a> · <a href="../index.html">Articles</a> · <a href="{cat_url(a['primaryCategory'], '../../')}">{esc(cat_label(a['primaryCategory']))}</a></p>
+<div class="cat-chips">{''.join(f'<a class="{"primary" if c == a["primaryCategory"] else ""}" href="{cat_url(c, "../../")}">{esc(cat_label(c))}</a>' for c in article_cats(a))}</div>
 <p class="eyebrow">{esc(a['eyebrow'])}</p><h1>{esc(a['title'])}</h1>
 <p class="meta">By {esc(a['author'])} · {esc(a['datePublished'])} &nbsp;<button type="button" class="save-btn" data-save="{a['id']}" aria-pressed="false">♡ Save</button></p>
 <img class="heroimg" src="../../{a['image']}" alt="{esc(a['imageAlt'])}">
@@ -270,7 +351,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
     (ROOT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    (ROOT/"README.md").write_text("# BiteSparks Blog\n\nArticle guides for BiteSparks recipes. Live at https://bitesparksblog.com/\n\nAdd an article: append to `data/articles.json`, add a unique generated image (never a book image), run `python3 tools/build.py`. Every article must meet OBJECTIVE.md: history, occasions, common mistakes and tips, nutrition per serving, storage, credible linked sources, Google SEO.\n\nFeatures: generated hero (`assets/images/hero.svg`), own BiteSparks Blog footer, dark/light toggle (localStorage `bitesparks-blog-theme`, respects prefers-color-scheme), `books.html` with real book covers.\n")
+    (ROOT/"README.md").write_text("# BiteSparks Blog\n\nArticle guides for BiteSparks recipes. Live at https://bitesparksblog.com/\n\nAdd an article: append to `data/articles.json` with `primaryCategory` + `overlayCategories` from `data/category-taxonomy.json` (same 24 categories and overlay system as BiteSparks.com; match the BiteSparks.com recipe category/tags/country/course), add a unique generated image (never a book image), run `python3 tools/build.py`. Category pages, counts and sitemap update automatically; the build fails if a category is missing or not in the taxonomy. Every article must meet OBJECTIVE.md: history, occasions, common mistakes and tips, nutrition per serving, storage, credible linked sources, Google SEO.\n\nFeatures: generated hero (`assets/images/hero.svg`), own BiteSparks Blog footer, dark/light toggle (localStorage `bitesparks-blog-theme`, respects prefers-color-scheme), `books.html` with real book covers.\n")
     print("built preview:", len(arts), "articles,", len(urls), "urls")
 
 if __name__ == "__main__": main()
