@@ -1,0 +1,234 @@
+/* BiteSparks Blog - CookieConsent upgrade (same system as bitesparks.com).
+   Library: orestbida CookieConsent 3.2.1, SELF-HOSTED (no CDN):
+     assets/vendor/cookieconsent.umd.js  (imported below, relative to this file
+                                          when placed in assets/js/)
+     assets/vendor/cookieconsent.css     (<link> in <head>, before theme CSS)
+     assets/css/cookieconsent-theme.css  (blog light/dark overrides)
+   Page order: consent-watchdog.js (classic) -> this module. Ad slots stay
+   as they are: <div class="ad-slot" data-ad="native|300x250|728x90|320x50">.
+   Remove the old simple banner script (adsterra-consent.js) in the same push;
+   its ad-loading logic lives here now, gated by CookieConsent instead.
+   Fail-closed: no Adsterra request before the visitor accepts Advertising. */
+import '../vendor/cookieconsent.umd.js';
+
+const health = window.BiteSparksBlogConsentHealth || {
+  state: 'checking',
+  markReady() { if (this.state === 'checking') this.state = 'ready'; },
+  disable() { this.state = 'blocked'; }
+};
+window.BiteSparksBlogConsentHealth = health;
+
+const UNITS = {
+  '300x250': { key: '7ff739ab57774a606f79997f1d86237d', w: 300, h: 250 },
+  '728x90': { key: '60296716cd190e81845a0d663994cd82', w: 728, h: 90 },
+  '320x50': { key: 'f3f3ca04cee23db6a43637b9be7ae29b', w: 320, h: 50 }
+};
+const NATIVE = {
+  src: 'https://bauval.org/21/dbe9c9ec3d1d7797f996faacc35dac1b',
+  container: 'container-dbe9c9ec3d1d7797f996faacc35dac1b'
+};
+let adsLoaded = false;
+
+const adsConsentGranted = () => (
+  health.state === 'ready' &&
+  typeof CookieConsent !== 'undefined' &&
+  CookieConsent.acceptedCategory('ads')
+);
+
+function banner(slot, unit) {
+  const frame = document.createElement('iframe');
+  frame.width = unit.w;
+  frame.height = unit.h;
+  frame.title = 'Advertisement';
+  frame.setAttribute('scrolling', 'no');
+  frame.setAttribute('frameborder', '0');
+  frame.style.cssText = 'border:0;max-width:100%;display:block;margin:auto';
+  slot.appendChild(frame);
+  const doc = frame.contentWindow.document;
+  doc.open();
+  doc.write(
+    '<body style="margin:0"><script>atOptions={\'key\':\'' + unit.key +
+    '\',\'format\':\'iframe\',\'height\':' + unit.h + ',\'width\':' + unit.w +
+    ',\'params\':{}};<\/script><script data-cfasync="false" src="https://bauval.org/22/' +
+    unit.key + '"><\/script></body>'
+  );
+  doc.close();
+}
+
+function loadAds() {
+  if (adsLoaded || !adsConsentGranted()) return;
+  adsLoaded = true;
+  const mobile = window.matchMedia('(max-width:760px)').matches;
+  document.querySelectorAll('.ad-slot[data-ad]').forEach((slot) => {
+    const type = slot.getAttribute('data-ad');
+    slot.innerHTML = '<p class="ad-label">Advertisement</p>';
+    if (type === 'native') {
+      const box = document.createElement('div');
+      box.id = NATIVE.container;
+      slot.appendChild(box);
+      const script = document.createElement('script');
+      script.id = 'adsterra-native-script';
+      script.async = true;
+      script.dataset.cfasync = 'false';
+      script.src = NATIVE.src;
+      slot.appendChild(script);
+    } else if (type === '728x90' && mobile) {
+      banner(slot, UNITS['320x50']);
+    } else if (type === '320x50' && !mobile) {
+      slot.remove();
+    } else if (UNITS[type]) {
+      banner(slot, UNITS[type]);
+    }
+  });
+}
+
+function clearAdSlots() {
+  document.querySelectorAll('.ad-slot[data-ad]').forEach((slot) => {
+    slot.innerHTML = '<p class="ad-label">Advertisement</p>';
+  });
+}
+
+/* Attention reminder: undecided visitors only. First gentle pulse at 20s
+   (inside the first minute), then every 60s, stops the moment a choice is
+   saved. Never loads ads, never steals focus, reduced-motion = static
+   outline only. Same behaviour as the current simple banner. */
+let remindFirst = null;
+let remindRepeat = null;
+let remindOff = null;
+
+function stopReminders() {
+  if (remindFirst) { clearTimeout(remindFirst); remindFirst = null; }
+  if (remindRepeat) { clearInterval(remindRepeat); remindRepeat = null; }
+  if (remindOff) { clearTimeout(remindOff); remindOff = null; }
+  document.querySelector('#cc-main .cm')?.classList.remove('cc-remind');
+}
+
+function pulseReminder() {
+  if (CookieConsent.validConsent()) { stopReminders(); return; }
+  const modal = document.querySelector('#cc-main .cm');
+  if (!modal) return;
+  modal.classList.remove('cc-remind');
+  void modal.offsetWidth; /* restart animation */
+  modal.classList.add('cc-remind');
+  if (remindOff) clearTimeout(remindOff);
+  remindOff = setTimeout(() => modal.classList.remove('cc-remind'), 2600);
+}
+
+function startReminders() {
+  stopReminders();
+  if (CookieConsent.validConsent()) return;
+  remindFirst = setTimeout(() => {
+    pulseReminder();
+    remindRepeat = setInterval(pulseReminder, 60000);
+  }, 20000);
+}
+
+function syncDarkMode() {
+  document.documentElement.classList.toggle(
+    'cc--darkmode',
+    document.documentElement.dataset.theme === 'dark'
+  );
+}
+syncDarkMode();
+new MutationObserver(syncDarkMode).observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ['data-theme']
+});
+
+/* Footer "Cookie Settings" opens the full preferences modal. */
+document.querySelectorAll('[data-cookie-settings], #cookie-settings').forEach((el) => {
+  el.addEventListener('click', (event) => {
+    event.preventDefault();
+    CookieConsent.showPreferences();
+  });
+});
+
+/* Migrate the old simple-banner choice so returning visitors are not
+   re-asked and a previous Decline is honoured from the first paint. */
+let legacyChoice = null;
+try { legacyChoice = localStorage.getItem('bitesparksblog-ads-consent'); } catch (e) { /* private mode */ }
+
+CookieConsent.run({
+  mode: 'opt-in',
+  revision: 1,
+  autoShow: false, /* shown below, after legacy migration is applied */
+  manageScriptTags: true,
+  autoClearCookies: true,
+  respectGpc: true,
+  cookie: {
+    name: 'bitesparksblog_cookie_consent',
+    expiresAfterDays: 182,
+    sameSite: 'Lax'
+  },
+  guiOptions: {
+    consentModal: { layout: 'cloud inline', position: 'bottom center', equalWeightButtons: true },
+    preferencesModal: { layout: 'box', equalWeightButtons: true }
+  },
+  categories: {
+    necessary: { enabled: true, readOnly: true },
+    ads: { enabled: false } /* Advertising toggle default OFF */
+  },
+  language: {
+    default: 'en',
+    translations: {
+      en: {
+        consentModal: {
+          title: 'Your privacy matters',
+          description: 'We use essential cookies to make BiteSparks Blog work. With your permission, we may also use advertising technologies to show relevant ads.',
+          acceptAllBtn: 'Accept all',
+          acceptNecessaryBtn: 'Reject all',
+          showPreferencesBtn: 'Manage preferences',
+          footer: '<a href="/cookie-policy.html">Cookie Policy</a><a href="/privacy.html">Privacy Policy</a>'
+        },
+        preferencesModal: {
+          title: 'Cookie preferences',
+          acceptAllBtn: 'Accept all',
+          acceptNecessaryBtn: 'Reject all',
+          savePreferencesBtn: 'Save preferences',
+          closeIconLabel: 'Close',
+          sections: [
+            { title: 'Your privacy choices', description: 'Choose which optional technologies BiteSparks Blog may use. You can change your choices at any time.' },
+            { title: 'Strictly necessary', description: 'These are required for core site functions and cannot be switched off.', linkedCategory: 'necessary' },
+            { title: 'Advertising', description: 'These may be used by advertising partners (Adsterra) to show and measure relevant ads. Advertising technology remains off unless you allow it.', linkedCategory: 'ads' },
+            { title: 'More information', description: 'Read our <a href="/cookie-policy.html">Cookie Policy</a> and <a href="/privacy.html">Privacy Policy</a>.' }
+          ]
+        }
+      }
+    }
+  },
+  onConsent: () => {
+    stopReminders();
+    try { localStorage.removeItem('bitesparksblog-ads-consent'); } catch (e) { /* ignore */ }
+    queueMicrotask(loadAds);
+  },
+  onChange: ({ changedCategories }) => {
+    if (!changedCategories.includes('ads')) return;
+    queueMicrotask(() => {
+      if (adsConsentGranted()) {
+        loadAds();
+      } else if (adsLoaded) {
+        /* Already-loaded third-party scripts cannot be unloaded mid-page;
+           reload so the withdrawal takes full effect, like bitesparks.com. */
+        window.location.reload();
+      } else {
+        clearAdSlots();
+      }
+    });
+  }
+});
+
+/* Healthy startup confirmed only after run() succeeds; if it throws, the
+   watchdog stays in 'checking' and blocks ads after 8 seconds. */
+health.markReady();
+
+/* Footer button uses this global (same name as the old simple banner). */
+window.bitesparksCookieSettings = () => CookieConsent.showPreferences();
+
+if (!CookieConsent.validConsent() && (legacyChoice === 'accepted' || legacyChoice === 'declined')) {
+  CookieConsent.acceptCategory(legacyChoice === 'accepted' ? ['ads'] : []);
+} else if (!CookieConsent.validConsent()) {
+  CookieConsent.show();
+  startReminders();
+} else {
+  queueMicrotask(loadAds);
+}

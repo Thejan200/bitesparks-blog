@@ -1,0 +1,79 @@
+/* BiteSparks Blog - CookieConsent theme overrides.
+   Load AFTER assets/vendor/cookieconsent.css. Matches the blog's current
+   cream/orange light style and its dark mode (html[data-theme="dark"],
+   synced to the library's cc--darkmode class by cookieconsent-config.js). */
+#cc-main {
+  --cc-font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --cc-modal-border-radius: 1rem;
+  --cc-btn-border-radius: .65rem;
+  --cc-bg: #ffffff;
+  --cc-primary-color: #172019;
+  --cc-secondary-color: #5b665f;
+  --cc-separator-border-color: #f0e2d4;
+  --cc-link-color: #e85d25;
+  --cc-btn-primary-bg: #30363c;
+  --cc-btn-primary-color: #ffffff;
+  --cc-btn-primary-border-color: #30363c;
+  --cc-btn-primary-hover-bg: #172019;
+  --cc-btn-primary-hover-color: #ffffff;
+  --cc-btn-primary-hover-border-color: #172019;
+  --cc-btn-secondary-bg: #eaeff2;
+  --cc-btn-secondary-color: #172019;
+  --cc-btn-secondary-border-color: #eaeff2;
+  --cc-btn-secondary-hover-bg: #d4dae0;
+  --cc-btn-secondary-hover-color: #172019;
+  --cc-btn-secondary-hover-border-color: #d4dae0;
+  --cc-toggle-on-bg: #e85d25;
+  --cc-toggle-off-bg: #667481;
+  --cc-toggle-on-knob-bg: #ffffff;
+  --cc-cookie-category-block-bg: #fffaf2;
+  --cc-footer-bg: #fffaf2;
+  --cc-footer-border-color: #f0e2d4;
+}
+
+html[data-theme="dark"] #cc-main {
+  --cc-bg: #1b1917;
+  --cc-primary-color: #f3ede6;
+  --cc-secondary-color: #b9beb4;
+  --cc-separator-border-color: #3a332c;
+  --cc-link-color: #ff7440;
+  --cc-btn-primary-bg: #f4f1eb;
+  --cc-btn-primary-color: #111412;
+  --cc-btn-primary-border-color: #f4f1eb;
+  --cc-btn-primary-hover-bg: #ffffff;
+  --cc-btn-primary-hover-color: #111412;
+  --cc-btn-primary-hover-border-color: #ffffff;
+  --cc-btn-secondary-bg: #2a2724;
+  --cc-btn-secondary-color: #f3ede6;
+  --cc-btn-secondary-border-color: #2a2724;
+  --cc-btn-secondary-hover-bg: #3a332c;
+  --cc-btn-secondary-hover-color: #f3ede6;
+  --cc-btn-secondary-hover-border-color: #3a332c;
+  --cc-toggle-on-bg: #ff7440;
+  --cc-toggle-off-bg: #525f6b;
+  --cc-toggle-on-knob-bg: #ffffff;
+  --cc-cookie-category-block-bg: #241f1b;
+  --cc-footer-bg: #241f1b;
+  --cc-footer-border-color: #3a332c;
+}
+
+/* Attention reminder pulse (undecided visitors only, JS-timed). */
+#cc-main .cm {
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+#cc-main .cm.cc-remind {
+  animation: cc-consent-pulse 1.2s ease-in-out 2;
+  box-shadow: 0 0 0 4px rgba(232, 93, 37, .35), 0 18px 45px rgba(23, 32, 25, .28);
+}
+@keyframes cc-consent-pulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.015); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cc-main .cm { transition: none; }
+  #cc-main .cm.cc-remind {
+    animation: none;
+    outline: 3px solid #e85d25;
+    outline-offset: 3px;
+  }
+}
