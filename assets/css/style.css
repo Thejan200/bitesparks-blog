@@ -137,3 +137,13 @@ a.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);color:var(-
 @media(max-width:520px){.article-rating,.article-comments{padding:22px}.rating-star{font-size:30px}}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:44px}.foot{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}.band{padding:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Dark-mode comments/ratings fix */
+.comment-item{background:var(--surface);color:var(--ink)}
+.comment-body{color:var(--ink)}
+.comments-form input[type="text"],.comments-form textarea{background:var(--surface);color:var(--ink);caret-color:var(--ink)}
+.comments-form input::placeholder,.comments-form textarea::placeholder{color:var(--muted);opacity:1}
+.comments-status.is-error,.rating-status.is-error{color:#a52a2a}
+html[data-theme="dark"] .comments-status.is-error,html[data-theme="dark"] .rating-status.is-error{color:#ff9d9d}
+html[data-theme="dark"] .comments-status.is-success,html[data-theme="dark"] .rating-status.is-success{color:#b7f0c2}
+html[data-theme="dark"] .rating-star{color:#8a8578}
+html[data-theme="dark"] .rating-star:hover,html[data-theme="dark"] .rating-star.is-selected{color:#ffb04d}

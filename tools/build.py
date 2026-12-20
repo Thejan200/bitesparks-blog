@@ -158,6 +158,16 @@ a.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);color:var(-
 @media(max-width:520px){.article-rating,.article-comments{padding:22px}.rating-star{font-size:30px}}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:44px}.foot{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}.band{padding:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* Dark-mode comments/ratings fix */
+.comment-item{background:var(--surface);color:var(--ink)}
+.comment-body{color:var(--ink)}
+.comments-form input[type="text"],.comments-form textarea{background:var(--surface);color:var(--ink);caret-color:var(--ink)}
+.comments-form input::placeholder,.comments-form textarea::placeholder{color:var(--muted);opacity:1}
+.comments-status.is-error,.rating-status.is-error{color:#a52a2a}
+html[data-theme="dark"] .comments-status.is-error,html[data-theme="dark"] .rating-status.is-error{color:#ff9d9d}
+html[data-theme="dark"] .comments-status.is-success,html[data-theme="dark"] .rating-status.is-success{color:#b7f0c2}
+html[data-theme="dark"] .rating-star{color:#8a8578}
+html[data-theme="dark"] .rating-star:hover,html[data-theme="dark"] .rating-star.is-selected{color:#ffb04d}
 """
 
 def shell(title, desc, canonical, body, root="", extra=""):
@@ -168,7 +178,7 @@ def shell(title, desc, canonical, body, root="", extra=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{root}assets/images/favicon.svg?v=3"><link rel="stylesheet" href="{root}assets/css/style.css">{extra}
+<link rel="icon" href="{root}assets/images/favicon.svg?v=3"><link rel="stylesheet" href="{root}assets/css/style.css?v=2">{extra}
 <script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script></head><body>
 <header><div class="bar">
 <a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg?v=3" alt="BiteSparks Blog logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
@@ -337,7 +347,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
               "image":[f"{BASE}/{a['image']}"],"author":{"@type":"Person","name":a["author"]},
               "datePublished":a["datePublished"],"dateModified":a["dateModified"],"mainEntityOfPage":url,"articleSection":article_cats(a)}
         faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":f["question"],"acceptedAnswer":{"@type":"Answer","text":f["answer"]}} for f in a.get("faq",[])]}
-        extra = f'<script type="application/ld+json">{json.dumps([ld,faq_ld])}</script><meta property="og:image" content="{BASE}/{a["image"]}"><script type="module" src="../../assets/js/article-ratings.js?v=2"></script><script type="module" src="../../assets/js/article-comments.js?v=2"></script>'
+        extra = f'<script type="application/ld+json">{json.dumps([ld,faq_ld])}</script><meta property="og:image" content="{BASE}/{a["image"]}"><script type="module" src="../../assets/js/article-ratings.js?v=3"></script><script type="module" src="../../assets/js/article-comments.js?v=3"></script>'
         rating = f"""<section class="article-rating" data-article-rating="{a['id']}" aria-labelledby="article-rating-title"><p class="eyebrow">Reader Rating</p><h2 id="article-rating-title">Rate this article</h2><p class="article-rating-summary" data-rating-summary aria-live="polite">Loading reader ratings…</p><div class="rating-stars" role="radiogroup" aria-label="Choose a rating from 1 to 5 stars">{''.join(f'<button type="button" class="rating-star" data-rating-value="{v}" role="radio" aria-checked="false" aria-label="{v} out of 5 stars">★</button>' for v in range(1,6))}</div><p class="rating-status" data-rating-status aria-live="polite">Choose a rating to begin.</p><div class="rating-verification" data-rating-verify><p>A quick security check helps keep reader ratings genuine.</p><div data-turnstile-container></div></div><button class="btn rating-submit" type="button" data-rating-submit disabled>Choose a rating above</button><p class="rating-disclosure">Ratings are submitted voluntarily by readers. One current rating is saved per browser for each article, and only the average and number of reader ratings are shown.</p></section>"""
         comments = f"""<section class="article-comments" data-article-comments="{a['id']}" aria-labelledby="article-comments-title"><p class="eyebrow">Reader Comments</p><h2 id="article-comments-title">Comments</h2><p class="comments-count" data-comments-count aria-live="polite"></p><div data-comments-list><p class="comments-empty">Loading comments…</p></div><form class="comments-form" data-comments-form><label>Your name<input type="text" data-comment-name maxlength="40" autocomplete="name" required placeholder="e.g. Sarah"></label><label>Your comment<textarea data-comment-body maxlength="1000" required placeholder="Share your thoughts, a tip, or a question about this article…"></textarea><span class="comment-chars" data-comment-chars>0 / 1000</span></label><span class="comment-honeypot" aria-hidden="true"><label>Website<input type="text" data-comment-website tabindex="-1" autocomplete="off"></label></span><div class="comments-verification" data-comments-verify><p>A quick security check helps keep comments genuine.</p><div data-comments-turnstile></div></div><p class="comments-status" data-comments-status aria-live="polite">Comments are checked before they appear, so yours may take a little while to show.</p><button class="btn comments-submit" type="submit" data-comments-submit disabled>Complete the security check above</button><p class="comments-disclosure">No account or email is needed. Your name and comment are saved so they can be checked and, once approved, shown publicly with the date. Please do not include personal information. Links are not allowed in comments, and comments containing links, bad words or adult content are blocked and never saved or published. Spam and abusive comments are not published.</p></form></section>"""
         body = f"""<article>
