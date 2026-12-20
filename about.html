@@ -26,4 +26,5 @@ document.querySelectorAll('[data-save]').forEach(function(b){var on=s.indexOf(b.
 document.addEventListener('click',function(e){var b=e.target.closest('[data-save]');if(b){var id=b.getAttribute('data-save'),s=get(),i=s.indexOf(id);i>-1?s.splice(i,1):s.push(id);set(s);paint();document.dispatchEvent(new CustomEvent('saved-changed'));}
 var d=e.target.closest('.dropdown>button');document.querySelectorAll('.dropdown').forEach(function(x){if(x!== (d&&d.parentElement))x.classList.remove('open');var xb=x.querySelector('button');if(xb)xb.setAttribute('aria-expanded','false')});if(d){d.parentElement.classList.toggle('open');d.setAttribute('aria-expanded',d.parentElement.classList.contains('open'))}});
 paint();})();</script>
+<script src="assets/js/article-card-ratings.js" defer></script>
 </body></html>

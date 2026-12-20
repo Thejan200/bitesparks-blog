@@ -100,5 +100,22 @@ a.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);color:var(-
 .pagination button.current{background:var(--orange);color:#fff;border-color:var(--orange)}
 .pagination button:disabled{opacity:.45;cursor:default}
 .saved-link{font-weight:700}
+.article-rating{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:30px;margin:44px 0}
+.article-rating h2{margin:0 0 8px;font-size:31px}
+.article-rating-summary{margin:0 0 18px;color:var(--muted);font-weight:700;font-size:16px}
+.rating-stars{display:flex;gap:5px;margin:0 0 14px}
+.rating-star{appearance:none;border:0;background:transparent;color:#b7afa2;font-size:34px;line-height:1;padding:3px;cursor:pointer}
+.rating-star:hover,.rating-star:focus-visible,.rating-star.is-selected{color:#d98a28}
+.rating-star:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:5px}
+.rating-status,.rating-disclosure,.rating-verification p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.rating-status.is-error{color:#a52a2a}
+.rating-verification{margin:14px 0}.rating-verification[hidden]{display:none}
+.rating-submit{border:0;cursor:pointer;font:inherit}
+.rating-submit[disabled]{cursor:not-allowed;opacity:.55}
+.rating-disclosure{margin:14px 0 0;font-size:12px}
+.article-card-rating{display:inline-flex;align-items:center;gap:5px;margin:10px 0 2px;color:var(--muted);font-size:13px;font-weight:700;line-height:1.3}
+.article-card-rating__stars{--rating-fill:0%;background:linear-gradient(90deg,#d98a28 var(--rating-fill),#9a958c var(--rating-fill));background-clip:text;-webkit-background-clip:text;color:transparent;font-size:15px;letter-spacing:1px;line-height:1}
+.article-card-rating__count{font-weight:600;color:var(--muted)}
+@media(max-width:520px){.article-rating{padding:22px}.rating-star{font-size:30px}}
 @media(max-width:860px){.hero-in{grid-template-columns:1fr;padding-top:44px}.foot{grid-template-columns:1fr}.btn.ghost{margin:10px 0 0}.band{padding:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
