@@ -398,14 +398,20 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
          "Cover of The Cozy Christmas Baking Book by Thejan Mahakumbura",
          "Warm, festive bakes for the holiday season, cookies, cakes and Christmas treats to share with family and friends. Available in paperback and Kindle.",
          "https://www.amazon.com/dp/B0HWLG2R5D"),
+        ("The Sweetheart Baking Book", "assets/images/book-sweetheart-baking.svg",
+         "Cover of The Sweetheart Baking Book by Thejan Mahakumbura",
+         "50 easy Valentine cakes, cookies and desserts for two, with a full-colour photo for every recipe. Paperback $16.99, Kindle $6.99.",
+         "https://www.amazon.com/dp/B0HWZYS4L2", "https://www.amazon.com/dp/B0HWZTYVJD"),
     ]
     book_cards = "".join(
         f'<div class="book"><a href="{url}" rel="noopener"><img src="{img}" alt="{esc(alt)}" loading="lazy"></a>'
         f'<h3>{esc(title)}</h3><p class="meta">by Thejan Mahakumbura · Paperback &amp; Kindle</p><p>{esc(desc)}</p>'
-        f'<a class="btn" href="{url}" rel="noopener">View on Amazon</a></div>'
-        for title, img, alt, desc, url in books)
+        + (f'<a class="btn" href="{url}" rel="noopener">Paperback on Amazon</a> '
+         f'<a class="btn" href="{kindle}" rel="noopener">Kindle on Amazon</a></div>' if kindle else
+         f'<a class="btn" href="{url}" rel="noopener">View on Amazon</a></div>')
+        for title, img, alt, desc, url, *rest in books for kindle in [rest[0] if rest else None])
     (ROOT/"books.html").write_text(shell("Books | BiteSparks Blog",
-        "Cookbooks by Thejan Mahakumbura: The Ultimate Chicken Cookbook and The Cozy Christmas Baking Book, available on Amazon in paperback and Kindle.",
+        "Cookbooks by Thejan Mahakumbura: The Ultimate Chicken Cookbook, The Cozy Christmas Baking Book and The Sweetheart Baking Book, available on Amazon in paperback and Kindle.",
         BASE+"/books.html",
         f'<main class="wrap"><p class="eyebrow">BiteSparks Blog · Books</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">Our books</h1>'
         f'<p style="color:var(--muted);margin-bottom:34px">Cookbooks by Thejan Mahakumbura, from the BiteSparks kitchen. Tap a cover to view it on Amazon.</p>'
