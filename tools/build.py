@@ -13,6 +13,8 @@ TAX = {"groups": [], "categories": {}}
 COUNTS = {}
 def cat_label(c): return TAX["categories"].get(c, {}).get("label", c)
 def cat_url(c, root=""): return f"{root}categories/{slug(c)}/index.html"
+def cat_image(c, root=""): return f"{root}assets/images/categories/{slug(c)}.svg"
+def cat_count_label(n): return f"{n} article" if n == 1 else f"{n} articles"
 def article_cats(a):
     cats = a.get("categories") or [a.get("primaryCategory") or a.get("category")] + list(a.get("overlayCategories", []))
     return [c for c in cats if c]
@@ -95,9 +97,12 @@ html[data-theme="dark"] .theme-toggle:hover{background:#303631}
 .count-pill{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;vertical-align:middle}
 .hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 0}.hero-stats span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px}.hero-stats strong{color:var(--orange)}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.cat-card{display:block;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:20px;padding:24px;text-decoration:none;color:var(--ink);box-shadow:0 8px 28px rgba(23,32,25,.07);transition:transform .18s,box-shadow .18s}
+.cat-card{display:block;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:20px;padding:0;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 8px 28px rgba(23,32,25,.07);transition:transform .18s,box-shadow .18s}
+.cat-card img.cat-img{width:100%;height:170px;object-fit:cover;display:block}
+.cat-card .cat-body{padding:20px 24px 24px}
+.cat-count{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:800;margin:0 0 10px}
 a.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);color:var(--ink)}
-.cat-card .icon{font-size:30px}.cat-card h3{font-size:23px;margin:10px 0 6px}.cat-card p{color:var(--muted);margin:0 0 12px;font-size:14.5px}
+.cat-card .icon{font-size:30px}.cat-card h3{font-size:23px;margin:0 0 6px}.cat-card p{color:var(--muted);margin:0 0 12px;font-size:14.5px}
 .cat-card.empty{opacity:.62;border-top-color:var(--line)}
 .cat-group{margin:0 0 52px}.cat-group h2{font-size:32px;margin:0 0 6px}.cat-group>p{color:var(--muted);margin:0 0 22px}
 .cat-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.cat-chips a{text-decoration:none;background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13.5px;font-weight:700;color:var(--ink)}.cat-chips a:hover{color:var(--orange);border-color:var(--orange)}.cat-chips a.primary{background:var(--orange);color:#fff;border-color:var(--orange)}
@@ -168,14 +173,17 @@ def main():
         assert all(c in TAX["categories"] for c in a.get("overlayCategories", [])), f"{a['id']}: overlay not in taxonomy"
         assert set(article_cats(a)) == {a["primaryCategory"], *a.get("overlayCategories", [])}, f"{a['id']}: categories mismatch"
     COUNTS = {c: sum(1 for a in arts if c in article_cats(a)) for c in TAX["categories"]}
+    for c in TAX["categories"]:
+        assert (ROOT/"assets/images/categories"/f"{slug(c)}.svg").exists(), f"category image missing: {c}"
     (ROOT/"assets/css").mkdir(parents=True, exist_ok=True)
     (ROOT/"assets/css/style.css").write_text(CSS)
     a0 = arts[0]
     cards = "".join(card(a) for a in arts[:9])
     top_cats = sorted([c for c in TAX["categories"] if COUNTS[c] > 0], key=lambda c: -COUNTS[c])[:8]
     cat_cards_home = "".join(
-        f'<a class="cat-card" href="{cat_url(c)}"><span class="icon">{esc(TAX["categories"][c].get("icon","🍴"))}</span>'
-        f'<h3>{esc(cat_label(c))}</h3><p>{esc(TAX["categories"][c].get("description",""))}</p>'
+        f'<a class="cat-card" href="{cat_url(c)}"><img class="cat-img" src="{cat_image(c)}" alt="{esc(cat_label(c))} articles" loading="lazy">'
+        f'<div class="cat-body"><span class="cat-count">{cat_count_label(COUNTS[c])}</span>'
+        f'<h3>{esc(cat_label(c))}</h3><p>{esc(TAX["categories"][c].get("description",""))}</p></div>'
         '</a>' for c in top_cats)
     home = shell("BiteSparks Blog | Recipe Guides, History and Kitchen Technique",
         "In-depth recipe articles from BiteSparks: the history, technique, ingredients and mistakes behind every dish, with a link to the full recipe.",
@@ -229,11 +237,11 @@ render();})();</script>'''
     # Categories index + category pages (same taxonomy/overlay system as BiteSparks.com)
     def cat_card(c, root=""):
         d = TAX["categories"][c]; n = COUNTS[c]
-        inner = (f'<span class="icon">{esc(d.get("icon","🍴"))}</span><h3>{esc(cat_label(c))}</h3>'
-                 f'<p>{esc(d.get("description",""))}</p>'
-                 '')
+        inner = (f'<img class="cat-img" src="{cat_image(c, root)}" alt="{esc(cat_label(c))} articles" loading="lazy">'
+                 f'<div class="cat-body"><span class="cat-count">{cat_count_label(n)}</span><h3>{esc(cat_label(c))}</h3>'
+                 f'<p>{esc(d.get("description",""))}</p></div>')
         if n == 0:
-            return f'<div class="cat-card empty" data-cat-search="{esc((c+" "+cat_label(c)).lower())}">{inner}<p style="margin-top:10px">Coming soon</p></div>'
+            return f'<div class="cat-card empty" data-cat-search="{esc((c+" "+cat_label(c)).lower())}">{inner[:-6]}<p style="margin-top:10px">Coming soon</p></div></div>'
         return f'<a class="cat-card" data-cat-search="{esc((c+" "+cat_label(c)).lower())}" href="{cat_url(c, root)}">{inner}</a>'
     groups_html = ""
     for g in TAX["groups"]:
@@ -265,7 +273,8 @@ render();})();</script>'''
             f"BiteSparks Blog articles in {cat_label(c)}: {d.get('description','')}",
             f"{BASE}/categories/{slug(c)}/",
             f'<main class="wrap"><p class="crumb"><a href="../../index.html">Home</a> · <a href="../../categories.html">Categories</a> · {esc(cat_label(c))}</p>'
-            f'<p class="eyebrow">{esc(d.get("icon",""))} Category</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">{esc(cat_label(c))}</h1>'
+            f'<p class="eyebrow">{esc(d.get("icon",""))} Category</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">{esc(cat_label(c))} <span class="count-pill">{cat_count_label(n)}</span></h1>'
+            f'<img src="../../{cat_image(c)}" alt="{esc(cat_label(c))} articles" style="width:100%;height:320px;object-fit:cover;border-radius:22px;box-shadow:var(--shadow);display:block;margin:0 0 24px">'
             f'<p style="color:var(--muted);margin-bottom:30px">{esc(d.get("description",""))}</p>'
             f'<div class="grid">{"".join(card(a, "../../") for a in members)}</div></main>',
             root="../../", extra=f'<script type="application/ld+json">{json.dumps(page_ld)}</script>'))
