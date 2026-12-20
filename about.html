@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="BiteSparks Blog">
 <meta property="og:title" content="About | BiteSparks Blog"><meta property="og:description" content="BiteSparks Blog publishes an in-depth article for every BiteSparks recipe: history, occasions, ingredients, technique, common mistakes and tips, nutrition per serving, storage and FAQs, backed by linked credible sources.">
 <meta property="og:url" content="https://bitesparksblog.com/about.html"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/images/favicon.svg?v=3"><link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/images/favicon.svg?v=3"><link rel="stylesheet" href="assets/css/style.css?v=3">
 <script>(function(){try{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script></head><body>
 <header><div class="bar">
 <a class="logo" href="index.html"><img src="assets/images/logo.svg?v=3" alt="BiteSparks Blog logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
@@ -16,7 +16,7 @@
 <div><a class="logo" href="index.html"><img src="assets/images/logo.svg?v=3" alt="" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
 <p class="tag">The BiteSparks Blog, recipe stories, history and kitchen technique, explained properly. For the full step-by-step recipes, visit our main site.</p></div>
 <div><h4>BiteSparks Blog</h4><a href="index.html">Home</a><a href="articles/index.html">Articles</a><a href="categories.html">Categories</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="books.html">Books</a></div>
-<div><h4>Legal &amp; Privacy</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="cookie-policy.html">Cookie Policy</a><a href="editorial-standards.html">Editorial Standards</a></div>
+<div><h4>Legal &amp; Privacy</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="disclaimer.html">Disclaimer</a><a href="cookie-policy.html">Cookie Policy</a><a href="editorial-standards.html">Editorial Standards</a><button type="button" class="cookie-settings-btn" onclick="window.bitesparksCookieSettings&&window.bitesparksCookieSettings()">Cookie Settings</button></div>
 <div><h4>Main Site</h4><a href="https://bitesparks.com">BiteSparks.com, All Recipes</a></div>
 </div><div class="copy"><span>© 2026 BiteSparks Blog by Thejan Mahakumbura.</span><span>Read the story here · Cook it on BiteSparks.com</span></div></footer>
 <script>(function(){var b=document.getElementById('theme-toggle');function paint(){var d=document.documentElement.getAttribute('data-theme')==='dark';b.innerHTML='<span class="theme-icon" aria-hidden="true">'+(d?'☀':'☾')+'</span><span class="sr-only">'+(d?'Switch to light mode':'Switch to dark mode')+'</span>';b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}paint();b.addEventListener('click',function(e){var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',d);try{localStorage.setItem('bitesparks-blog-theme',d);}catch(e){}paint();});})();</script>
@@ -27,4 +27,5 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-save
 var d=e.target.closest('.dropdown>button');document.querySelectorAll('.dropdown').forEach(function(x){if(x!== (d&&d.parentElement))x.classList.remove('open');var xb=x.querySelector('button');if(xb)xb.setAttribute('aria-expanded','false')});if(d){d.parentElement.classList.toggle('open');d.setAttribute('aria-expanded',d.parentElement.classList.contains('open'))}});
 paint();})();</script>
 <script src="assets/js/article-card-ratings.js" defer></script>
+<script src="assets/js/adsterra-consent.js?v=1" defer></script>
 </body></html>
