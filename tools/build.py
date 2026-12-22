@@ -113,6 +113,7 @@ a.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);color:var(-
 .dropdown-menu a{display:block;border-radius:10px}
 .save-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}.save-btn.saved{background:var(--orange);color:#fff;border-color:var(--orange)}
 .card-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+.related{margin:56px 0 10px}.related h2{margin:0 0 8px}.related .grid{grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}.related .card img{height:160px}.related .card h3{font-size:20px}@media(max-width:760px){.related .grid{grid-template-columns:1fr}}
 .search-bar{display:flex;gap:8px;max-width:560px;margin:0 0 28px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 10px 28px rgba(23,32,25,.08)}
 .search-bar input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 14px;outline:none;min-width:0}
 .search-bar button{border:0;background:var(--orange);color:#fff;font-weight:800;padding:12px 20px;border-radius:12px;cursor:pointer;font:inherit}
@@ -224,6 +225,13 @@ def card(a, root=""):
 <div class="pad"><p class="eyebrow">{esc(a['eyebrow'])}</p><h3><a href="{root}articles/{a['id']}/index.html">{esc(a['title'])}</a></h3>
 <p>{esc(a['description'])}</p><div class="cat-chips">{chips}</div><p class="meta" style="margin-top:12px">{esc(a['datePublished'])} · {esc(a['author'])}</p>
 <div class="card-actions"><a class="read" href="{root}articles/{a['id']}/index.html">Read article →</a><button type="button" class="save-btn" data-save="{a['id']}" aria-pressed="false">♡ Save</button></div></div></div>"""
+
+def related_articles(a, arts, limit=3):
+    def score(x):
+        return (1 if x.get("primaryCategory") == a.get("primaryCategory") else 0,
+                len(set(x.get("overlayCategories", [])) & set(a.get("overlayCategories", []))),
+                x.get("datePublished", ""))
+    return sorted((x for x in arts if x["id"] != a["id"]), key=score, reverse=True)[:limit]
 
 def main():
     global TOTAL, TAX, COUNTS
@@ -385,6 +393,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
 <div class="tags">{tags}</div>
 {rating}
 {comments}
+<section class="related" aria-labelledby="related-title"><p class="eyebrow">Keep Reading</p><h2 id="related-title">You might also like</h2><p style="color:var(--muted)">More recipe stories from BiteSparks Blog.</p><div class="grid">{''.join(card(x, '../../') for x in related_articles(a, arts))}</div></section>
 <p><a class="read" href="../index.html">← All articles</a></p></article>"""
         d = ROOT/"articles"/a["id"]; d.mkdir(parents=True, exist_ok=True)
         (d/"index.html").write_text(shell(a["title"]+" | BiteSparks Blog", a["description"], url, body, root="../../", extra=extra))
