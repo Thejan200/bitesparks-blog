@@ -22,7 +22,8 @@
         '[id^="adsterra-"], script[src*="bauval.org"], iframe[src*="bauval.org"]'
       ).forEach(function (node) { node.remove(); });
       document.querySelectorAll('.ad-slot[data-ad]').forEach(function (slot) {
-        slot.innerHTML = '<p class="ad-label">Advertisement</p>';
+        slot.classList.remove('ad-slot--live');
+        slot.innerHTML = '';
       });
       if (document.getElementById('consent-safety-notice')) return;
       var notice = document.createElement('div');

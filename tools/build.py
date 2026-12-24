@@ -170,8 +170,9 @@ html[data-theme="dark"] .comments-status.is-success,html[data-theme="dark"] .rat
 html[data-theme="dark"] .rating-star{color:#8a8578}
 html[data-theme="dark"] .rating-star:hover,html[data-theme="dark"] .rating-star.is-selected{color:#ffb04d}
 /* Adsterra consent-gated ads */
-.ad-slot{margin:28px auto;text-align:center;max-width:100%;overflow:hidden}
-.ad-slot[data-ad="728x90"]{min-height:106px}.ad-slot[data-ad="300x250"]{min-height:266px}.ad-slot[data-ad="native"]{min-height:120px}
+.ad-slot{display:none}
+.ad-slot.ad-slot--live{display:block;margin:28px auto;text-align:center;max-width:100%;overflow:hidden}
+.ad-slot.ad-slot--live[data-ad="728x90"]{min-height:106px}.ad-slot.ad-slot--live[data-ad="300x250"]{min-height:266px}.ad-slot.ad-slot--live[data-ad="native"]{min-height:120px}
 .ad-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 #ads-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:auto;background:var(--surface);color:var(--ink);border:2px solid var(--orange);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px}
 #ads-consent h2{margin:0 0 8px;font-size:22px}#ads-consent p{margin:0 0 14px;color:var(--muted)}
@@ -216,7 +217,7 @@ def shell(title, desc, canonical, body, root="", extra=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{root}assets/images/favicon.svg?v=3"><link rel="stylesheet" href="{root}assets/css/style.css?v=3"><link rel="stylesheet" href="{root}assets/vendor/cookieconsent.css?v=1"><link rel="stylesheet" href="{root}assets/css/cookieconsent-theme.css?v=1">{extra}
+<link rel="icon" href="{root}assets/images/favicon.svg?v=3"><link rel="stylesheet" href="{root}assets/css/style.css?v=4"><link rel="stylesheet" href="{root}assets/vendor/cookieconsent.css?v=1"><link rel="stylesheet" href="{root}assets/css/cookieconsent-theme.css?v=1">{extra}
 <script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3013687081262680" crossorigin="anonymous"></script></head><body>
 <header><div class="bar">
 <a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg?v=3" alt="BiteSparks Blog logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
@@ -238,8 +239,8 @@ document.addEventListener('click',function(e){{var b=e.target.closest('[data-sav
 var d=e.target.closest('.dropdown>button');document.querySelectorAll('.dropdown').forEach(function(x){{if(x!== (d&&d.parentElement))x.classList.remove('open');var xb=x.querySelector('button');if(xb)xb.setAttribute('aria-expanded','false')}});if(d){{d.parentElement.classList.toggle('open');d.setAttribute('aria-expanded',d.parentElement.classList.contains('open'))}}}});
 paint();}})();</script>
 <script src="{root}assets/js/article-card-ratings.js" defer></script>
-<script src="{root}assets/js/consent-watchdog.js?v=1"></script>
-<script type="module" src="{root}assets/js/cookieconsent-config.js?v=1"></script>
+<script src="{root}assets/js/consent-watchdog.js?v=2"></script>
+<script type="module" src="{root}assets/js/cookieconsent-config.js?v=2"></script>
 </body></html>"""
 
 def card(a, root=""):
@@ -292,11 +293,11 @@ def main():
 </div><figure><img src="assets/images/hero.svg" alt="A bright kitchen table with spaghetti carbonara, roast chicken, tomatoes, basil and crusty bread"><span class="hero-badge"><strong>Reader favourite</strong>Fresh &amp; flavourful, explained</span><figcaption>Every BiteSparks recipe, explained properly.</figcaption></figure>
 </div></section>
 <main class="wrap">
-<div class="ad-slot" data-ad="728x90"><p class="ad-label">Advertisement</p></div>
+<div class="ad-slot" data-ad="728x90"></div>
 <div class="sec-head"><div><p class="eyebrow">Latest Articles</p><h2>From the BiteSparks kitchen</h2><p>One in-depth article for every recipe, history, science and technique.</p></div>
 <a class="read" href="articles/index.html">All articles →</a></div>
 <div class="grid">{cards}</div>
-<div class="ad-slot" data-ad="native"><p class="ad-label">Advertisement</p></div>
+<div class="ad-slot" data-ad="native"></div>
 <div style="height:56px"></div>
 <div class="sec-head"><div><p class="eyebrow">Browse by Category</p><h2>Find your next article</h2><p>{TOTAL} articles, the same category system as BiteSparks.com.</p></div>
 <a class="read" href="categories.html">All categories →</a></div>
@@ -385,7 +386,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
         url = f"{BASE}/articles/{a['id']}/"; urls.append(url)
         toc = "".join(f'<a href="#{slug(s["heading"])}">{esc(s["heading"])}</a>' for s in a["sections"])
         sec_html = [f'<h2 id="{slug(s["heading"])}">{esc(s["heading"])}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in s.get("paragraphs",[])) for s in a["sections"]]
-        secs = sec_html[0] + '<div class="ad-slot" data-ad="300x250"><p class="ad-label">Advertisement</p></div>' + "".join(sec_html[1:-1]) + '<div class="ad-slot" data-ad="native"><p class="ad-label">Advertisement</p></div>' + sec_html[-1] if len(sec_html) > 1 else "".join(sec_html)
+        secs = sec_html[0] + '<div class="ad-slot" data-ad="300x250"></div>' + "".join(sec_html[1:-1]) + '<div class="ad-slot" data-ad="native"></div>' + sec_html[-1] if len(sec_html) > 1 else "".join(sec_html)
         faq = "".join(f"<h3>{esc(f['question'])}</h3><p>{esc(f['answer'])}</p>" for f in a.get("faq",[]))
         sources = ""
         if a.get("sources"):
@@ -407,7 +408,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
 <p class="meta">By {esc(a['author'])} · {esc(a['datePublished'])} &nbsp;<button type="button" class="save-btn" data-save="{a['id']}" aria-pressed="false">♡ Save</button></p>
 <img class="heroimg" src="../../{a['image']}" alt="{esc(a['imageAlt'])}">
 {''.join(f"<p>{esc(p)}</p>" for p in a['intro'])}
-<div class="ad-slot" data-ad="728x90"><p class="ad-label">Advertisement</p></div>
+<div class="ad-slot" data-ad="728x90"></div>
 <div class="toc"><strong>In this article</strong>{toc}</div>
 {secs}
 <div class="cta-box"><h2>Cook it now</h2><p>Get the full step-by-step recipe, with exact ingredients and timings, on BiteSparks.com.</p>
@@ -496,7 +497,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
 <div class="who-card"><h2>BiteSparks Blog</h2><p>Longer recipe stories with history, occasions, mistakes to avoid, nutrition estimates, storage guidance and credible sources.</p><a class="btn who-btn" href="articles/index.html">Read BiteSparks Blog →</a></div>
 <div class="who-card"><h2>Amazon Author</h2><p>See Thejan's published cookbooks and author profile on Amazon.</p><a class="btn who-btn" href="https://www.amazon.com/author/thejanmahakumbura" rel="noopener">Amazon author page →</a></div>
 </div>
-<div class="ad-slot" data-ad="native"><p class="ad-label">Advertisement</p></div>
+<div class="ad-slot" data-ad="native"></div>
 <h2 class="serif" style="font-size:36px;margin:30px 0 6px">Cookbooks by Thejan Mahakumbura</h2>
 <p style="color:var(--muted);margin:0">Four published cookbooks, each available in paperback and Kindle, with clear methods and a full-colour photo for every recipe.</p>
 <div class="who-books">{who_book_cards}<a class="who-arrow" href="https://www.amazon.com/author/thejanmahakumbura" rel="noopener" aria-label="View Thejan Mahakumbura on Amazon" title="View on Amazon">→</a></div>
