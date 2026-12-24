@@ -485,8 +485,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
             "mainEntity": {"@type": "Person", "name": "Thejan Mahakumbura",
                 "url": BASE + "/whos-thejan-mahakumbura.html",
                 "jobTitle": "Cookbook author and creator of BiteSparks and BiteSparks Blog",
-                "sameAs": ["https://www.amazon.com/author/thejanmahakumbura",
-                           "https://bitesparks.com/whos-thejan-mahakumbura.html"]}})
+                "sameAs": ["https://www.amazon.com/author/thejanmahakumbura", "https://bitesparks.com/", "https://bitesparksblog.com/", "https://www.facebook.com/profile.php?id=61597503547839", "https://www.instagram.com/bitesparks001", "https://www.threads.com/@bitesparks001", "https://www.pinterest.com/BiteSparks", "https://medium.com/@bitesparks"]}})
         + '</script>')
     who_body = f"""<main class="wrap who-wrap"><p class="eyebrow">About the Author</p>
 <h1 class="serif">Who's Thejan Mahakumbura?</h1>
@@ -502,6 +501,9 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
 <p style="color:var(--muted);margin:0">Four published cookbooks, each available in paperback and Kindle, with clear methods and a full-colour photo for every recipe.</p>
 <div class="who-books">{who_book_cards}<a class="who-arrow" href="https://www.amazon.com/author/thejanmahakumbura" rel="noopener" aria-label="View Thejan Mahakumbura on Amazon" title="View on Amazon">→</a></div>
 <p class="who-note">The circle arrow links to the Amazon author page. Prices shown are the current list prices and may change on Amazon.</p>
+<h2 class="serif" style="font-size:32px;margin:34px 0 10px">Follow BiteSparks</h2>
+<p class="who-lede">Follow BiteSparks and Thejan Mahakumbura for new recipes, recipe stories and cookbook updates.</p>
+<div class="who-actions"><a class="btn" href="https://www.facebook.com/profile.php?id=61597503547839" rel="noopener me">Facebook →</a><a class="btn" href="https://www.instagram.com/bitesparks001" rel="noopener me">Instagram →</a><a class="btn" href="https://www.threads.com/@bitesparks001" rel="noopener me">Threads →</a><a class="btn" href="https://www.pinterest.com/BiteSparks" rel="noopener me">Pinterest →</a><a class="btn" href="https://medium.com/@bitesparks" rel="noopener me">Medium →</a></div>
 <h2 class="serif" style="font-size:32px;margin:34px 0 10px">How BiteSparks Blog works</h2>
 <p class="who-lede">Before publication, articles are checked for a clear history, sensible occasions, common mistakes with practical tips, nutrition labelled as an estimate, and storage and food-safety guidance where relevant, backed by linked credible sources. Corrections are welcome: if you spot an error or a broken link, please get in touch through the Contact page.</p>
 <div class="who-actions"><a class="btn" href="about.html">Read more about BiteSparks Blog →</a><a class="btn ghost" href="books.html">See all books →</a></div>
