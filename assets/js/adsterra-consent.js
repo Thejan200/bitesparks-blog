@@ -37,6 +37,7 @@
     var mobile = window.matchMedia('(max-width:760px)').matches;
     document.querySelectorAll('.ad-slot[data-ad]').forEach(function (slot) {
       var type = slot.getAttribute('data-ad');
+      slot.classList.add('ad-slot--live');
       slot.innerHTML = '<p class="ad-label">Advertisement</p>';
       if (type === 'native') {
         var box = document.createElement('div'); box.id = NATIVE.container;

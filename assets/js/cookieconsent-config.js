@@ -61,6 +61,8 @@ function loadAds() {
   const mobile = window.matchMedia('(max-width:760px)').matches;
   document.querySelectorAll('.ad-slot[data-ad]').forEach((slot) => {
     const type = slot.getAttribute('data-ad');
+    if (type === '320x50' && !mobile) { slot.remove(); return; }
+    slot.classList.add('ad-slot--live');
     slot.innerHTML = '<p class="ad-label">Advertisement</p>';
     if (type === 'native') {
       const box = document.createElement('div');
@@ -74,8 +76,6 @@ function loadAds() {
       slot.appendChild(script);
     } else if (type === '728x90' && mobile) {
       banner(slot, UNITS['320x50']);
-    } else if (type === '320x50' && !mobile) {
-      slot.remove();
     } else if (UNITS[type]) {
       banner(slot, UNITS[type]);
     }
@@ -84,7 +84,8 @@ function loadAds() {
 
 function clearAdSlots() {
   document.querySelectorAll('.ad-slot[data-ad]').forEach((slot) => {
-    slot.innerHTML = '<p class="ad-label">Advertisement</p>';
+    slot.classList.remove('ad-slot--live');
+    slot.innerHTML = '';
   });
 }
 
