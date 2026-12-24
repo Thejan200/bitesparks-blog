@@ -183,6 +183,29 @@ html[data-theme="dark"] .rating-star:hover,html[data-theme="dark"] .rating-star.
 @media(prefers-reduced-motion:reduce){#ads-consent.attention{animation:none;outline:4px solid rgba(232,93,37,.5)}}
 .cookie-settings-btn{background:none;border:0;padding:4px 0;font:inherit;color:var(--footer-ink);cursor:pointer;text-align:left}
 .cookie-settings-btn:hover{color:var(--orange2)}
+
+/* Who's Thejan Mahakumbura page */
+.who-wrap{padding-top:36px;padding-bottom:44px}
+.who-wrap h1{font-size:clamp(36px,5vw,52px);margin:0 0 14px}
+.who-lede{font-size:18px;max-width:860px;margin:0 0 16px}
+.who-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:28px 0 8px}
+.who-card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:20px;padding:26px;box-shadow:0 8px 28px rgba(23,32,25,.07)}
+.who-card h2{font-size:27px;margin:0 0 10px;color:var(--ink)}
+.who-card p{color:var(--muted);margin:0 0 18px}
+.who-btn{display:inline-block}
+.who-books{display:flex;gap:18px;align-items:stretch;margin:22px 0 10px}
+.who-book{flex:1 1 0;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(23,32,25,.07);display:flex;flex-direction:column}
+.who-book img{width:100%;aspect-ratio:5/8;object-fit:cover;border-radius:12px;display:block;margin:0 0 16px}
+.who-book h3{font-size:21px;margin:0 0 8px;color:var(--ink)}
+.who-book p{color:var(--muted);margin:0 0 16px;flex:1}
+.who-buy{display:block;text-align:center;margin:0 0 10px;padding:12px 10px}
+.who-buy.ghost{margin-left:0}
+.who-arrow{align-self:center;flex:0 0 64px;width:64px;height:64px;border-radius:50%;background:var(--orange);color:#fff!important;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(232,93,37,.30)}
+.who-arrow:hover{background:#d14e1a}
+.who-note{color:var(--muted);font-size:14px}
+.who-actions{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 0}
+@media(max-width:900px){.who-cards{grid-template-columns:1fr}.who-books{flex-wrap:wrap}.who-book{flex:1 1 42%}.who-arrow{margin:6px auto}}
+@media(max-width:520px){.who-book{flex:1 1 100%}}
 """
 
 def shell(title, desc, canonical, body, root="", extra=""):
@@ -197,16 +220,16 @@ def shell(title, desc, canonical, body, root="", extra=""):
 <script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3013687081262680" crossorigin="anonymous"></script></head><body>
 <header><div class="bar">
 <a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg?v=3" alt="BiteSparks Blog logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
-<nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}categories.html">Categories</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><span class="dropdown"><button type="button" aria-haspopup="true" aria-expanded="false">Legal &amp; Privacy ▾</button><span class="dropdown-menu"><a href="{root}about.html">About</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></span></span><a class="saved-link" href="{root}saved.html">♡ Saved <span class="saved-count"></span></a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
+<nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}categories.html">Categories</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><span class="dropdown"><button type="button" aria-haspopup="true" aria-expanded="false">Legal &amp; Privacy ▾</button><span class="dropdown-menu"><a href="{root}about.html">About</a><a href="{root}whos-thejan-mahakumbura.html">Who's Thejan Mahakumbura</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></span></span><a class="saved-link" href="{root}saved.html">♡ Saved <span class="saved-count"></span></a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
 </div></header>
 {body}
 <footer><div class="foot">
 <div><a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg?v=3" alt="" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
 <p class="tag">The BiteSparks Blog, recipe stories, history and kitchen technique, explained properly. For the full step-by-step recipes, visit our main site.</p></div>
 <div><h4>BiteSparks Blog</h4><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}categories.html">Categories</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a></div>
-<div><h4>Legal &amp; Privacy</h4><a href="{root}about.html">About</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a><button type="button" class="cookie-settings-btn" onclick="window.bitesparksCookieSettings&&window.bitesparksCookieSettings()">Cookie Settings</button></div>
+<div><h4>Legal &amp; Privacy</h4><a href="{root}about.html">About</a><a href="{root}whos-thejan-mahakumbura.html">Who's Thejan Mahakumbura</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a><button type="button" class="cookie-settings-btn" onclick="window.bitesparksCookieSettings&&window.bitesparksCookieSettings()">Cookie Settings</button></div>
 <div><h4>Main Site</h4><a href="https://bitesparks.com">BiteSparks.com, All Recipes</a></div>
-</div><div class="copy"><span>© 2026 BiteSparks Blog by Thejan Mahakumbura.</span><span>Read the story here · Cook it on BiteSparks.com</span></div></footer>
+</div><div class="copy"><span>© 2026 BiteSparks Blog by Thejan Mahakumbura. All rights reserved.</span><span>Read the story here · Cook it on BiteSparks.com</span></div></footer>
 <script>(function(){{var b=document.getElementById('theme-toggle');function paint(){{var d=document.documentElement.getAttribute('data-theme')==='dark';b.innerHTML='<span class="theme-icon" aria-hidden="true">'+(d?'☀':'☾')+'</span><span class="sr-only">'+(d?'Switch to light mode':'Switch to dark mode')+'</span>';b.setAttribute('aria-pressed',d?'true':'false');b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}}paint();b.addEventListener('click',function(e){{var d=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',d);try{{localStorage.setItem('bitesparks-blog-theme',d);}}catch(e){{}}paint();}});}})();</script>
 <script>(function(){{var KEY='bitesparks-blog-saved';function get(){{try{{return JSON.parse(localStorage.getItem(KEY))||[]}}catch(e){{return[]}}}}function set(v){{try{{localStorage.setItem(KEY,JSON.stringify(v))}}catch(e){{}}}}
 function paint(){{var s=get();document.querySelectorAll('.saved-count').forEach(function(e){{e.textContent=s.length?'('+s.length+')':''}});
@@ -357,7 +380,7 @@ document.getElementById('saved-empty').style.display=n?'none':'';}
 document.addEventListener('saved-changed',show);show();})();</script>'''
     (ROOT/"saved.html").write_text(shell("Saved Articles | BiteSparks Blog","Articles you saved on BiteSparks Blog, stored only in your browser.",BASE+"/saved.html",
         f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">Saved articles</h1><p style="color:var(--muted)">Saved only in this browser, like Saved recipes on BiteSparks.com.</p><p id="saved-empty" style="display:none">No saved articles yet. Tap ♡ Save on any article.</p><div class="grid">{"".join(card(a) for a in arts)}</div>{saved_js}</main>'))
-    urls = [BASE+"/", BASE+"/articles/", BASE+"/categories.html"] + [f"{BASE}/categories/{slug(c)}/" for c in TAX["categories"] if COUNTS[c] > 0] + [BASE+"/books.html", BASE+"/about.html", BASE+"/contact.html", BASE+"/privacy.html", BASE+"/terms.html", BASE+"/disclaimer.html", BASE+"/cookie-policy.html", BASE+"/editorial-standards.html"]
+    urls = [BASE+"/", BASE+"/articles/", BASE+"/categories.html"] + [f"{BASE}/categories/{slug(c)}/" for c in TAX["categories"] if COUNTS[c] > 0] + [BASE+"/books.html", BASE+"/about.html", BASE+"/whos-thejan-mahakumbura.html", BASE+"/contact.html", BASE+"/privacy.html", BASE+"/terms.html", BASE+"/disclaimer.html", BASE+"/cookie-policy.html", BASE+"/editorial-standards.html"]
     for a in arts:
         url = f"{BASE}/articles/{a['id']}/"; urls.append(url)
         toc = "".join(f'<a href="#{slug(s["heading"])}">{esc(s["heading"])}</a>' for s in a["sections"])
@@ -427,6 +450,66 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
         f'<div class="books-grid">{book_cards}</div>'
         f'<div style="height:48px"></div><div class="band"><div><h2>Want the recipes too?</h2><p>Browse hundreds of easy, family-friendly recipes on our main site, BiteSparks.com.</p></div>'
         f'<a class="btn" href="https://bitesparks.com/recipes.html">Browse Recipes</a></div></main>'))
+    who_books = [
+        ("The Ultimate Chicken Cookbook", "assets/images/book-ultimate-chicken-cookbook.svg",
+         "Cover of The Ultimate Chicken Cookbook by Thejan Mahakumbura",
+         "100 mouth-watering chicken recipes for every night of the week.",
+         "https://www.amazon.com/dp/B0HWJT3RTR", "$24.99",
+         "https://www.amazon.com/dp/B0HWFQLTB2", "$9.99"),
+        ("The Cozy Christmas Baking Book", "assets/images/book-cozy-christmas-baking.svg",
+         "Cover of The Cozy Christmas Baking Book by Thejan Mahakumbura",
+         "50 easy holiday cookies, cakes, pies and festive desserts.",
+         "https://www.amazon.com/dp/B0HWLG2R5D", "$16.99",
+         "https://www.amazon.com/dp/B0HWL7GKM8", "$6.99"),
+        ("The Sweetheart Baking Book", "assets/images/book-sweetheart-baking.svg",
+         "Cover of The Sweetheart Baking Book by Thejan Mahakumbura",
+         "50 easy Valentine cakes, cookies and desserts for two.",
+         "https://www.amazon.com/dp/B0HWZYS4L2", "$16.99",
+         "https://www.amazon.com/dp/B0HWZTYVJD", "$6.99"),
+        ("The Fresh Start Cookbook", "assets/images/book-fresh-start-cookbook.svg",
+         "Cover of The Fresh Start Cookbook by Thejan Mahakumbura",
+         "60 easy healthy budget meals for busy weeknights.",
+         "https://www.amazon.com/dp/B0HX2K1RL7", "$18.99",
+         "https://www.amazon.com/dp/B0HWZSG4NX", "$7.99"),
+    ]
+    who_book_cards = "".join(
+        f'<article class="who-book"><img src="{img}" alt="{esc(alt)}" loading="lazy">'
+        f'<h3>{esc(title)}</h3><p>{esc(desc)}</p>'
+        f'<a class="btn who-buy" href="{pb}" rel="noopener">Paperback on Amazon · {pb_price}</a>'
+        f'<a class="btn ghost who-buy" href="{kindle}" rel="noopener">Kindle on Amazon · {kindle_price}</a></article>'
+        for title, img, alt, desc, pb, pb_price, kindle, kindle_price in who_books)
+    who_schema = ('<script type="application/ld+json">'
+        + json.dumps({"@context": "https://schema.org", "@type": "ProfilePage",
+            "url": BASE + "/whos-thejan-mahakumbura.html",
+            "mainEntity": {"@type": "Person", "name": "Thejan Mahakumbura",
+                "url": BASE + "/whos-thejan-mahakumbura.html",
+                "jobTitle": "Cookbook author and creator of BiteSparks and BiteSparks Blog",
+                "sameAs": ["https://www.amazon.com/author/thejanmahakumbura",
+                           "https://bitesparks.com/whos-thejan-mahakumbura.html"]}})
+        + '</script>')
+    who_body = f"""<main class="wrap who-wrap"><p class="eyebrow">About the Author</p>
+<h1 class="serif">Who's Thejan Mahakumbura?</h1>
+<p class="who-lede">Thejan Mahakumbura is the creator of BiteSparks and BiteSparks Blog. On this blog, every recipe article explores the story behind the dish, where it came from, when people serve it, the mistakes to avoid, and how to store it safely, with credible sources linked for readers who want to learn more.</p>
+<p class="who-lede">Over four hundred practical recipes for busy weeknights, relaxed weekends and festive tables live on BiteSparks.com, and the articles here tell the story behind many of them. Each cookbook is written for real home kitchens, with clear methods and a full-colour photo for every recipe.</p>
+<div class="who-cards">
+<div class="who-card"><h2>BiteSparks</h2><p>Over four hundred practical recipes for busy weeknights, relaxed weekends and festive tables.</p><a class="btn who-btn" href="https://bitesparks.com/">Explore BiteSparks.com →</a></div>
+<div class="who-card"><h2>BiteSparks Blog</h2><p>Longer recipe stories with history, occasions, mistakes to avoid, nutrition estimates, storage guidance and credible sources.</p><a class="btn who-btn" href="articles/index.html">Read BiteSparks Blog →</a></div>
+<div class="who-card"><h2>Amazon Author</h2><p>See Thejan's published cookbooks and author profile on Amazon.</p><a class="btn who-btn" href="https://www.amazon.com/author/thejanmahakumbura" rel="noopener">Amazon author page →</a></div>
+</div>
+<div class="ad-slot" data-ad="native"><p class="ad-label">Advertisement</p></div>
+<h2 class="serif" style="font-size:36px;margin:30px 0 6px">Cookbooks by Thejan Mahakumbura</h2>
+<p style="color:var(--muted);margin:0">Four published cookbooks, each available in paperback and Kindle, with clear methods and a full-colour photo for every recipe.</p>
+<div class="who-books">{who_book_cards}<a class="who-arrow" href="https://www.amazon.com/author/thejanmahakumbura" rel="noopener" aria-label="View Thejan Mahakumbura on Amazon" title="View on Amazon">→</a></div>
+<p class="who-note">The circle arrow links to the Amazon author page. Prices shown are the current list prices and may change on Amazon.</p>
+<h2 class="serif" style="font-size:32px;margin:34px 0 10px">How BiteSparks Blog works</h2>
+<p class="who-lede">Before publication, articles are checked for a clear history, sensible occasions, common mistakes with practical tips, nutrition labelled as an estimate, and storage and food-safety guidance where relevant, backed by linked credible sources. Corrections are welcome: if you spot an error or a broken link, please get in touch through the Contact page.</p>
+<div class="who-actions"><a class="btn" href="about.html">Read more about BiteSparks Blog →</a><a class="btn ghost" href="books.html">See all books →</a></div>
+</main>"""
+    (ROOT/"whos-thejan-mahakumbura.html").write_text(shell(
+        "Who's Thejan Mahakumbura? | BiteSparks Blog",
+        "Meet Thejan Mahakumbura, creator of BiteSparks and BiteSparks Blog and author of four cookbooks for home cooks, available on Amazon in paperback and Kindle.",
+        BASE+"/whos-thejan-mahakumbura.html", who_body, extra=who_schema))
+
     pages = [
         ("about","About","BiteSparks Blog publishes an in-depth article for every BiteSparks recipe: history, occasions, ingredients, technique, common mistakes and tips, nutrition per serving, storage and FAQs, backed by linked credible sources.",['Written by <a href="https://www.amazon.com/author/thejanmahakumbura" rel="noopener">Thejan Mahakumbura</a>, an Amazon KDP Author publishing cookbooks and practical guides for home cooks.',"The full step-by-step recipes live on our main site, BiteSparks.com. This blog explains the story and science behind them.",'<h2>Meet the author</h2>','BiteSparks Blog is written by <strong>Thejan Mahakumbura</strong>, an Amazon KDP author of cookbooks for home cooks, including <em>The Ultimate Chicken Cookbook</em>, <em>The Cozy Christmas Baking Book</em> and <em>The Sweetheart Baking Book</em>. You can see his books on our <a href="https://bitesparksblog.com/books.html">Books page</a> and on his <a href="https://www.amazon.com/author/thejanmahakumbura" rel="noopener">Amazon author page</a>.','<h2>What you will find here</h2>','Every article goes deeper than a recipe card: where a dish came from, when it is traditionally made, the mistakes that ruin it and how to avoid them, nutrition per serving, and how to store leftovers safely. Each guide links to the full step-by-step recipe on <a href="https://bitesparks.com">BiteSparks.com</a> and to credible sources you can check yourself.','<h2>How we work</h2>','Articles are written with AI assistance, reviewed and edited by the author, and held to our <a href="https://bitesparksblog.com/editorial-standards.html">Editorial Standards</a>: independently written, never copied, with no fake ratings or reviews. Reader ratings and comments are real and moderated. Questions or corrections are welcome via our <a href="https://bitesparksblog.com/contact.html">Contact page</a>.']),
         ("contact","Contact","Questions, corrections or a recipe you want explained? We would love to hear from you.",['Email: <a href="mailto:mahakumburathejan0823@gmail.com">mahakumburathejan0823@gmail.com</a>',"For the recipes themselves, visit BiteSparks.com."]),
