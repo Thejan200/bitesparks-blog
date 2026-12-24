@@ -162,3 +162,26 @@ html[data-theme="dark"] .rating-star:hover,html[data-theme="dark"] .rating-star.
 @media(prefers-reduced-motion:reduce){#ads-consent.attention{animation:none;outline:4px solid rgba(232,93,37,.5)}}
 .cookie-settings-btn{background:none;border:0;padding:4px 0;font:inherit;color:var(--footer-ink);cursor:pointer;text-align:left}
 .cookie-settings-btn:hover{color:var(--orange2)}
+
+/* Who's Thejan Mahakumbura page */
+.who-wrap{padding-top:36px;padding-bottom:44px}
+.who-wrap h1{font-size:clamp(36px,5vw,52px);margin:0 0 14px}
+.who-lede{font-size:18px;max-width:860px;margin:0 0 16px}
+.who-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:28px 0 8px}
+.who-card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:20px;padding:26px;box-shadow:0 8px 28px rgba(23,32,25,.07)}
+.who-card h2{font-size:27px;margin:0 0 10px;color:var(--ink)}
+.who-card p{color:var(--muted);margin:0 0 18px}
+.who-btn{display:inline-block}
+.who-books{display:flex;gap:18px;align-items:stretch;margin:22px 0 10px}
+.who-book{flex:1 1 0;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(23,32,25,.07);display:flex;flex-direction:column}
+.who-book img{width:100%;aspect-ratio:5/8;object-fit:cover;border-radius:12px;display:block;margin:0 0 16px}
+.who-book h3{font-size:21px;margin:0 0 8px;color:var(--ink)}
+.who-book p{color:var(--muted);margin:0 0 16px;flex:1}
+.who-buy{display:block;text-align:center;margin:0 0 10px;padding:12px 10px}
+.who-buy.ghost{margin-left:0}
+.who-arrow{align-self:center;flex:0 0 64px;width:64px;height:64px;border-radius:50%;background:var(--orange);color:#fff!important;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;text-decoration:none;box-shadow:0 10px 24px rgba(232,93,37,.30)}
+.who-arrow:hover{background:#d14e1a}
+.who-note{color:var(--muted);font-size:14px}
+.who-actions{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 0}
+@media(max-width:900px){.who-cards{grid-template-columns:1fr}.who-books{flex-wrap:wrap}.who-book{flex:1 1 42%}.who-arrow{margin:6px auto}}
+@media(max-width:520px){.who-book{flex:1 1 100%}}
