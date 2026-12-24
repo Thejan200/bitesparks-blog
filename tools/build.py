@@ -211,6 +211,7 @@ html[data-theme="dark"] .rating-star:hover,html[data-theme="dark"] .rating-star.
 
 def shell(title, desc, canonical, body, root="", extra=""):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="p:domain_verify" content="076ccdbc5e6e2b64fb5a75f7580b98e5"/>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow,max-image-preview:large">
