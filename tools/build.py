@@ -13,7 +13,7 @@ TAX = {"groups": [], "categories": {}}
 COUNTS = {}
 def cat_label(c): return TAX["categories"].get(c, {}).get("label", c)
 def cat_url(c, root=""): return f"{root}categories/{slug(c)}/index.html"
-def cat_image(c, root=""): return f"{root}assets/images/categories/{slug(c)}.svg"
+def cat_image(c, root=""): return f"{root}assets/images/categories/{slug(c)}.webp"
 def cat_count_label(n): return f"{n} article" if n == 1 else f"{n} articles"
 def article_cats(a):
     cats = a.get("categories") or [a.get("primaryCategory") or a.get("category")] + list(a.get("overlayCategories", []))
@@ -221,12 +221,12 @@ def shell(title, desc, canonical, body, root="", extra=""):
 <link rel="icon" href="{root}assets/images/favicon.svg?v=3"><link rel="stylesheet" href="{root}assets/css/style.css?v=4"><link rel="stylesheet" href="{root}assets/vendor/cookieconsent.css?v=1"><link rel="stylesheet" href="{root}assets/css/cookieconsent-theme.css?v=1">{extra}
 <script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3013687081262680" crossorigin="anonymous"></script></head><body>
 <header><div class="bar">
-<a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg?v=3" alt="BiteSparks Blog logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
+<a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.webp?v=4" alt="BiteSparks Blog logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
 <nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}categories.html">Categories</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><span class="dropdown"><button type="button" aria-haspopup="true" aria-expanded="false">Legal &amp; Privacy ▾</button><span class="dropdown-menu"><a href="{root}about.html">About</a><a href="{root}whos-thejan-mahakumbura.html">Who's Thejan Mahakumbura</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></span></span><a class="saved-link" href="{root}saved.html">♡ Saved <span class="saved-count"></span></a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
 </div></header>
 {body}
 <footer><div class="foot">
-<div><a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.svg?v=3" alt="" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
+<div><a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.webp?v=4" alt="" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
 <p class="tag">The BiteSparks Blog, recipe stories, history and kitchen technique, explained properly. For the full step-by-step recipes, visit our main site.</p><a href="mailto:hello@bitesparksblog.com">hello@bitesparksblog.com</a></div>
 <div><h4>BiteSparks Blog</h4><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}categories.html">Categories</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a></div>
 <div><h4>Legal &amp; Privacy</h4><a href="{root}about.html">About</a><a href="{root}whos-thejan-mahakumbura.html">Who's Thejan Mahakumbura</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a><button type="button" class="cookie-settings-btn" onclick="window.bitesparksCookieSettings&&window.bitesparksCookieSettings()">Cookie Settings</button></div>
@@ -269,7 +269,7 @@ def main():
         assert set(article_cats(a)) == {a["primaryCategory"], *a.get("overlayCategories", [])}, f"{a['id']}: categories mismatch"
     COUNTS = {c: sum(1 for a in arts if c in article_cats(a)) for c in TAX["categories"]}
     for c in TAX["categories"]:
-        assert (ROOT/"assets/images/categories"/f"{slug(c)}.svg").exists(), f"category image missing: {c}"
+        assert (ROOT/"assets/images/categories"/f"{slug(c)}.webp").exists(), f"category image missing: {c}"
     (ROOT/"assets/css").mkdir(parents=True, exist_ok=True)
     (ROOT/"assets/css/style.css").write_text(CSS)
     a0 = arts[0]
@@ -291,7 +291,7 @@ def main():
 <a class="btn" href="articles/index.html">Explore Articles</a><a class="btn ghost" href="https://bitesparks.com/recipes.html">Browse Recipes</a>
 <div class="hero-stats"><span><strong>{TOTAL}</strong> articles</span><span>New guides added regularly</span></div>
 <div class="hero-chips"><a href="articles/index.html?q=chicken">Chicken</a><a href="articles/index.html?q=pasta">Pasta</a><a href="articles/index.html?q=cake">Cakes</a><a href="articles/index.html?q=christmas">Christmas</a></div>
-</div><figure><img src="assets/images/hero.svg" alt="A bright kitchen table with spaghetti carbonara, roast chicken, tomatoes, basil and crusty bread"><span class="hero-badge"><strong>Reader favourite</strong>Fresh &amp; flavourful, explained</span><figcaption>Every BiteSparks recipe, explained properly.</figcaption></figure>
+</div><figure><img src="assets/images/hero.webp" alt="A bright kitchen table with spaghetti carbonara, roast chicken, tomatoes, basil and crusty bread"><span class="hero-badge"><strong>Reader favourite</strong>Fresh &amp; flavourful, explained</span><figcaption>Every BiteSparks recipe, explained properly.</figcaption></figure>
 </div></section>
 <main class="wrap">
 <div class="ad-slot" data-ad="728x90"></div>
@@ -424,15 +424,15 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
         (d/"index.html").write_text(shell(a["title"]+" | BiteSparks Blog", a["description"], url, body, root="../../", extra=extra))
 
     books = [
-        ("The Ultimate Chicken Cookbook", "assets/images/book-ultimate-chicken-cookbook.svg",
+        ("The Ultimate Chicken Cookbook", "assets/images/book-ultimate-chicken-cookbook.webp",
          "Cover of The Ultimate Chicken Cookbook by Thejan Mahakumbura",
          "Easy, family-friendly chicken recipes for every day of the week, from cozy roasts to quick weeknight dinners. Available in paperback and Kindle.",
          "https://www.amazon.com/dp/B0HWJT3RTR"),
-        ("The Cozy Christmas Baking Book", "assets/images/book-cozy-christmas-baking.svg",
+        ("The Cozy Christmas Baking Book", "assets/images/book-cozy-christmas-baking.webp",
          "Cover of The Cozy Christmas Baking Book by Thejan Mahakumbura",
          "Warm, festive bakes for the holiday season, cookies, cakes and Christmas treats to share with family and friends. Available in paperback and Kindle.",
          "https://www.amazon.com/dp/B0HWLG2R5D"),
-        ("The Sweetheart Baking Book", "assets/images/book-sweetheart-baking.svg",
+        ("The Sweetheart Baking Book", "assets/images/book-sweetheart-baking.webp",
          "Cover of The Sweetheart Baking Book by Thejan Mahakumbura",
          "50 easy Valentine cakes, cookies and desserts for two, with a full-colour photo for every recipe. Paperback $16.99, Kindle $6.99.",
          "https://www.amazon.com/dp/B0HWZYS4L2", "https://www.amazon.com/dp/B0HWZTYVJD"),
@@ -453,22 +453,22 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
         f'<div style="height:48px"></div><div class="band"><div><h2>Want the recipes too?</h2><p>Browse hundreds of easy, family-friendly recipes on our main site, BiteSparks.com.</p></div>'
         f'<a class="btn" href="https://bitesparks.com/recipes.html">Browse Recipes</a></div></main>'))
     who_books = [
-        ("The Ultimate Chicken Cookbook", "assets/images/book-ultimate-chicken-cookbook.svg",
+        ("The Ultimate Chicken Cookbook", "assets/images/book-ultimate-chicken-cookbook.webp",
          "Cover of The Ultimate Chicken Cookbook by Thejan Mahakumbura",
          "100 mouth-watering chicken recipes for every night of the week.",
          "https://www.amazon.com/dp/B0HWJT3RTR", "$24.99",
          "https://www.amazon.com/dp/B0HWFQLTB2", "$9.99"),
-        ("The Cozy Christmas Baking Book", "assets/images/book-cozy-christmas-baking.svg",
+        ("The Cozy Christmas Baking Book", "assets/images/book-cozy-christmas-baking.webp",
          "Cover of The Cozy Christmas Baking Book by Thejan Mahakumbura",
          "50 easy holiday cookies, cakes, pies and festive desserts.",
          "https://www.amazon.com/dp/B0HWLG2R5D", "$16.99",
          "https://www.amazon.com/dp/B0HWL7GKM8", "$6.99"),
-        ("The Sweetheart Baking Book", "assets/images/book-sweetheart-baking.svg",
+        ("The Sweetheart Baking Book", "assets/images/book-sweetheart-baking.webp",
          "Cover of The Sweetheart Baking Book by Thejan Mahakumbura",
          "50 easy Valentine cakes, cookies and desserts for two.",
          "https://www.amazon.com/dp/B0HWZYS4L2", "$16.99",
          "https://www.amazon.com/dp/B0HWZTYVJD", "$6.99"),
-        ("The Fresh Start Cookbook", "assets/images/book-fresh-start-cookbook.svg",
+        ("The Fresh Start Cookbook", "assets/images/book-fresh-start-cookbook.webp",
          "Cover of The Fresh Start Cookbook by Thejan Mahakumbura",
          "60 easy healthy budget meals for busy weeknights.",
          "https://www.amazon.com/dp/B0HX2K1RL7", "$18.99",
@@ -538,7 +538,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
     (ROOT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
     (ROOT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    (ROOT/"README.md").write_text("# BiteSparks Blog\n\nArticle guides for BiteSparks recipes. Live at https://bitesparksblog.com/\n\nAdd an article: append to `data/articles.json` with `primaryCategory` + `overlayCategories` from `data/category-taxonomy.json` (same 24 categories and overlay system as BiteSparks.com; match the BiteSparks.com recipe category/tags/country/course), add a unique generated image (never a book image), run `python3 tools/build.py`. Category pages, counts and sitemap update automatically; the build fails if a category is missing or not in the taxonomy. Every article must meet OBJECTIVE.md: history, occasions, common mistakes and tips, nutrition per serving, storage, credible linked sources, Google SEO.\n\nFeatures: generated hero (`assets/images/hero.svg`), own BiteSparks Blog footer, dark/light toggle (localStorage `bitesparks-blog-theme`, respects prefers-color-scheme), `books.html` with real book covers, reader ratings on every article (separate Supabase project `bitesparks-blog-ratings` + its own Cloudflare Turnstile widget, so blog ratings never mix with BiteSparks.com recipe ratings or its free limit; real votes only, no placeholder or aggregateRating), moderated reader comments on every article (same separate Supabase project and Turnstile widget; name + comment, no account or email, every comment saved as pending and only approved comments shown; approve in Supabase Table Editor > article_comments by setting status to approved; no fake comments).\n")
+    (ROOT/"README.md").write_text("# BiteSparks Blog\n\nArticle guides for BiteSparks recipes. Live at https://bitesparksblog.com/\n\nAdd an article: append to `data/articles.json` with `primaryCategory` + `overlayCategories` from `data/category-taxonomy.json` (same 24 categories and overlay system as BiteSparks.com; match the BiteSparks.com recipe category/tags/country/course), add a unique generated image (never a book image), run `python3 tools/build.py`. Category pages, counts and sitemap update automatically; the build fails if a category is missing or not in the taxonomy. Every article must meet OBJECTIVE.md: history, occasions, common mistakes and tips, nutrition per serving, storage, credible linked sources, Google SEO.\n\nFeatures: generated hero (`assets/images/hero.webp`), own BiteSparks Blog footer, dark/light toggle (localStorage `bitesparks-blog-theme`, respects prefers-color-scheme), `books.html` with real book covers, reader ratings on every article (separate Supabase project `bitesparks-blog-ratings` + its own Cloudflare Turnstile widget, so blog ratings never mix with BiteSparks.com recipe ratings or its free limit; real votes only, no placeholder or aggregateRating), moderated reader comments on every article (same separate Supabase project and Turnstile widget; name + comment, no account or email, every comment saved as pending and only approved comments shown; approve in Supabase Table Editor > article_comments by setting status to approved; no fake comments).\n")
     print("built preview:", len(arts), "articles,", len(urls), "urls")
 
 if __name__ == "__main__": main()

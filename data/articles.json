@@ -24,7 +24,7 @@
     "philly cheesesteak storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/philly-cheesesteak.svg",
+   "image": "assets/images/philly-cheesesteak.webp",
    "imageAlt": "Philly cheesesteak in a toasted hoagie roll with sliced beef, melted cheese, onions and green peppers",
    "recipeUrl": "https://bitesparks.com/recipes/philly-cheesesteak/",
    "intro": [
@@ -168,7 +168,7 @@
     "chicken noodle soup storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/chicken-noodle-soup.svg",
+   "image": "assets/images/chicken-noodle-soup.webp",
    "imageAlt": "Bowl of chicken noodle soup with shredded chicken, egg noodles, carrots, celery and parsley",
    "recipeUrl": "https://bitesparks.com/recipes/chicken-noodle-soup/",
    "intro": [
@@ -312,7 +312,7 @@
     "caesar salad storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/caesar-salad.svg",
+   "image": "assets/images/caesar-salad.webp",
    "imageAlt": "Caesar salad with crisp romaine lettuce, golden croutons and shaved Parmesan in a wide bowl with a lemon wedge",
    "recipeUrl": "https://bitesparks.com/recipes/caesar-salad/",
    "intro": [
@@ -454,7 +454,7 @@
     "german sauerbraten storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/german-sauerbraten.svg",
+   "image": "assets/images/german-sauerbraten.webp",
    "imageAlt": "Sliced German sauerbraten beef in dark sweet and sour gravy with potato dumplings and braised red cabbage",
    "recipeUrl": "https://bitesparks.com/recipes/german-sauerbraten/",
    "intro": [
@@ -598,7 +598,7 @@
     "greek yogurt berry parfait storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/greek-yogurt-berry-parfait.svg",
+   "image": "assets/images/greek-yogurt-berry-parfait.webp",
    "imageAlt": "Greek yogurt berry parfait in a clear glass with layers of yogurt, granola, strawberries, blueberries and raspberries",
    "recipeUrl": "https://bitesparks.com/recipes/greek-yogurt-berry-parfait/",
    "intro": [
@@ -744,7 +744,7 @@
     "mummy pizza storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/mummy-pizza.svg",
+   "image": "assets/images/mummy-pizza.webp",
    "imageAlt": "Small mummy pizzas with crisscross mozzarella cheese strips like bandages and black olive eyes on a Halloween party table",
    "recipeUrl": "https://bitesparks.com/recipes/mummy-pizza/",
    "intro": [
@@ -888,7 +888,7 @@
     "glazed christmas ham storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/glazed-christmas-ham.svg",
+   "image": "assets/images/glazed-christmas-ham.webp",
    "imageAlt": "Glazed Christmas ham sliced on a platter with orange slices, cranberries and rosemary",
    "recipeUrl": "https://bitesparks.com/recipes/glazed-christmas-ham/",
    "intro": [
@@ -1034,7 +1034,7 @@
     "make-ahead green bean casserole for christmas storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/make-ahead-green-bean-casserole.svg",
+   "image": "assets/images/make-ahead-green-bean-casserole.webp",
    "imageAlt": "Baked green bean casserole with creamy mushroom sauce and golden crispy onions",
    "recipeUrl": "https://bitesparks.com/recipes/make-ahead-green-bean-casserole/",
    "intro": [
@@ -1178,7 +1178,7 @@
     "gingerbread cookies storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/gingerbread-cookies.svg",
+   "image": "assets/images/gingerbread-cookies.webp",
    "imageAlt": "Decorated gingerbread man, star and tree cookies with white icing on a wooden board",
    "recipeUrl": "https://bitesparks.com/recipes/gingerbread-cookies/",
    "intro": [
@@ -1315,7 +1315,7 @@
     "soft gingerbread cookies storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/soft-gingerbread-cookies.svg",
+   "image": "assets/images/soft-gingerbread-cookies.webp",
    "imageAlt": "Thick soft gingerbread cookies with crackled sugary tops beside a mug of hot cocoa",
    "recipeUrl": "https://bitesparks.com/recipes/soft-gingerbread-cookies/",
    "intro": [
@@ -1466,7 +1466,7 @@
     "christmas sugar cookies with royal icing storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/christmas-sugar-cookies-royal-icing.svg",
+   "image": "assets/images/christmas-sugar-cookies-royal-icing.webp",
    "imageAlt": "Christmas sugar cookies decorated with red, green and white royal icing snowflakes and trees",
    "recipeUrl": "https://bitesparks.com/recipes/christmas-sugar-cookies-royal-icing/",
    "intro": [
@@ -1617,7 +1617,7 @@
     "classic christmas spritz cookies storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/christmas-spritz-cookies.svg",
+   "image": "assets/images/christmas-spritz-cookies.webp",
    "imageAlt": "Buttery spritz cookies in wreath, tree and star shapes with red and green sprinkles",
    "recipeUrl": "https://bitesparks.com/recipes/christmas-spritz-cookies/",
    "intro": [
@@ -1761,7 +1761,7 @@
     "peanut butter blossom cookies storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/peanut-butter-blossom-cookies.svg",
+   "image": "assets/images/peanut-butter-blossom-cookies.webp",
    "imageAlt": "Peanut butter blossom cookies topped with chocolate kisses on a red Christmas plate",
    "recipeUrl": "https://bitesparks.com/recipes/peanut-butter-blossom-cookies/",
    "intro": [
@@ -1898,7 +1898,7 @@
     "chocolate peanut butter balls (buckeyes) storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/chocolate-peanut-butter-balls.svg",
+   "image": "assets/images/chocolate-peanut-butter-balls.webp",
    "imageAlt": "Chocolate peanut butter balls with tan centres in a bowl with Christmas greenery",
    "recipeUrl": "https://bitesparks.com/recipes/chocolate-peanut-butter-balls/",
    "intro": [
@@ -2031,7 +2031,7 @@
     "christmas pudding storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/christmas-pudding.svg",
+   "image": "assets/images/christmas-pudding.webp",
    "imageAlt": "Traditional Christmas pudding with white icing, holly leaves and red berries",
    "recipeUrl": "https://bitesparks.com/recipes/christmas-pudding/",
    "intro": [
@@ -2175,7 +2175,7 @@
     "mince pies storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/mince-pies.svg",
+   "image": "assets/images/mince-pies.webp",
    "imageAlt": "Mince pies with star pastry tops dusted with icing sugar beside cranberries",
    "recipeUrl": "https://bitesparks.com/recipes/mince-pies/",
    "intro": [
@@ -2319,7 +2319,7 @@
     "homemade eggnog storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/homemade-eggnog.svg",
+   "image": "assets/images/homemade-eggnog.webp",
    "imageAlt": "Homemade eggnog in glass mugs with whipped cream, nutmeg and cinnamon",
    "recipeUrl": "https://bitesparks.com/recipes/homemade-eggnog/",
    "intro": [
@@ -2463,7 +2463,7 @@
     "maple glazed ham for christmas storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/maple-glazed-ham.svg",
+   "image": "assets/images/maple-glazed-ham.webp",
    "imageAlt": "Sliced maple glazed ham with rosemary and orange slices on a serving platter",
    "recipeUrl": "https://bitesparks.com/recipes/maple-glazed-ham/",
    "intro": [
@@ -2609,7 +2609,7 @@
     "perfect roast chicken for christmas dinner storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/perfect-roast-chicken.svg",
+   "image": "assets/images/perfect-roast-chicken.webp",
    "imageAlt": "Golden perfect roast chicken on a platter with rosemary, lemon and roasted vegetables",
    "recipeUrl": "https://bitesparks.com/recipes/perfect-roast-chicken/",
    "intro": [
@@ -2753,7 +2753,7 @@
     "beef wellington for christmas storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/beef-wellington.svg",
+   "image": "assets/images/beef-wellington.webp",
    "imageAlt": "Sliced beef Wellington with pink beef centre and golden puff pastry on a wooden board",
    "recipeUrl": "https://bitesparks.com/recipes/beef-wellington/",
    "intro": [
@@ -2904,7 +2904,7 @@
     "yorkshire pudding for christmas dinner storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/yorkshire-pudding.svg",
+   "image": "assets/images/yorkshire-pudding.webp",
    "imageAlt": "Tall golden Yorkshire puddings on a tray with roast beef slices and a jug of gravy",
    "recipeUrl": "https://bitesparks.com/recipes/yorkshire-pudding/",
    "intro": [
@@ -3041,7 +3041,7 @@
     "baked brie with honey storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/baked-brie-with-honey.svg",
+   "image": "assets/images/baked-brie-with-honey.webp",
    "imageAlt": "Baked Brie wheel topped with honey, walnuts and thyme, served with crackers",
    "recipeUrl": "https://bitesparks.com/recipes/baked-brie-with-honey/",
    "intro": [
@@ -3189,7 +3189,7 @@
     "bacon wrapped dates storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/bacon-wrapped-dates.svg",
+   "image": "assets/images/bacon-wrapped-dates.webp",
    "imageAlt": "Bacon wrapped dates on a platter with toothpicks, herbs and cranberries",
    "recipeUrl": "https://bitesparks.com/recipes/bacon-wrapped-dates/",
    "intro": [
@@ -3337,7 +3337,7 @@
     "cocktail meatballs storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/cocktail-meatballs.svg",
+   "image": "assets/images/cocktail-meatballs.webp",
    "imageAlt": "Cocktail meatballs in glossy sauce in a bowl with toothpicks and parsley",
    "recipeUrl": "https://bitesparks.com/recipes/cocktail-meatballs/",
    "intro": [
@@ -3485,7 +3485,7 @@
     "spinach artichoke dip storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/spinach-artichoke-dip.svg",
+   "image": "assets/images/spinach-artichoke-dip.webp",
    "imageAlt": "Hot spinach artichoke dip with melted cheese, tortilla chips and toasted bread",
    "recipeUrl": "https://bitesparks.com/recipes/spinach-artichoke-dip/",
    "intro": [
@@ -3633,7 +3633,7 @@
     "shrimp cocktail storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/shrimp-cocktail.svg",
+   "image": "assets/images/shrimp-cocktail.webp",
    "imageAlt": "Shrimp cocktail with large shrimp around a glass of red cocktail sauce and lemon",
    "recipeUrl": "https://bitesparks.com/recipes/shrimp-cocktail/",
    "intro": [
@@ -3774,7 +3774,7 @@
     "cinnamon rolls for christmas morning storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/cinnamon-rolls.svg",
+   "image": "assets/images/cinnamon-rolls.webp",
    "imageAlt": "Warm cinnamon rolls with white icing in a baking pan",
    "recipeUrl": "https://bitesparks.com/recipes/cinnamon-rolls/",
    "intro": [
@@ -3920,7 +3920,7 @@
     "breakfast casserole for christmas morning storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/breakfast-casserole.svg",
+   "image": "assets/images/breakfast-casserole.webp",
    "imageAlt": "Christmas breakfast casserole with eggs, sausage and melted cheese in a baking dish",
    "recipeUrl": "https://bitesparks.com/recipes/breakfast-casserole/",
    "intro": [
@@ -4064,7 +4064,7 @@
     "sparkling party punch storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/sparkling-party-punch.svg",
+   "image": "assets/images/sparkling-party-punch.webp",
    "imageAlt": "Sparkling party punch in a glass bowl with cranberries, orange slices and rosemary",
    "recipeUrl": "https://bitesparks.com/recipes/sparkling-party-punch/",
    "intro": [
@@ -4217,7 +4217,7 @@
     "pecan pie storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/pecan-pie.svg",
+   "image": "assets/images/pecan-pie.webp",
    "imageAlt": "Pecan pie with glossy caramel pecan topping and one slice cut",
    "recipeUrl": "https://bitesparks.com/recipes/pecan-pie/",
    "intro": [
@@ -4361,7 +4361,7 @@
     "tiramisu storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/tiramisu.svg",
+   "image": "assets/images/tiramisu.webp",
    "imageAlt": "Slice of tiramisu dusted with cocoa showing coffee-soaked ladyfinger and mascarpone layers",
    "recipeUrl": "https://bitesparks.com/recipes/tiramisu/",
    "intro": [
@@ -4493,7 +4493,7 @@
     "chocolate fondue storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/chocolate-fondue.svg",
+   "image": "assets/images/chocolate-fondue.webp",
    "imageAlt": "Pot of glossy melted chocolate fondue with strawberries, banana slices and marshmallows for dipping",
    "recipeUrl": "https://bitesparks.com/recipes/chocolate-fondue/",
    "intro": [
@@ -4627,7 +4627,7 @@
     "chocolate fudge storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/chocolate-fudge.svg",
+   "image": "assets/images/chocolate-fudge.webp",
    "imageAlt": "Stack of rich chocolate fudge squares topped with chopped walnuts on parchment paper",
    "recipeUrl": "https://bitesparks.com/recipes/chocolate-fudge/",
    "intro": [
@@ -4757,7 +4757,7 @@
     "sticky toffee pudding storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/sticky-toffee-pudding.svg",
+   "image": "assets/images/sticky-toffee-pudding.webp",
    "imageAlt": "Sticky toffee pudding sponge covered in glossy toffee sauce served with vanilla ice cream",
    "recipeUrl": "https://bitesparks.com/recipes/sticky-toffee-pudding/",
    "intro": [
@@ -4887,7 +4887,7 @@
     "pavlova storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/pavlova.svg",
+   "image": "assets/images/pavlova.webp",
    "imageAlt": "Pavlova meringue cake topped with whipped cream, strawberries, kiwi and passionfruit",
    "recipeUrl": "https://bitesparks.com/recipes/pavlova/",
    "intro": [
@@ -5017,7 +5017,7 @@
     "new york cheesecake storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/new-york-cheesecake.svg",
+   "image": "assets/images/new-york-cheesecake.webp",
    "imageAlt": "Slice of New York cheesecake with golden top and graham cracker crust on a plate",
    "recipeUrl": "https://bitesparks.com/recipes/new-york-cheesecake/",
    "intro": [
@@ -5145,7 +5145,7 @@
     "spaghetti carbonara storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/spaghetti-carbonara.svg",
+   "image": "assets/images/spaghetti-carbonara.webp",
    "imageAlt": "Spaghetti carbonara with glossy egg and Pecorino sauce",
    "recipeUrl": "https://bitesparks.com/recipes/spaghetti-carbonara/",
    "intro": [
@@ -5308,7 +5308,7 @@
     "candy cane cookies storage",
     "common cooking mistakes"
    ],
-   "image": "assets/images/candy-cane-cookies.svg",
+   "image": "assets/images/candy-cane-cookies.webp",
    "imageAlt": "Red and white twisted candy cane cookies on a dark green Christmas plate with peppermint candy canes beside it",
    "recipeUrl": "https://bitesparks.com/recipes/candy-cane-cookies/",
    "intro": [
