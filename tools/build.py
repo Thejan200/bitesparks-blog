@@ -386,7 +386,14 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
     for a in arts:
         url = f"{BASE}/articles/{a['id']}/"; urls.append(url)
         toc = "".join(f'<a href="#{slug(s["heading"])}">{esc(s["heading"])}</a>' for s in a["sections"])
-        sec_html = [f'<h2 id="{slug(s["heading"])}">{esc(s["heading"])}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in s.get("paragraphs",[])) for s in a["sections"]]
+        extra_by_section = {e["afterSection"]: e for e in a.get("extraImages", [])}
+        sec_html = []
+        for idx, s in enumerate(a["sections"]):
+            part = f'<h2 id="{slug(s["heading"])}">{esc(s["heading"])}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in s.get("paragraphs",[]))
+            if idx in extra_by_section:
+                e = extra_by_section[idx]
+                part += f'<figure style="margin:36px 0"><img src="../../{e["src"]}" alt="{esc(e["alt"])}" width="1200" height="800" loading="lazy" style="width:100%;height:auto;border-radius:22px;box-shadow:var(--shadow);display:block"></figure>'
+            sec_html.append(part)
         secs = sec_html[0] + '<div class="ad-slot" data-ad="300x250"></div>' + "".join(sec_html[1:-1]) + '<div class="ad-slot" data-ad="native"></div>' + sec_html[-1] if len(sec_html) > 1 else "".join(sec_html)
         faq = "".join(f"<h3>{esc(f['question'])}</h3><p>{esc(f['answer'])}</p>" for f in a.get("faq",[]))
         sources = ""
@@ -396,7 +403,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
         from urllib.parse import quote_plus
         tags = "".join(f'<a href="../../articles/index.html?q={quote_plus(t)}">{esc(t)}</a>' for t in a.get("tags",[]))
         ld = {"@context":"https://schema.org","@type":"Article","headline":a["title"],"description":a["description"],
-              "image":[f"{BASE}/{a['image']}"],"author":{"@type":"Person","name":a["author"]},
+              "image":[f"{BASE}/{a['image']}"] + [f"{BASE}/{e['src']}" for e in a.get("extraImages", [])],"author":{"@type":"Person","name":a["author"]},
               "datePublished":a["datePublished"],"dateModified":a["dateModified"],"mainEntityOfPage":url,"articleSection":article_cats(a)}
         faq_ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":f["question"],"acceptedAnswer":{"@type":"Answer","text":f["answer"]}} for f in a.get("faq",[])]}
         extra = f'<script type="application/ld+json">{json.dumps([ld,faq_ld])}</script><meta property="og:image" content="{BASE}/{a["image"]}"><script type="module" src="../../assets/js/article-ratings.js?v=3"></script><script type="module" src="../../assets/js/article-comments.js?v=3"></script>'

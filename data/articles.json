@@ -142,7 +142,24 @@
     "Beef",
     "USA"
    ],
-   "displayCategory": "Lunch Favourites"
+   "displayCategory": "Lunch Favourites",
+   "extraImages": [
+    {
+     "src": "assets/images/philly-cheesesteak-diner-counter.webp",
+     "alt": "Philly cheesesteak sandwich with melted provolone, sliced steak and caramelized onions on a diner counter",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/philly-cheesesteak-ingredients.webp",
+     "alt": "Philly cheesesteak ingredients including sliced ribeye steak, onions, peppers, provolone and hoagie rolls",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/philly-cheesesteak-close-up.webp",
+     "alt": "Close-up of a Philly cheesesteak with a melted cheese pull, juicy steak, onions and peppers",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "chicken-noodle-soup",
@@ -286,7 +303,24 @@
     "Chicken",
     "USA"
    ],
-   "displayCategory": "Comforting Soups"
+   "displayCategory": "Comforting Soups",
+   "extraImages": [
+    {
+     "src": "assets/images/chicken-noodle-soup-cozy-bowl.webp",
+     "alt": "Steaming bowl of homemade chicken noodle soup with shredded chicken, egg noodles, carrots and celery",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/chicken-noodle-soup-ingredients.webp",
+     "alt": "Chicken noodle soup ingredients including chicken, carrots, celery, onion, egg noodles and herbs",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/chicken-noodle-soup-close-up.webp",
+     "alt": "Close-up spoonful of chicken noodle soup with egg noodles, tender chicken and golden broth",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "caesar-salad",
@@ -428,7 +462,24 @@
     "Salad",
     "Canada"
    ],
-   "displayCategory": "Fresh Salads"
+   "displayCategory": "Fresh Salads",
+   "extraImages": [
+    {
+     "src": "assets/images/caesar-salad-restaurant-table.webp",
+     "alt": "Elegant Caesar salad bowl with romaine, shaved Parmesan, croutons and lemon on a restaurant table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/caesar-salad-ingredients.webp",
+     "alt": "Caesar salad ingredients including romaine lettuce, Parmesan, croutons, lemon, anchovies, garlic and egg",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/caesar-salad-close-up.webp",
+     "alt": "Close-up of dressed romaine lettuce with shaved Parmesan and a golden crouton in Caesar salad",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "german-sauerbraten",
@@ -572,7 +623,24 @@
     "Beef",
     "Dinner"
    ],
-   "displayCategory": "German Classics"
+   "displayCategory": "German Classics",
+   "extraImages": [
+    {
+     "src": "assets/images/german-sauerbraten-family-table.webp",
+     "alt": "German sauerbraten sliced beef in rich gravy with braised red cabbage and potato dumplings on a family table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/german-sauerbraten-ingredients.webp",
+     "alt": "German sauerbraten ingredients including beef roast, vinegar marinade, onions, juniper berries, bay leaves and gingersnap cookies",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/german-sauerbraten-close-up.webp",
+     "alt": "Close-up of tender sliced German sauerbraten beef covered in glossy rich gravy",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "greek-yogurt-berry-parfait",
@@ -718,7 +786,24 @@
     "Vegetarian",
     "Quick & Easy"
    ],
-   "displayCategory": "Healthy Starts"
+   "displayCategory": "Healthy Starts",
+   "extraImages": [
+    {
+     "src": "assets/images/greek-yogurt-berry-parfait-breakfast-table.webp",
+     "alt": "Greek yogurt berry parfait glasses with berries, granola and honey on a bright breakfast table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/greek-yogurt-berry-parfait-ingredients.webp",
+     "alt": "Greek yogurt berry parfait ingredients including yogurt, fresh berries, granola, honey and mint",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/greek-yogurt-berry-parfait-close-up.webp",
+     "alt": "Close-up of Greek yogurt berry parfait layers with yogurt, berries and granola",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "mummy-pizza",
@@ -862,7 +947,24 @@
     "Dinner",
     "USA"
    ],
-   "displayCategory": "Halloween Party Food"
+   "displayCategory": "Halloween Party Food",
+   "extraImages": [
+    {
+     "src": "assets/images/mummy-pizza-halloween-party.webp",
+     "alt": "Halloween mummy mini pizzas with mozzarella cheese strip bandages and black olive eyes on a party table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/mummy-pizza-ingredients.webp",
+     "alt": "Mummy pizza ingredients with pizza dough, tomato sauce, mozzarella strips, black olives and basil",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/mummy-pizza-close-up.webp",
+     "alt": "Close-up of a Halloween mummy pizza with melted mozzarella strips and black olive eyes",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "glazed-christmas-ham",
@@ -1008,7 +1110,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Mains"
+   "displayCategory": "Christmas Mains",
+   "extraImages": [
+    {
+     "src": "assets/images/glazed-christmas-ham-christmas-table.webp",
+     "alt": "Whole glossy glazed Christmas ham studded with cloves on a festive Christmas dinner table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/glazed-christmas-ham-ingredients.webp",
+     "alt": "Glazed Christmas ham ingredients with ham joint, brown sugar, mustard, cloves, pineapple, orange and honey",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/glazed-christmas-ham-close-up.webp",
+     "alt": "Close-up of sliced glazed Christmas ham showing juicy interior and caramelized clove-studded crust",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "make-ahead-green-bean-casserole",
@@ -1152,7 +1271,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Sides"
+   "displayCategory": "Christmas Sides",
+   "extraImages": [
+    {
+     "src": "assets/images/make-ahead-green-bean-casserole-holiday-table.webp",
+     "alt": "Make-ahead green bean casserole with crispy fried onions on a festive holiday dinner table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/make-ahead-green-bean-casserole-ingredients.webp",
+     "alt": "Fresh green beans, sliced mushrooms, cream, crispy fried onions and garlic for green bean casserole",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/make-ahead-green-bean-casserole-close-up.webp",
+     "alt": "Close-up of a spoon serving creamy green bean casserole topped with golden crispy fried onions",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "gingerbread-cookies",
@@ -1289,7 +1425,24 @@
     "Canada",
     "Christmas"
    ],
-   "displayCategory": "Christmas Baking"
+   "displayCategory": "Christmas Baking",
+   "extraImages": [
+    {
+     "src": "assets/images/gingerbread-cookies-christmas-tin.webp",
+     "alt": "Decorated gingerbread men and Christmas tree cookies with white royal icing in a festive Christmas tin",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/gingerbread-cookies-ingredients.webp",
+     "alt": "Gingerbread cookie ingredients including molasses, ginger, cinnamon, cloves, flour and brown sugar with cookie cutters",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/gingerbread-cookies-close-up.webp",
+     "alt": "Close-up of an iced gingerbread man cookie with crisp edges and detailed white royal icing",
+     "afterSection": 5
+    }
+   ]
   },
   {
    "id": "soft-gingerbread-cookies",
@@ -5282,7 +5435,24 @@
     "Italy",
     "Quick & Easy"
    ],
-   "displayCategory": "Italian Classics"
+   "displayCategory": "Italian Classics",
+   "extraImages": [
+    {
+     "src": "assets/images/spaghetti-carbonara-roman-trattoria.webp",
+     "alt": "Spaghetti carbonara served at a rustic Roman trattoria table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/spaghetti-carbonara-ingredients.webp",
+     "alt": "Carbonara ingredients: spaghetti, egg yolks, Pecorino Romano, guanciale and black pepper",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/spaghetti-carbonara-close-up.webp",
+     "alt": "Fork twirling glossy spaghetti carbonara with crispy guanciale and black pepper",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "candy-cane-cookies",
