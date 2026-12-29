@@ -1593,7 +1593,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Baking"
+   "displayCategory": "Christmas Baking",
+   "extraImages": [
+    {
+     "src": "assets/images/soft-gingerbread-cookies-cozy-plate.webp",
+     "alt": "Soft gingerbread cookies with cracked sugary tops on a cozy plate beside a mug",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/soft-gingerbread-cookies-ingredients.webp",
+     "alt": "Soft gingerbread cookie ingredients including molasses, ginger, cinnamon, brown sugar and flour",
+     "afterSection": 4
+    },
+    {
+     "src": "assets/images/soft-gingerbread-cookies-close-up.webp",
+     "alt": "Close-up of a soft chewy gingerbread cookie with a cracked top broken open",
+     "afterSection": 7
+    }
+   ]
   },
   {
    "id": "christmas-sugar-cookies-royal-icing",
@@ -1744,7 +1761,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Baking"
+   "displayCategory": "Christmas Baking",
+   "extraImages": [
+    {
+     "src": "assets/images/christmas-sugar-cookies-royal-icing-decorating.webp",
+     "alt": "Decorating Christmas sugar cookies with white and red royal icing",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/christmas-sugar-cookies-royal-icing-ingredients.webp",
+     "alt": "Christmas sugar cookie ingredients with flour, butter, sugar, eggs, vanilla and royal icing",
+     "afterSection": 4
+    },
+    {
+     "src": "assets/images/christmas-sugar-cookies-royal-icing-close-up.webp",
+     "alt": "Close-up of a Christmas sugar cookie with detailed royal icing decoration",
+     "afterSection": 7
+    }
+   ]
   },
   {
    "id": "christmas-spritz-cookies",
@@ -1888,7 +1922,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Baking"
+   "displayCategory": "Christmas Baking",
+   "extraImages": [
+    {
+     "src": "assets/images/christmas-spritz-cookies-christmas-tin.webp",
+     "alt": "Christmas spritz butter cookies in wreath and tree shapes in a festive tin",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/christmas-spritz-cookies-ingredients.webp",
+     "alt": "Christmas spritz cookie ingredients with butter, flour, sugar, egg yolk, vanilla and sprinkles",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/christmas-spritz-cookies-close-up.webp",
+     "alt": "Close-up of delicate Christmas spritz butter cookies with coloured sprinkles",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "peanut-butter-blossom-cookies",
@@ -2025,7 +2076,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Cookies"
+   "displayCategory": "Christmas Cookies",
+   "extraImages": [
+    {
+     "src": "assets/images/peanut-butter-blossom-cookies-holiday-plate.webp",
+     "alt": "Peanut butter blossom cookies with chocolate kisses on a holiday plate",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/peanut-butter-blossom-cookies-ingredients.webp",
+     "alt": "Peanut butter blossom cookie ingredients including peanut butter, sugar, egg and chocolate kisses",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/peanut-butter-blossom-cookies-close-up.webp",
+     "alt": "Close-up of a peanut butter blossom cookie with a chocolate kiss centre",
+     "afterSection": 5
+    }
+   ]
   },
   {
    "id": "chocolate-peanut-butter-balls",
@@ -2158,7 +2226,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Candy"
+   "displayCategory": "Christmas Candy",
+   "extraImages": [
+    {
+     "src": "assets/images/chocolate-peanut-butter-balls-holiday-plate.webp",
+     "alt": "Chocolate peanut butter balls on a festive holiday plate",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/chocolate-peanut-butter-balls-ingredients.webp",
+     "alt": "Chocolate peanut butter ball ingredients with peanut butter, powdered sugar, butter and chocolate",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/chocolate-peanut-butter-balls-close-up.webp",
+     "alt": "Close-up of a chocolate peanut butter ball cut open showing the creamy centre",
+     "afterSection": 5
+    }
+   ]
   },
   {
    "id": "christmas-pudding",
@@ -2302,7 +2387,24 @@
     "UK",
     "Christmas"
    ],
-   "displayCategory": "Christmas Desserts"
+   "displayCategory": "Christmas Desserts",
+   "extraImages": [
+    {
+     "src": "assets/images/christmas-pudding-christmas-table.webp",
+     "alt": "Traditional Christmas pudding with holly on a festive Christmas table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/christmas-pudding-ingredients.webp",
+     "alt": "Christmas pudding ingredients including dried fruit, suet, breadcrumbs, spices and orange",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/christmas-pudding-close-up.webp",
+     "alt": "Close-up of Christmas pudding with custard being poured over a slice",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "mince-pies",
@@ -2446,7 +2548,24 @@
     "UK",
     "Christmas"
    ],
-   "displayCategory": "Christmas Baking"
+   "displayCategory": "Christmas Baking",
+   "extraImages": [
+    {
+     "src": "assets/images/mince-pies-christmas-table.webp",
+     "alt": "Golden British mince pies dusted with icing sugar on a festive Christmas table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/mince-pies-ingredients.webp",
+     "alt": "Mince pie ingredients including mincemeat, flour, butter, orange, cinnamon and nutmeg",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/mince-pies-close-up.webp",
+     "alt": "Close-up of a mince pie cut open showing glossy spiced fruit mincemeat in flaky pastry",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "homemade-eggnog",
@@ -2590,7 +2709,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Drinks"
+   "displayCategory": "Christmas Drinks",
+   "extraImages": [
+    {
+     "src": "assets/images/homemade-eggnog-christmas-table.webp",
+     "alt": "Glasses of creamy homemade eggnog with nutmeg and cinnamon on a Christmas table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/homemade-eggnog-ingredients.webp",
+     "alt": "Homemade eggnog ingredients including milk, cream, eggs, sugar, vanilla, nutmeg and cinnamon",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/homemade-eggnog-close-up.webp",
+     "alt": "Close-up of a glass of creamy homemade eggnog topped with grated nutmeg",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "maple-glazed-ham",
@@ -2736,7 +2872,24 @@
     "Canada",
     "Christmas"
    ],
-   "displayCategory": "Christmas Dinner"
+   "displayCategory": "Christmas Dinner",
+   "extraImages": [
+    {
+     "src": "assets/images/maple-glazed-ham-christmas-table.webp",
+     "alt": "Whole maple glazed ham with a glossy caramelized crust on a Christmas table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/maple-glazed-ham-ingredients.webp",
+     "alt": "Maple glazed ham ingredients including ham joint, maple syrup, brown sugar, mustard and cloves",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/maple-glazed-ham-close-up.webp",
+     "alt": "Close-up of sliced maple glazed ham with a sticky caramelized glaze",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "perfect-roast-chicken",
@@ -2880,7 +3033,24 @@
     "Chicken",
     "Christmas"
    ],
-   "displayCategory": "Christmas Mains"
+   "displayCategory": "Christmas Mains",
+   "extraImages": [
+    {
+     "src": "assets/images/perfect-roast-chicken-family-table.webp",
+     "alt": "Perfect golden roast chicken with herbs and lemon on a family dinner table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/perfect-roast-chicken-ingredients.webp",
+     "alt": "Roast chicken ingredients including whole chicken, lemon, garlic, butter, thyme and rosemary",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/perfect-roast-chicken-close-up.webp",
+     "alt": "Close-up of carved roast chicken with crisp golden skin and juicy meat",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "beef-wellington",
