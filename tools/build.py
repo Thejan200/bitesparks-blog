@@ -233,6 +233,26 @@ html[data-ads-consent="accepted"] .ad-slot[data-ad="native"],.ad-slot.ad-slot--l
 .who-actions{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 0}
 @media(max-width:900px){.who-cards{grid-template-columns:1fr}.who-books{flex-wrap:wrap}.who-book{flex:1 1 42%}.who-arrow{margin:6px auto}}
 @media(max-width:520px){.who-book{flex:1 1 100%}}
+
+/* FAQ dropdowns: same details/summary pattern as the bitesparks.com recipe
+   FAQ (.faq-list / .faq-item), styled with blog variables so light and dark
+   themes both work. Native details needs no JavaScript, starts collapsed
+   (no layout shift, ad slots untouched) and is keyboard accessible. */
+.faq-list{display:grid;gap:10px;margin:0 0 8px}
+.faq-item{border:1px solid var(--line);border-radius:16px;padding:6px 20px;background:var(--surface);color:var(--ink);transition:border-color .2s,background .2s}
+.faq-item:hover{border-color:var(--orange)}
+.faq-item[open]{background:var(--cream)}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;font-weight:700;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary h3{margin:0;font-size:19px;line-height:1.35}
+.faq-item summary::after{content:"";flex:0 0 auto;width:10px;height:10px;border-right:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:rotate(45deg);transition:transform .25s ease;margin-right:4px}
+.faq-item[open] summary::after{transform:rotate(225deg)}
+.faq-item summary:focus-visible{outline:3px solid rgba(232,93,37,.45);outline-offset:3px;border-radius:8px}
+.faq-item>p{margin:2px 0 16px;color:var(--ink)}
+.faq-item[open]>p{animation:faq-open .28s ease}
+@keyframes faq-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.faq-item{padding:4px 16px}.faq-item summary h3{font-size:17.5px}}
+@media(prefers-reduced-motion:reduce){.faq-item[open]>p{animation:none}.faq-item summary::after{transition:none}}
 """
 
 def shell(title, desc, canonical, body, root="", extra=""):
@@ -244,7 +264,7 @@ def shell(title, desc, canonical, body, root="", extra=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{root}assets/images/favicon.svg?v=3"><link rel="stylesheet" href="{root}assets/css/style.css?v=5"><link rel="stylesheet" href="{root}assets/vendor/cookieconsent.css?v=1"><link rel="stylesheet" href="{root}assets/css/cookieconsent-theme.css?v=1">{extra}
+<link rel="icon" href="{root}assets/images/favicon.svg?v=3"><link rel="stylesheet" href="{root}assets/css/style.css?v=6"><link rel="stylesheet" href="{root}assets/vendor/cookieconsent.css?v=1"><link rel="stylesheet" href="{root}assets/css/cookieconsent-theme.css?v=1">{extra}
 <script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script><script>(function(){{var s='undecided';try{{var m=document.cookie.match(/(?:^|; )bitesparksblog_cookie_consent=([^;]*)/);if(m){{var c=JSON.parse(decodeURIComponent(m[1]));if(c&&c.revision===1&&Array.isArray(c.categories))s=c.categories.indexOf('ads')>-1?'accepted':'rejected';}}else{{var l=localStorage.getItem('bitesparksblog-ads-consent');if(l==='accepted')s='accepted';else if(l==='declined')s='rejected';}}}}catch(e){{s='undecided';}}document.documentElement.setAttribute('data-ads-consent',s);}})();</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3013687081262680" crossorigin="anonymous"></script></head><body>
 <header><div class="bar">
 <a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.webp?v=4" alt="BiteSparks Blog logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
@@ -432,7 +452,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
         # Article units are only the desktop side rails plus end-of-article
         # slots (native after the tags, banner after Related below 1280px).
         secs = "".join(sec_html)
-        faq = "".join(f"<h3>{esc(f['question'])}</h3><p>{esc(f['answer'])}</p>" for f in a.get("faq",[]))
+        faq = "".join(f'<details class="faq-item"><summary><h3>{esc(f["question"])}</h3></summary><p>{esc(f["answer"])}</p></details>' for f in a.get("faq",[]))
         sources = ""
         if a.get("sources"):
             items = "".join((f'<li><a href="{esc(s.get("url",""))}" target="_blank" rel="noopener noreferrer">{esc(s.get("label", s.get("title","Source")))}</a></li>' if isinstance(s,dict) else f'<li>{esc(s)}</li>') for s in a["sources"])
@@ -457,7 +477,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
 {secs}
 <div class="cta-box"><h2>Cook it now</h2><p>Get the full step-by-step recipe, with exact ingredients and timings, on BiteSparks.com.</p>
 <a class="btn" href="{esc(a['recipeUrl'])}">View the Recipe</a></div>
-<h2>Frequently asked questions</h2>{faq}{sources}
+<h2>Frequently asked questions</h2><div class="faq-list">{faq}</div>{sources}
 <div class="tags">{tags}</div>
 <div class="ad-slot" data-ad="native"></div>
 {rating}
