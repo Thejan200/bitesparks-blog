@@ -169,17 +169,37 @@ html[data-theme="dark"] .comments-status.is-error,html[data-theme="dark"] .ratin
 html[data-theme="dark"] .comments-status.is-success,html[data-theme="dark"] .rating-status.is-success{color:#b7f0c2}
 html[data-theme="dark"] .rating-star{color:#8a8578}
 html[data-theme="dark"] .rating-star:hover,html[data-theme="dark"] .rating-star.is-selected{color:#ffb04d}
-/* Adsterra consent-gated ads */
+/* Adsterra consent-gated ads: fixed-height reserved slots, zero CLS.
+   Consent state is set on <html data-ads-consent> by a tiny inline script in
+   <head> before first paint (returning visitors), then kept in sync by
+   cookieconsent-config.js:
+   - accepted: exact slot height (label 22px + creative) is reserved from
+     first paint, so the ad filling in moves nothing. Article rail columns
+     also exist from first paint, so the article never narrows after load.
+   - rejected / undecided: slots stay display:none with no label and no
+     reserved blank space, so reading layout is completely undisturbed.
+     Accepting expands the fixed-height slots at the click itself; the
+     creative then fills the reserved box without any further shift.
+   Heights are fixed (not min-height) with overflow hidden, so a late,
+   slow or oversized fill can never push content. The 728 slot serves the
+   320x50 unit at <=820px (where 728 would clip), matching the loader. */
 .ad-slot{display:none}
-.ad-slot.ad-slot--live{display:block;margin:28px auto;text-align:center;max-width:100%;overflow:hidden}
-.ad-slot.ad-slot--live[data-ad="728x90"]{min-height:106px}.ad-slot.ad-slot--live[data-ad="300x250"]{min-height:266px}.ad-slot.ad-slot--live[data-ad="native"]{min-height:120px}
-.ad-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-/* Article side rails: 300x250 sticky, wide desktop only, never overlay content.
-   Columns exist only once a rail slot is live (consent accepted), so reject /
-   no-decision keeps the exact current centred article layout. */
+html[data-ads-consent="accepted"] .ad-slot,.ad-slot.ad-slot--live{display:block;margin:32px auto;text-align:center;max-width:100%;overflow:hidden}
+html[data-ads-consent="accepted"] .ad-slot[data-ad="728x90"],.ad-slot.ad-slot--live[data-ad="728x90"]{height:112px}
+html[data-ads-consent="accepted"] .ad-slot[data-ad="300x250"],.ad-slot.ad-slot--live[data-ad="300x250"]{height:272px;width:300px}
+html[data-ads-consent="accepted"] .ad-slot[data-ad="native"],.ad-slot.ad-slot--live[data-ad="native"]{height:272px;max-width:820px}
+@media(max-width:820px){html[data-ads-consent="accepted"] .ad-slot[data-ad="728x90"],.ad-slot.ad-slot--live[data-ad="728x90"]{height:72px}}
+@media(max-width:760px){html[data-ads-consent="accepted"] .ad-slot[data-ad="native"],.ad-slot.ad-slot--live[data-ad="native"]{height:342px}}
+.ad-label{font-size:11px;font-weight:700;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;text-align:center}
+/* Article side rails: 300x250 sticky, wide desktop only (>=1280px), in their
+   own grid columns so they never overlay or interrupt the article text.
+   Below 1280px the rails are display:none and the loader never loads them.
+   The end-of-article banner is the mirror image: it only exists below
+   1280px, where there are no rails, keeping articles at 3 units on desktop
+   (2 rails + end native) and 2 on mobile/tablet (end native + end banner). */
 .ad-rail{display:none}
-@media(min-width:1280px){.article-layout:has(.ad-rail .ad-slot--live){display:grid;grid-template-columns:300px minmax(0,820px) 300px;gap:24px;justify-content:center;max-width:1548px;margin:auto;padding:0 24px}.article-layout:has(.ad-rail .ad-slot--live) article{width:100%}.article-layout:has(.ad-rail .ad-slot--live) .ad-rail{display:block;padding-top:52px}.ad-rail .ad-slot.ad-slot--live{position:sticky;top:96px;margin:0 auto}}
-@media(min-width:1280px) and (max-width:1499px){.article-layout:has(.ad-rail .ad-slot--live) .related .grid{grid-template-columns:1fr}}
+@media(min-width:1280px){html[data-ads-consent="accepted"] .article-layout,.article-layout:has(.ad-rail .ad-slot--live){display:grid;grid-template-columns:300px minmax(0,820px) 300px;gap:24px;justify-content:center;max-width:1548px;margin:auto;padding:0 24px}html[data-ads-consent="accepted"] .article-layout article,.article-layout:has(.ad-rail .ad-slot--live) article{width:100%}html[data-ads-consent="accepted"] .ad-rail,.article-layout:has(.ad-rail .ad-slot--live) .ad-rail{display:block;padding-top:52px}.ad-rail .ad-slot{position:sticky;top:96px;margin:0 auto}html[data-ads-consent="accepted"] .ad-slot[data-ad-maxwidth="1279"],.ad-slot.ad-slot--live[data-ad-maxwidth="1279"]{display:none}}
+@media(min-width:1280px) and (max-width:1499px){html[data-ads-consent="accepted"] .article-layout .related .grid,.article-layout:has(.ad-rail .ad-slot--live) .related .grid{grid-template-columns:1fr}}
 #ads-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:auto;background:var(--surface);color:var(--ink);border:2px solid var(--orange);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px}
 #ads-consent h2{margin:0 0 8px;font-size:22px}#ads-consent p{margin:0 0 14px;color:var(--muted)}
 #ads-consent button{font:inherit;font-weight:800;border-radius:12px;padding:11px 20px;cursor:pointer;margin-right:10px}
@@ -224,8 +244,8 @@ def shell(title, desc, canonical, body, root="", extra=""):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{SITE}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{root}assets/images/favicon.svg?v=3"><link rel="stylesheet" href="{root}assets/css/style.css?v=4"><link rel="stylesheet" href="{root}assets/vendor/cookieconsent.css?v=1"><link rel="stylesheet" href="{root}assets/css/cookieconsent-theme.css?v=1">{extra}
-<script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3013687081262680" crossorigin="anonymous"></script></head><body>
+<link rel="icon" href="{root}assets/images/favicon.svg?v=3"><link rel="stylesheet" href="{root}assets/css/style.css?v=5"><link rel="stylesheet" href="{root}assets/vendor/cookieconsent.css?v=1"><link rel="stylesheet" href="{root}assets/css/cookieconsent-theme.css?v=1">{extra}
+<script>(function(){{try{{var t=localStorage.getItem('bitesparks-blog-theme');if(t!=='dark'&&t!=='light'){{t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}}document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script><script>(function(){{var s='undecided';try{{var m=document.cookie.match(/(?:^|; )bitesparksblog_cookie_consent=([^;]*)/);if(m){{var c=JSON.parse(decodeURIComponent(m[1]));if(c&&c.revision===1&&Array.isArray(c.categories))s=c.categories.indexOf('ads')>-1?'accepted':'rejected';}}else{{var l=localStorage.getItem('bitesparksblog-ads-consent');if(l==='accepted')s='accepted';else if(l==='declined')s='rejected';}}}}catch(e){{s='undecided';}}document.documentElement.setAttribute('data-ads-consent',s);}})();</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3013687081262680" crossorigin="anonymous"></script></head><body>
 <header><div class="bar">
 <a class="logo" href="{root}index.html"><img src="{root}assets/images/logo.webp?v=4" alt="BiteSparks Blog logo" width="44" height="44"><span>Bite<span class="sparks">Sparks</span></span><span class="blog">Blog</span></a>
 <nav aria-label="Main"><a href="{root}index.html">Home</a><a href="{root}articles/index.html">Articles</a><a href="{root}categories.html">Categories</a><a href="https://bitesparks.com/recipes.html">Recipes</a><a href="{root}books.html">Books</a><span class="dropdown"><button type="button" aria-haspopup="true" aria-expanded="false">Legal &amp; Privacy ▾</button><span class="dropdown-menu"><a href="{root}about.html">About</a><a href="{root}whos-thejan-mahakumbura.html">Who's Thejan Mahakumbura</a><a href="{root}contact.html">Contact</a><a href="{root}privacy.html">Privacy Policy</a><a href="{root}terms.html">Terms &amp; Conditions</a><a href="{root}disclaimer.html">Disclaimer</a><a href="{root}cookie-policy.html">Cookie Policy</a><a href="{root}editorial-standards.html">Editorial Standards</a></span></span><a class="saved-link" href="{root}saved.html">♡ Saved <span class="saved-count"></span></a><a class="cta" href="https://bitesparks.com">BiteSparks.com</a></nav><button type="button" class="theme-toggle" id="theme-toggle" title="Switch theme" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="sr-only">Switch to dark mode</span></button>
@@ -247,7 +267,7 @@ var d=e.target.closest('.dropdown>button');document.querySelectorAll('.dropdown'
 paint();}})();</script>
 <script src="{root}assets/js/article-card-ratings.js" defer></script>
 <script src="{root}assets/js/consent-watchdog.js?v=2"></script>
-<script type="module" src="{root}assets/js/cookieconsent-config.js?v=2"></script>
+<script type="module" src="{root}assets/js/cookieconsent-config.js?v=3"></script>
 </body></html>"""
 
 def card(a, root=""):
@@ -363,7 +383,7 @@ render();})();</script>'''
         f'<p style="color:var(--muted);margin-bottom:24px">The same categories as BiteSparks.com. Every article has one primary category and can also appear in overlay categories, so an article can appear in more than one category.</p>'
         f'<form class="search-bar" role="search" onsubmit="return false"><input type="search" id="cat-search" placeholder="Search categories…" aria-label="Search categories"></form>'
         '<div class="ad-slot" data-ad="728x90"></div>'
-        + groups_html + '<div class="ad-slot" data-ad="300x250"></div>' + cat_search_js + "</main>",
+        + groups_html + cat_search_js + "</main>",
         extra=f'<script type="application/ld+json">{json.dumps(cat_ld)}</script>'))
     for c in TAX["categories"]:
         n = COUNTS[c]
@@ -408,7 +428,10 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
                 e = extra_by_section[idx]
                 part += f'<figure style="margin:36px 0"><img src="../../{e["src"]}" alt="{esc(e["alt"])}" width="1200" height="800" loading="lazy" style="width:100%;height:auto;border-radius:22px;box-shadow:var(--shadow);display:block"></figure>'
             sec_html.append(part)
-        secs = sec_html[0] + '<div class="ad-slot" data-ad="300x250"></div>' + "".join(sec_html[1:-1]) + '<div class="ad-slot" data-ad="native"></div>' + sec_html[-1] if len(sec_html) > 1 else "".join(sec_html)
+        # No ads inside the article text: reading flow is never interrupted.
+        # Article units are only the desktop side rails plus end-of-article
+        # slots (native after the tags, banner after Related below 1280px).
+        secs = "".join(sec_html)
         faq = "".join(f"<h3>{esc(f['question'])}</h3><p>{esc(f['answer'])}</p>" for f in a.get("faq",[]))
         sources = ""
         if a.get("sources"):
@@ -430,16 +453,17 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
 <p class="meta">By {esc(a['author'])} · {esc(a['datePublished'])} &nbsp;<button type="button" class="save-btn" data-save="{a['id']}" aria-pressed="false">♡ Save</button></p>
 <img class="heroimg" src="../../{a['image']}" alt="{esc(a['imageAlt'])}">
 {''.join(f"<p>{esc(p)}</p>" for p in a['intro'])}
-<div class="ad-slot" data-ad="728x90"></div>
 <div class="toc"><strong>In this article</strong>{toc}</div>
 {secs}
 <div class="cta-box"><h2>Cook it now</h2><p>Get the full step-by-step recipe, with exact ingredients and timings, on BiteSparks.com.</p>
 <a class="btn" href="{esc(a['recipeUrl'])}">View the Recipe</a></div>
 <h2>Frequently asked questions</h2>{faq}{sources}
 <div class="tags">{tags}</div>
+<div class="ad-slot" data-ad="native"></div>
 {rating}
 {comments}
 <section class="related" aria-labelledby="related-title"><p class="eyebrow">Keep Reading</p><h2 id="related-title">You might also like</h2><p style="color:var(--muted)">More recipe stories from BiteSparks Blog.</p><div class="grid">{''.join(card(x, '../../') for x in related_articles(a, arts))}</div></section>
+<div class="ad-slot" data-ad="728x90" data-ad-maxwidth="1279"></div>
 <p><a class="read" href="../index.html">← All articles</a></p></article><aside class="ad-rail ad-rail--right" aria-label="Advertisement"><div class="ad-slot" data-ad="300x250" data-ad-minwidth="1280"></div></aside></div>"""
         d = ROOT/"articles"/a["id"]; d.mkdir(parents=True, exist_ok=True)
         (d/"index.html").write_text(shell(a["title"]+" | BiteSparks Blog", a["description"], url, body, root="../../", extra=extra))
