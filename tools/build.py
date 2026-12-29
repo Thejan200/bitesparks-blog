@@ -174,6 +174,12 @@ html[data-theme="dark"] .rating-star:hover,html[data-theme="dark"] .rating-star.
 .ad-slot.ad-slot--live{display:block;margin:28px auto;text-align:center;max-width:100%;overflow:hidden}
 .ad-slot.ad-slot--live[data-ad="728x90"]{min-height:106px}.ad-slot.ad-slot--live[data-ad="300x250"]{min-height:266px}.ad-slot.ad-slot--live[data-ad="native"]{min-height:120px}
 .ad-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+/* Article side rails: 300x250 sticky, wide desktop only, never overlay content.
+   Columns exist only once a rail slot is live (consent accepted), so reject /
+   no-decision keeps the exact current centred article layout. */
+.ad-rail{display:none}
+@media(min-width:1280px){.article-layout:has(.ad-rail .ad-slot--live){display:grid;grid-template-columns:300px minmax(0,820px) 300px;gap:24px;justify-content:center;max-width:1548px;margin:auto;padding:0 24px}.article-layout:has(.ad-rail .ad-slot--live) article{width:100%}.article-layout:has(.ad-rail .ad-slot--live) .ad-rail{display:block;padding-top:52px}.ad-rail .ad-slot.ad-slot--live{position:sticky;top:96px;margin:0 auto}}
+@media(min-width:1280px) and (max-width:1499px){.article-layout:has(.ad-rail .ad-slot--live) .related .grid{grid-template-columns:1fr}}
 #ads-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:auto;background:var(--surface);color:var(--ink);border:2px solid var(--orange);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px}
 #ads-consent h2{margin:0 0 8px;font-size:22px}#ads-consent p{margin:0 0 14px;color:var(--muted)}
 #ads-consent button{font:inherit;font-weight:800;border-radius:12px;padding:11px 20px;cursor:pointer;margin-right:10px}
@@ -330,7 +336,7 @@ document.getElementById('search-form').addEventListener('submit',function(e){e.p
 render();})();</script>'''
     (ROOT/"articles/index.html").write_text(shell("All Articles | BiteSparks Blog",
         "All BiteSparks Blog recipe articles: history, technique and kitchen science for every dish.",
-        BASE+"/articles/", f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">All articles <span class="count-pill">{TOTAL} articles</span></h1><p style="color:var(--muted);margin-bottom:24px">Deep-dive guides for the recipes you cook. Browse by <a href="../categories.html">category</a> or search below.</p><form class="search-bar" id="search-form" role="search"><input type="search" id="article-search" placeholder="Search chicken, pasta, dessert…" aria-label="Search articles"><button type="submit">Search</button></form><p id="q-note" style="color:var(--muted)"></p><div class="grid">{"".join(card(a,"../") for a in arts)}</div><nav class="pagination" id="pagination" aria-label="Articles pages"></nav>{articles_js}</main>', root="../"))
+        BASE+"/articles/", f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">All articles <span class="count-pill">{TOTAL} articles</span></h1><p style="color:var(--muted);margin-bottom:24px">Deep-dive guides for the recipes you cook. Browse by <a href="../categories.html">category</a> or search below.</p><form class="search-bar" id="search-form" role="search"><input type="search" id="article-search" placeholder="Search chicken, pasta, dessert…" aria-label="Search articles"><button type="submit">Search</button></form><p id="q-note" style="color:var(--muted)"></p><div class="ad-slot" data-ad="728x90"></div><div class="grid">{"".join(card(a,"../") for a in arts)}</div><div class="ad-slot" data-ad="native"></div><nav class="pagination" id="pagination" aria-label="Articles pages"></nav>{articles_js}</main>', root="../"))
     # Categories index + category pages (same taxonomy/overlay system as BiteSparks.com)
     def cat_card(c, root=""):
         d = TAX["categories"][c]; n = COUNTS[c]
@@ -341,10 +347,12 @@ render();})();</script>'''
             return f'<div class="cat-card empty" data-cat-search="{esc((c+" "+cat_label(c)).lower())}">{inner[:-6]}<p style="margin-top:10px">Coming soon</p></div></div>'
         return f'<a class="cat-card" data-cat-search="{esc((c+" "+cat_label(c)).lower())}" href="{cat_url(c, root)}">{inner}</a>'
     groups_html = ""
-    for g in TAX["groups"]:
+    for gi, g in enumerate(TAX["groups"]):
         groups_html += (f'<section class="cat-group"><p class="eyebrow">{esc(g["label"])}</p><h2>{esc(g["label"])}</h2>'
                         f'<p>{esc(g.get("description",""))}</p><div class="cat-grid">'
                         + "".join(cat_card(c) for c in g["categories"]) + "</div></section>")
+        if gi == 1:
+            groups_html += '<div class="ad-slot" data-ad="native"></div>' 
     cat_search_js = """<script>(function(){var i=document.getElementById('cat-search');if(!i)return;i.addEventListener('input',function(){var q=i.value.trim().toLowerCase();document.querySelectorAll('[data-cat-search]').forEach(function(c){c.style.display=!q||c.getAttribute('data-cat-search').indexOf(q)>-1?'':'none'});document.querySelectorAll('.cat-group').forEach(function(g){var any=[].some.call(g.querySelectorAll('[data-cat-search]'),function(c){return c.style.display!=='none'});g.style.display=any?'':'none'})});})();</script>"""
     cat_ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"Article Categories | BiteSparks Blog","url":BASE+"/categories.html",
               "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"name":cat_label(c),"url":f"{BASE}/categories/{slug(c)}/"} for i,c in enumerate(TAX["categories"]) if COUNTS[c] > 0]}}
@@ -354,7 +362,8 @@ render();})();</script>'''
         f'<main class="wrap"><p class="eyebrow">Explore the collection</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">Article Categories <span class="count-pill">{TOTAL} articles</span></h1>'
         f'<p style="color:var(--muted);margin-bottom:24px">The same categories as BiteSparks.com. Every article has one primary category and can also appear in overlay categories, so an article can appear in more than one category.</p>'
         f'<form class="search-bar" role="search" onsubmit="return false"><input type="search" id="cat-search" placeholder="Search categories…" aria-label="Search categories"></form>'
-        + groups_html + cat_search_js + "</main>",
+        '<div class="ad-slot" data-ad="728x90"></div>'
+        + groups_html + '<div class="ad-slot" data-ad="300x250"></div>' + cat_search_js + "</main>",
         extra=f'<script type="application/ld+json">{json.dumps(cat_ld)}</script>'))
     for c in TAX["categories"]:
         n = COUNTS[c]
@@ -373,7 +382,12 @@ render();})();</script>'''
             f'<p class="eyebrow">{esc(d.get("icon",""))} Category</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">{esc(cat_label(c))} <span class="count-pill">{cat_count_label(n)}</span></h1>'
             f'<img src="../../{cat_image(c)}" alt="{esc(cat_label(c))} articles" style="width:100%;height:320px;object-fit:cover;border-radius:22px;box-shadow:var(--shadow);display:block;margin:0 0 24px">'
             f'<p style="color:var(--muted);margin-bottom:30px">{esc(d.get("description",""))}</p>'
-            f'<div class="grid">{"".join(card(a, "../../") for a in members)}</div></main>',
+            '<div class="ad-slot" data-ad="728x90"></div>'
+            + (f'<div class="grid">{"".join(card(a, "../../") for a in members[:6])}</div>'
+               '<div class="ad-slot" data-ad="native"></div>'
+               f'<div class="grid">{"".join(card(a, "../../") for a in members[6:])}</div></main>' if n > 6 else
+               f'<div class="grid">{"".join(card(a, "../../") for a in members)}</div>'
+               '<div class="ad-slot" data-ad="native"></div></main>'),
             root="../../", extra=f'<script type="application/ld+json">{json.dumps(page_ld)}</script>'))
     # Saved page
     saved_js = '''<script>(function(){function show(){var s=[];try{s=JSON.parse(localStorage.getItem('bitesparks-blog-saved'))||[]}catch(e){}
@@ -381,7 +395,7 @@ var n=0;document.querySelectorAll('.card').forEach(function(c){var b=c.querySele
 document.getElementById('saved-empty').style.display=n?'none':'';}
 document.addEventListener('saved-changed',show);show();})();</script>'''
     (ROOT/"saved.html").write_text(shell("Saved Articles | BiteSparks Blog","Articles you saved on BiteSparks Blog, stored only in your browser.",BASE+"/saved.html",
-        f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">Saved articles</h1><p style="color:var(--muted)">Saved only in this browser, like Saved recipes on BiteSparks.com.</p><p id="saved-empty" style="display:none">No saved articles yet. Tap ♡ Save on any article.</p><div class="grid">{"".join(card(a) for a in arts)}</div>{saved_js}</main>'))
+        f'<main class="wrap"><p class="eyebrow">BiteSparks Blog</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">Saved articles</h1><p style="color:var(--muted)">Saved only in this browser, like Saved recipes on BiteSparks.com.</p><p id="saved-empty" style="display:none">No saved articles yet. Tap ♡ Save on any article.</p><div class="ad-slot" data-ad="728x90"></div><div class="grid">{"".join(card(a) for a in arts)}</div><div class="ad-slot" data-ad="native"></div>{saved_js}</main>'))
     urls = [BASE+"/", BASE+"/articles/", BASE+"/categories.html"] + [f"{BASE}/categories/{slug(c)}/" for c in TAX["categories"] if COUNTS[c] > 0] + [BASE+"/books.html", BASE+"/about.html", BASE+"/whos-thejan-mahakumbura.html", BASE+"/contact.html", BASE+"/privacy.html", BASE+"/terms.html", BASE+"/disclaimer.html", BASE+"/cookie-policy.html", BASE+"/editorial-standards.html"]
     for a in arts:
         url = f"{BASE}/articles/{a['id']}/"; urls.append(url)
@@ -409,7 +423,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
         extra = f'<script type="application/ld+json">{json.dumps([ld,faq_ld])}</script><meta property="og:image" content="{BASE}/{a["image"]}"><script type="module" src="../../assets/js/article-ratings.js?v=3"></script><script type="module" src="../../assets/js/article-comments.js?v=3"></script>'
         rating = f"""<section class="article-rating" data-article-rating="{a['id']}" aria-labelledby="article-rating-title"><p class="eyebrow">Reader Rating</p><h2 id="article-rating-title">Rate this article</h2><p class="article-rating-summary" data-rating-summary aria-live="polite">Loading reader ratings…</p><div class="rating-stars" role="radiogroup" aria-label="Choose a rating from 1 to 5 stars">{''.join(f'<button type="button" class="rating-star" data-rating-value="{v}" role="radio" aria-checked="false" aria-label="{v} out of 5 stars">★</button>' for v in range(1,6))}</div><p class="rating-status" data-rating-status aria-live="polite">Choose a rating to begin.</p><div class="rating-verification" data-rating-verify><p>A quick security check helps keep reader ratings genuine.</p><div data-turnstile-container></div></div><button class="btn rating-submit" type="button" data-rating-submit disabled>Choose a rating above</button><p class="rating-disclosure">Ratings are submitted voluntarily by readers. One current rating is saved per browser for each article, and only the average and number of reader ratings are shown.</p></section>"""
         comments = f"""<section class="article-comments" data-article-comments="{a['id']}" aria-labelledby="article-comments-title"><p class="eyebrow">Reader Comments</p><h2 id="article-comments-title">Comments</h2><p class="comments-count" data-comments-count aria-live="polite"></p><div data-comments-list><p class="comments-empty">Loading comments…</p></div><form class="comments-form" data-comments-form><label>Your name<input type="text" data-comment-name maxlength="40" autocomplete="name" required placeholder="e.g. Sarah"></label><label>Your comment<textarea data-comment-body maxlength="1000" required placeholder="Share your thoughts, a tip, or a question about this article…"></textarea><span class="comment-chars" data-comment-chars>0 / 1000</span></label><span class="comment-honeypot" aria-hidden="true"><label>Website<input type="text" data-comment-website tabindex="-1" autocomplete="off"></label></span><div class="comments-verification" data-comments-verify><p>A quick security check helps keep comments genuine.</p><div data-comments-turnstile></div></div><p class="comments-status" data-comments-status aria-live="polite">Comments are checked before they appear, so yours may take a little while to show.</p><button class="btn comments-submit" type="submit" data-comments-submit disabled>Complete the security check above</button><p class="comments-disclosure">No account or email is needed. Your name and comment are saved so they can be checked and, once approved, shown publicly with the date. Please do not include personal information. Links are not allowed in comments, and comments containing links, bad words or adult content are blocked and never saved or published. Spam and abusive comments are not published.</p></form></section>"""
-        body = f"""<article>
+        body = f"""<div class="article-layout"><aside class="ad-rail ad-rail--left" aria-label="Advertisement"><div class="ad-slot" data-ad="300x250" data-ad-minwidth="1280"></div></aside><article>
 <p class="crumb"><a href="../../index.html">Home</a> · <a href="../index.html">Articles</a> · <a href="{cat_url(a['primaryCategory'], '../../')}">{esc(cat_label(a['primaryCategory']))}</a></p>
 <div class="cat-chips">{''.join(f'<a class="{"primary" if c == a["primaryCategory"] else ""}" href="{cat_url(c, "../../")}">{esc(cat_label(c))}</a>' for c in article_cats(a))}</div>
 <p class="eyebrow">{esc(a['eyebrow'])}</p><h1>{esc(a['title'])}</h1>
@@ -426,7 +440,7 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
 {rating}
 {comments}
 <section class="related" aria-labelledby="related-title"><p class="eyebrow">Keep Reading</p><h2 id="related-title">You might also like</h2><p style="color:var(--muted)">More recipe stories from BiteSparks Blog.</p><div class="grid">{''.join(card(x, '../../') for x in related_articles(a, arts))}</div></section>
-<p><a class="read" href="../index.html">← All articles</a></p></article>"""
+<p><a class="read" href="../index.html">← All articles</a></p></article><aside class="ad-rail ad-rail--right" aria-label="Advertisement"><div class="ad-slot" data-ad="300x250" data-ad-minwidth="1280"></div></aside></div>"""
         d = ROOT/"articles"/a["id"]; d.mkdir(parents=True, exist_ok=True)
         (d/"index.html").write_text(shell(a["title"]+" | BiteSparks Blog", a["description"], url, body, root="../../", extra=extra))
 
@@ -456,7 +470,9 @@ document.addEventListener('saved-changed',show);show();})();</script>'''
         BASE+"/books.html",
         f'<main class="wrap"><p class="eyebrow">BiteSparks Blog · Books</p><h1 class="serif" style="font-size:48px;margin:0 0 10px">Our books</h1>'
         f'<p style="color:var(--muted);margin-bottom:34px">Cookbooks by Thejan Mahakumbura, from the BiteSparks kitchen. Tap a cover to view it on Amazon.</p>'
+        '<div class="ad-slot" data-ad="728x90"></div>'
         f'<div class="books-grid">{book_cards}</div>'
+        '<div class="ad-slot" data-ad="native"></div>'
         f'<div style="height:48px"></div><div class="band"><div><h2>Want the recipes too?</h2><p>Browse hundreds of easy, family-friendly recipes on our main site, BiteSparks.com.</p></div>'
         f'<a class="btn" href="https://bitesparks.com/recipes.html">Browse Recipes</a></div></main>'))
     who_books = [

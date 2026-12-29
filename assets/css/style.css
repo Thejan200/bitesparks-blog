@@ -99,7 +99,7 @@ a.cat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);color:var(-
 .pagination{display:flex;gap:8px;justify-content:center;align-items:center;margin:40px 0 8px;flex-wrap:wrap}
 .pagination button{min-width:42px;height:42px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font:inherit;font-weight:700;cursor:pointer;padding:0 14px}
 .pagination button.current{background:var(--orange);color:#fff;border-color:var(--orange)}
-.pagination button:disabled{opacity:.45;cursor:default}
+.pagination button:disabled{opacity:.45;cursor:default}html[data-theme="dark"] .logo .blog,html[data-theme="dark"] nav a.cta,html[data-theme="dark"] .btn,html[data-theme="dark"] .hero-search button,html[data-theme="dark"] .step .n,html[data-theme="dark"] .count-pill,html[data-theme="dark"] .cat-count,html[data-theme="dark"] .cat-chips a.primary,html[data-theme="dark"] .save-btn.saved,html[data-theme="dark"] .search-bar button,html[data-theme="dark"] .pagination button.current,html[data-theme="dark"] #ads-accept{background:#c2410c}
 .saved-link{font-weight:700}
 .article-rating{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:30px;margin:44px 0}
 .article-rating h2{margin:0 0 8px;font-size:31px}
@@ -153,6 +153,12 @@ html[data-theme="dark"] .rating-star:hover,html[data-theme="dark"] .rating-star.
 .ad-slot.ad-slot--live{display:block;margin:28px auto;text-align:center;max-width:100%;overflow:hidden}
 .ad-slot.ad-slot--live[data-ad="728x90"]{min-height:106px}.ad-slot.ad-slot--live[data-ad="300x250"]{min-height:266px}.ad-slot.ad-slot--live[data-ad="native"]{min-height:120px}
 .ad-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+/* Article side rails: 300x250 sticky, wide desktop only, never overlay content.
+   Columns exist only once a rail slot is live (consent accepted), so reject /
+   no-decision keeps the exact current centred article layout. */
+.ad-rail{display:none}
+@media(min-width:1280px){.article-layout:has(.ad-rail .ad-slot--live){display:grid;grid-template-columns:300px minmax(0,820px) 300px;gap:24px;justify-content:center;max-width:1548px;margin:auto;padding:0 24px}.article-layout:has(.ad-rail .ad-slot--live) article{width:100%}.article-layout:has(.ad-rail .ad-slot--live) .ad-rail{display:block;padding-top:52px}.ad-rail .ad-slot.ad-slot--live{position:sticky;top:96px;margin:0 auto}}
+@media(min-width:1280px) and (max-width:1499px){.article-layout:has(.ad-rail .ad-slot--live) .related .grid{grid-template-columns:1fr}}
 #ads-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:auto;background:var(--surface);color:var(--ink);border:2px solid var(--orange);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px}
 #ads-consent h2{margin:0 0 8px;font-size:22px}#ads-consent p{margin:0 0 14px;color:var(--muted)}
 #ads-consent button{font:inherit;font-weight:800;border-radius:12px;padding:11px 20px;cursor:pointer;margin-right:10px}
@@ -186,4 +192,3 @@ html[data-theme="dark"] .rating-star:hover,html[data-theme="dark"] .rating-star.
 .who-actions{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 0}
 @media(max-width:900px){.who-cards{grid-template-columns:1fr}.who-books{flex-wrap:wrap}.who-book{flex:1 1 42%}.who-arrow{margin:6px auto}}
 @media(max-width:520px){.who-book{flex:1 1 100%}}
-html[data-theme="dark"] .logo .blog,html[data-theme="dark"] nav a.cta,html[data-theme="dark"] .btn,html[data-theme="dark"] .hero-search button,html[data-theme="dark"] .step .n,html[data-theme="dark"] .count-pill,html[data-theme="dark"] .cat-count,html[data-theme="dark"] .cat-chips a.primary,html[data-theme="dark"] .save-btn.saved,html[data-theme="dark"] .search-bar button,html[data-theme="dark"] .pagination button.current,html[data-theme="dark"] #ads-accept{background:#c2410c}

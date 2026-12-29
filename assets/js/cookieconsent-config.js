@@ -59,12 +59,20 @@ function loadAds() {
   if (adsLoaded || !adsConsentGranted()) return;
   adsLoaded = true;
   const mobile = window.matchMedia('(max-width:760px)').matches;
+  let nativeLoaded = false;
   document.querySelectorAll('.ad-slot[data-ad]').forEach((slot) => {
     const type = slot.getAttribute('data-ad');
     if (type === '320x50' && !mobile) { slot.remove(); return; }
+    /* Desktop-only slots (article side rails): never load, label or
+       reserve space below their minimum viewport width. */
+    const minWidth = parseInt(slot.getAttribute('data-ad-minwidth') || '0', 10);
+    if (minWidth && window.innerWidth < minWidth) { slot.remove(); return; }
+    /* One native unit per page: its container id must stay unique. */
+    if (type === 'native' && nativeLoaded) { slot.remove(); return; }
     slot.classList.add('ad-slot--live');
     slot.innerHTML = '<p class="ad-label">Advertisement</p>';
     if (type === 'native') {
+      nativeLoaded = true;
       const box = document.createElement('div');
       box.id = NATIVE.container;
       slot.appendChild(box);
@@ -76,6 +84,10 @@ function loadAds() {
       slot.appendChild(script);
     } else if (type === '728x90' && mobile) {
       banner(slot, UNITS['320x50']);
+    } else if (type === '728x90' && slot.clientWidth < 740) {
+      /* Narrow column (e.g. article with side rails): a 728 banner would
+         clip, so serve the existing 300x250 unit instead. */
+      banner(slot, UNITS['300x250']);
     } else if (UNITS[type]) {
       banner(slot, UNITS[type]);
     }
