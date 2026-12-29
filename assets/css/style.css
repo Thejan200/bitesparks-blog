@@ -212,3 +212,23 @@ html[data-ads-consent="accepted"] .ad-slot[data-ad="native"],.ad-slot.ad-slot--l
 .who-actions{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 0}
 @media(max-width:900px){.who-cards{grid-template-columns:1fr}.who-books{flex-wrap:wrap}.who-book{flex:1 1 42%}.who-arrow{margin:6px auto}}
 @media(max-width:520px){.who-book{flex:1 1 100%}}
+
+/* FAQ dropdowns: same details/summary pattern as the bitesparks.com recipe
+   FAQ (.faq-list / .faq-item), styled with blog variables so light and dark
+   themes both work. Native details needs no JavaScript, starts collapsed
+   (no layout shift, ad slots untouched) and is keyboard accessible. */
+.faq-list{display:grid;gap:10px;margin:0 0 8px}
+.faq-item{border:1px solid var(--line);border-radius:16px;padding:6px 20px;background:var(--surface);color:var(--ink);transition:border-color .2s,background .2s}
+.faq-item:hover{border-color:var(--orange)}
+.faq-item[open]{background:var(--cream)}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;font-weight:700;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary h3{margin:0;font-size:19px;line-height:1.35}
+.faq-item summary::after{content:"";flex:0 0 auto;width:10px;height:10px;border-right:2.5px solid var(--orange);border-bottom:2.5px solid var(--orange);transform:rotate(45deg);transition:transform .25s ease;margin-right:4px}
+.faq-item[open] summary::after{transform:rotate(225deg)}
+.faq-item summary:focus-visible{outline:3px solid rgba(232,93,37,.45);outline-offset:3px;border-radius:8px}
+.faq-item>p{margin:2px 0 16px;color:var(--ink)}
+.faq-item[open]>p{animation:faq-open .28s ease}
+@keyframes faq-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(max-width:520px){.faq-item{padding:4px 16px}.faq-item summary h3{font-size:17.5px}}
+@media(prefers-reduced-motion:reduce){.faq-item[open]>p{animation:none}.faq-item summary::after{transition:none}}
