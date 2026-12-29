@@ -4828,7 +4828,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Baking"
+   "displayCategory": "Christmas Baking",
+   "extraImages": [
+    {
+     "src": "assets/images/pecan-pie-holiday-table.webp",
+     "alt": "Golden pecan pie with glossy pecan topping on a festive holiday table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/pecan-pie-ingredients.webp",
+     "alt": "Pecan pie ingredients including pecans, corn syrup, eggs, butter, brown sugar and pie crust",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/pecan-pie-close-up.webp",
+     "alt": "Close-up of a pecan pie slice with caramel filling and toasted pecans",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "tiramisu",
@@ -4960,7 +4977,24 @@
     "Christmas",
     "New Year"
    ],
-   "displayCategory": "Christmas Desserts"
+   "displayCategory": "Christmas Desserts",
+   "extraImages": [
+    {
+     "src": "assets/images/tiramisu-italian-cafe.webp",
+     "alt": "Tiramisu dusted with cocoa served at an Italian cafe table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/tiramisu-ingredients.webp",
+     "alt": "Tiramisu ingredients including mascarpone, ladyfingers, espresso, cocoa, eggs and sugar",
+     "afterSection": 2
+    },
+    {
+     "src": "assets/images/tiramisu-close-up.webp",
+     "alt": "Close-up of tiramisu layers with mascarpone cream and cocoa dusting",
+     "afterSection": 4
+    }
+   ]
   },
   {
    "id": "chocolate-fondue",
@@ -5094,7 +5128,24 @@
     "Christmas",
     "New Year"
    ],
-   "displayCategory": "Christmas Desserts"
+   "displayCategory": "Christmas Desserts",
+   "extraImages": [
+    {
+     "src": "assets/images/chocolate-fondue-party-table.webp",
+     "alt": "Chocolate fondue pot with strawberries, marshmallows and fruit on a party table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/chocolate-fondue-ingredients.webp",
+     "alt": "Chocolate fondue ingredients including dark chocolate, cream, strawberries, bananas and marshmallows",
+     "afterSection": 2
+    },
+    {
+     "src": "assets/images/chocolate-fondue-close-up.webp",
+     "alt": "Close-up of a strawberry dipped in glossy melted chocolate fondue",
+     "afterSection": 4
+    }
+   ]
   },
   {
    "id": "chocolate-fudge",
@@ -5224,7 +5275,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Desserts"
+   "displayCategory": "Christmas Desserts",
+   "extraImages": [
+    {
+     "src": "assets/images/chocolate-fudge-holiday-plate.webp",
+     "alt": "Chocolate fudge squares on a festive holiday plate",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/chocolate-fudge-ingredients.webp",
+     "alt": "Chocolate fudge ingredients including chocolate, butter, sugar, milk and vanilla",
+     "afterSection": 2
+    },
+    {
+     "src": "assets/images/chocolate-fudge-close-up.webp",
+     "alt": "Close-up of rich chocolate fudge squares with a smooth creamy centre",
+     "afterSection": 4
+    }
+   ]
   },
   {
    "id": "sticky-toffee-pudding",
@@ -5354,7 +5422,24 @@
     "UK",
     "Christmas"
    ],
-   "displayCategory": "Christmas Desserts"
+   "displayCategory": "Christmas Desserts",
+   "extraImages": [
+    {
+     "src": "assets/images/sticky-toffee-pudding-cozy-table.webp",
+     "alt": "Sticky toffee pudding with toffee sauce on a cozy table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/sticky-toffee-pudding-ingredients.webp",
+     "alt": "Sticky toffee pudding ingredients including dates, brown sugar, butter, flour, eggs and cream",
+     "afterSection": 2
+    },
+    {
+     "src": "assets/images/sticky-toffee-pudding-close-up.webp",
+     "alt": "Close-up of sticky toffee pudding with warm toffee sauce being poured over",
+     "afterSection": 4
+    }
+   ]
   },
   {
    "id": "pavlova",
@@ -5484,7 +5569,24 @@
     "Australia",
     "Christmas"
    ],
-   "displayCategory": "Christmas Desserts"
+   "displayCategory": "Christmas Desserts",
+   "extraImages": [
+    {
+     "src": "assets/images/pavlova-summer-table.webp",
+     "alt": "Pavlova topped with whipped cream and fresh berries on a summer table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/pavlova-ingredients.webp",
+     "alt": "Pavlova ingredients including egg whites, sugar, cornflour, vinegar, cream and fresh berries",
+     "afterSection": 2
+    },
+    {
+     "src": "assets/images/pavlova-close-up.webp",
+     "alt": "Close-up of pavlova with crisp meringue, whipped cream and fresh berries",
+     "afterSection": 4
+    }
+   ]
   },
   {
    "id": "new-york-cheesecake",
@@ -5614,7 +5716,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Desserts"
+   "displayCategory": "Christmas Desserts",
+   "extraImages": [
+    {
+     "src": "assets/images/new-york-cheesecake-cafe-table.webp",
+     "alt": "New York cheesecake slice served at a cafe table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/new-york-cheesecake-ingredients.webp",
+     "alt": "New York cheesecake ingredients including cream cheese, graham crackers, eggs, sugar, cream and vanilla",
+     "afterSection": 2
+    },
+    {
+     "src": "assets/images/new-york-cheesecake-close-up.webp",
+     "alt": "Close-up of a creamy New York cheesecake slice with golden biscuit base",
+     "afterSection": 4
+    }
+   ]
   },
   {
    "id": "spaghetti-carbonara",
@@ -5934,7 +6053,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Baking"
+   "displayCategory": "Christmas Baking",
+   "extraImages": [
+    {
+     "src": "assets/images/candy-cane-cookies-christmas-plate.webp",
+     "alt": "Red and white candy cane cookies on a festive Christmas plate",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/candy-cane-cookies-ingredients.webp",
+     "alt": "Candy cane cookie ingredients including flour, butter, sugar, egg, peppermint extract and red food colouring",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/candy-cane-cookies-close-up.webp",
+     "alt": "Close-up of twisted red and white candy cane cookies with crisp edges",
+     "afterSection": 5
+    }
+   ]
   }
  ]
 }
