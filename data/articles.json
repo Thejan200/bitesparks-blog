@@ -3201,7 +3201,24 @@
     "UK",
     "Christmas"
    ],
-   "displayCategory": "Christmas Mains"
+   "displayCategory": "Christmas Mains",
+   "extraImages": [
+    {
+     "src": "assets/images/beef-wellington-dinner-table.webp",
+     "alt": "Beef Wellington sliced to show pink beef in golden pastry on a festive dinner table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/beef-wellington-ingredients.webp",
+     "alt": "Beef Wellington ingredients including beef fillet, mushrooms, puff pastry, prosciutto and mustard",
+     "afterSection": 4
+    },
+    {
+     "src": "assets/images/beef-wellington-close-up.webp",
+     "alt": "Close-up of a beef Wellington slice with crisp pastry, mushroom layer and rosy beef",
+     "afterSection": 7
+    }
+   ]
   },
   {
    "id": "yorkshire-pudding",
@@ -3338,7 +3355,24 @@
     "UK",
     "Christmas"
    ],
-   "displayCategory": "Christmas Sides"
+   "displayCategory": "Christmas Sides",
+   "extraImages": [
+    {
+     "src": "assets/images/yorkshire-pudding-sunday-roast.webp",
+     "alt": "Golden Yorkshire puddings served with a Sunday roast dinner and gravy",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/yorkshire-pudding-ingredients.webp",
+     "alt": "Yorkshire pudding ingredients including flour, eggs, milk, salt and oil",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/yorkshire-pudding-close-up.webp",
+     "alt": "Close-up of tall crisp Yorkshire puddings with golden edges",
+     "afterSection": 5
+    }
+   ]
   },
   {
    "id": "baked-brie-with-honey",
@@ -3486,7 +3520,24 @@
     "Christmas",
     "New Year"
    ],
-   "displayCategory": "Christmas Appetizers"
+   "displayCategory": "Christmas Appetizers",
+   "extraImages": [
+    {
+     "src": "assets/images/baked-brie-with-honey-party-table.webp",
+     "alt": "Baked Brie with honey and nuts on a party table with crackers and fruit",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/baked-brie-with-honey-ingredients.webp",
+     "alt": "Baked Brie ingredients including a Brie wheel, honey, walnuts, thyme and crackers",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/baked-brie-with-honey-close-up.webp",
+     "alt": "Close-up of baked Brie with molten cheese oozing out under honey and nuts",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "bacon-wrapped-dates",
@@ -3634,7 +3685,24 @@
     "Christmas",
     "New Year"
    ],
-   "displayCategory": "Christmas Appetizers"
+   "displayCategory": "Christmas Appetizers",
+   "extraImages": [
+    {
+     "src": "assets/images/bacon-wrapped-dates-party-platter.webp",
+     "alt": "Bacon wrapped dates on a party platter with toothpicks",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/bacon-wrapped-dates-ingredients.webp",
+     "alt": "Bacon wrapped date ingredients including Medjool dates, bacon, almonds and goat cheese",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/bacon-wrapped-dates-close-up.webp",
+     "alt": "Close-up of glossy crisp bacon wrapped dates cut open to show the sweet centre",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "cocktail-meatballs",
@@ -3782,7 +3850,24 @@
     "Christmas",
     "New Year"
    ],
-   "displayCategory": "Christmas Appetizers"
+   "displayCategory": "Christmas Appetizers",
+   "extraImages": [
+    {
+     "src": "assets/images/cocktail-meatballs-party-table.webp",
+     "alt": "Cocktail meatballs in glossy sauce on a party table with toothpicks",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/cocktail-meatballs-ingredients.webp",
+     "alt": "Cocktail meatball ingredients including ground beef, breadcrumbs, egg, onion and sauce ingredients",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/cocktail-meatballs-close-up.webp",
+     "alt": "Close-up of cocktail meatballs coated in sticky glossy sauce",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "spinach-artichoke-dip",
@@ -3930,7 +4015,24 @@
     "Christmas",
     "New Year"
    ],
-   "displayCategory": "Christmas Appetizers"
+   "displayCategory": "Christmas Appetizers",
+   "extraImages": [
+    {
+     "src": "assets/images/spinach-artichoke-dip-party-table.webp",
+     "alt": "Spinach artichoke dip with melted cheese on a party table with bread and crackers",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/spinach-artichoke-dip-ingredients.webp",
+     "alt": "Spinach artichoke dip ingredients including spinach, artichokes, cream cheese, Parmesan and garlic",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/spinach-artichoke-dip-close-up.webp",
+     "alt": "Close-up of a chip scooping creamy spinach artichoke dip with a cheese pull",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "shrimp-cocktail",
@@ -4071,7 +4173,24 @@
     "Quick & Easy",
     "Christmas"
    ],
-   "displayCategory": "Christmas Appetizers"
+   "displayCategory": "Christmas Appetizers",
+   "extraImages": [
+    {
+     "src": "assets/images/shrimp-cocktail-party-table.webp",
+     "alt": "Shrimp cocktail glasses with lemon on a festive party table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/shrimp-cocktail-ingredients.webp",
+     "alt": "Shrimp cocktail ingredients including shrimp, lemon, ketchup, horseradish and lettuce",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/shrimp-cocktail-close-up.webp",
+     "alt": "Close-up of plump shrimp cocktail with red cocktail sauce and lemon",
+     "afterSection": 5
+    }
+   ]
   },
   {
    "id": "cinnamon-rolls",
@@ -4217,7 +4336,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Baking"
+   "displayCategory": "Christmas Baking",
+   "extraImages": [
+    {
+     "src": "assets/images/cinnamon-rolls-breakfast-table.webp",
+     "alt": "Cinnamon rolls with white icing on a cozy breakfast table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/cinnamon-rolls-ingredients.webp",
+     "alt": "Cinnamon roll ingredients including flour, yeast, butter, cinnamon, brown sugar and milk",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/cinnamon-rolls-close-up.webp",
+     "alt": "Close-up of a soft cinnamon roll spiral with melting icing",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "breakfast-casserole",
@@ -4361,7 +4497,24 @@
     "USA",
     "Christmas"
    ],
-   "displayCategory": "Christmas Morning"
+   "displayCategory": "Christmas Morning",
+   "extraImages": [
+    {
+     "src": "assets/images/breakfast-casserole-brunch-table.webp",
+     "alt": "Breakfast casserole with eggs, cheese and sausage on a brunch table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/breakfast-casserole-ingredients.webp",
+     "alt": "Breakfast casserole ingredients including eggs, bread, cheese, sausage, milk and peppers",
+     "afterSection": 3
+    },
+    {
+     "src": "assets/images/breakfast-casserole-close-up.webp",
+     "alt": "Close-up of a cheesy breakfast casserole slice with eggs and sausage",
+     "afterSection": 6
+    }
+   ]
   },
   {
    "id": "sparkling-party-punch",
@@ -4514,7 +4667,24 @@
     "Christmas",
     "New Year"
    ],
-   "displayCategory": "Christmas Drinks"
+   "displayCategory": "Christmas Drinks",
+   "extraImages": [
+    {
+     "src": "assets/images/sparkling-party-punch-party-table.webp",
+     "alt": "Sparkling party punch bowl with fruit and glasses on a festive party table",
+     "afterSection": 1
+    },
+    {
+     "src": "assets/images/sparkling-party-punch-ingredients.webp",
+     "alt": "Sparkling punch ingredients including fruit juice, sparkling drink, oranges, berries and mint",
+     "afterSection": 4
+    },
+    {
+     "src": "assets/images/sparkling-party-punch-close-up.webp",
+     "alt": "Close-up of a glass of sparkling party punch with bubbles, fruit and ice",
+     "afterSection": 7
+    }
+   ]
   },
   {
    "id": "pecan-pie",
